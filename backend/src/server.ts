@@ -1,10 +1,21 @@
 import express, { Request, Response } from "express";
+import mongoose from "mongoose";
 
 const app = express();
-
 app.use(express.json());
+const uri = process.env.MONGODB_URI;
 
-app.get("/api/", function (req, res) {
+if (uri) {
+  console.log("URI FOUND => ", uri);
+  mongoose
+    .connect(uri)
+    .then(() => console.log("Connected to MongoDB"))
+    .catch((err) => console.error("MongoDB connection error:", err));
+} else {
+  console.log("URI NOT FOUND");
+}
+
+app.get("/api/check", function (req, res) {
   return res.send("API is working !");
 });
 
