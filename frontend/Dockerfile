@@ -6,8 +6,7 @@ RUN npm i -g serve
 COPY . .
 RUN npm run build
 EXPOSE 8000
-CMD [ "serve", "-s", "dist" ]
-
+CMD [ "serve", "-s", "dist", "-l", "8000" ]
 
 # ONLY FOR DEV MODE
 
