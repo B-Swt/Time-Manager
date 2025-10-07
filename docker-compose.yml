@@ -7,6 +7,10 @@ services:
     restart: always
     ports:
       - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: epitech_user
+      MONGO_INITDB_ROOT_PASSWORD: s2RO7Uz6YvUWsXnN
+      MONGO_INITDB_DATABASE: TimeManager
     volumes:
       - mongo_data:/data/db
     networks:
