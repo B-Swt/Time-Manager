@@ -9,4 +9,4 @@ app.get("/", function (req, res) {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(() => console.log(`[SUCCESS] BACKEND IS RUNNING`));
+app.listen(PORT, () => console.log(`[SUCCESS] BACKEND IS RUNNING`));
