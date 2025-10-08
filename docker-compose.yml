@@ -1,6 +1,8 @@
 version: "3.4"
 
 services:
+  # Base de données MongoDB
+  # Port exposé 27017 et données persistantes dans le volume 'mongo_data'
   mongodb:
     image: mongo:7
     container_name: mongodb
@@ -16,6 +18,8 @@ services:
     networks:
       - time_manager_net
 
+  # Backend Node.js
+  # Construit depuis ./backend ; utilise la variable MONGODB_URI pour se connecter à Mongo
   backend:
     container_name: time-manager-backend
     image: time-manager-backend
@@ -31,6 +35,8 @@ services:
     networks:
       - time_manager_net
 
+  # Frontend (app web)
+  # Construit depuis ./frontend ; dépend du backend
   frontend:
     container_name: time-manager-frontend
     image: time-manager-frontend
@@ -45,6 +51,8 @@ services:
     networks:
       - time_manager_net
 
+  # Nginx en frontal (reverse-proxy)
+  # Expose le port 8080 externe → 80 interne et monte la config personnalisée
   nginx:
     container_name: time-manager-nginx
     image: nginx:latest
