@@ -1,12 +1,24 @@
-import express, { Application } from "express";
 import cors from "cors";
+import express, { Application } from "express";
+import mongoose from "mongoose";
 import userRoutes from "./routes/user.route";
 
 const app: Application = express();
+
+const healthData = {
+  status: "OK",
+  timestamp: new Date().toISOString(),
+  uptime: process.uptime(),
+  mongodb: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+};
 
 app.use(cors());
 app.use(express.json());
 
 app.use("/api/users", userRoutes);
+
+app.get("/api/health", function (req, res) {
+  return res.status(200).json(healthData);
+});
 
 export default app;
