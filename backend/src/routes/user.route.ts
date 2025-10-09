@@ -1,10 +1,11 @@
 import { Router } from "express";
 import {
+  createNewUser,
+  deleteUserById,
   getAllUsers,
   getUserById,
   updateUserById,
-  createNewUser,
-  deleteUserById,
+  verifyUserPassword,
 } from "../controllers/user.controller";
 
 // Chemins, endpoints pour faire appel à un controleur
@@ -15,5 +16,6 @@ router.get("/", getAllUsers);
 router.get("/:id", getUserById);
 router.put("/:id", updateUserById);
 router.delete("/:id", deleteUserById);
+router.post("/verify-password", verifyUserPassword);
 
 export default router;
