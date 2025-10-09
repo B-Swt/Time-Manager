@@ -44,7 +44,7 @@ describe("User Routes - CRUD - Integration", () => {
     expect(res.body.email).toBe("alice.new@test.com");
   });
 
-  // Read C[R]ud
+  // Read C[R]UD
   it("GET /users doit retourner tous les utilisateurs existants", async () => {
     await User.create([
       {
