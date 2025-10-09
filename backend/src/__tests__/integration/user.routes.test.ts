@@ -60,4 +60,25 @@ describe("User Routes - Integration", () => {
     expect(res.body.name).toBe("Alice");
     expect(res.body.email).toBe("alice@test.com");
   });
+
+  it("PUT /user/:id doit modifier une information d'un utilisateur en fonction de son ID", async () => {
+    const user = await User.create({
+      name: "Bob",
+      email: "bob@test.com",
+      password: "pass123",
+    });
+
+    const updatedUserData = {
+      name: "Bob Updated",
+      email: "bob.updated@test.com",
+    };
+
+    const res = await request(app)
+      .put(`/api/users/${user._id}`)
+      .send(updatedUserData);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.name).toBe("Bob Updated");
+    expect(res.body.email).toBe("bob.updated@test.com");
+  });
 });
