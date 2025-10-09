@@ -7,6 +7,7 @@ import {
   deleteUserById,
 } from "../controllers/user.controller";
 
+// Chemins, endpoints pour faire appel à un controleur
 const router = Router();
 
 router.post("/", createNewUser);

@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+// Ne pas toucher, connexion à la base de donnée
 export const connectDB = async (): Promise<void> => {
   try {
     const uri = process.env.MONGODB_URI;

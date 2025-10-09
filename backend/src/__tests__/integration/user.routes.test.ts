@@ -1,8 +1,10 @@
-import request from "supertest";
-import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
+import mongoose from "mongoose";
+import request from "supertest";
 import app from "../../app";
 import { User } from "../../models/user.model";
+
+// Nos test utilisateurs, la base de donnée réelle n'est pas touché, ne pas l'utiliser ici.
 
 describe("User Routes - Integration", () => {
   let mongoServer: MongoMemoryServer;
@@ -27,6 +29,7 @@ describe("User Routes - Integration", () => {
     await User.deleteMany({});
   });
 
+  // Create [C]RUD
   it("POST /users doit créer un nouvel utiliateur et le retourner", async () => {
     const data = {
       name: "Alice New",
@@ -40,6 +43,7 @@ describe("User Routes - Integration", () => {
     expect(res.body.email).toBe("alice.new@test.com");
   });
 
+  // Read C[R]UD
   it("GET /users doit retourner tous les utilisateurs existants", async () => {
     await User.create([
       { name: "Alice", email: "alice@test.com", password: "pass123" },
@@ -67,6 +71,7 @@ describe("User Routes - Integration", () => {
     expect(res.body.email).toBe("alice@test.com");
   });
 
+  // Update CR[U]D
   it("PUT /users/:id doit modifier une information d'un utilisateur en fonction de son ID", async () => {
     const user = await User.create({
       name: "Bob",
@@ -88,6 +93,7 @@ describe("User Routes - Integration", () => {
     expect(res.body.email).toBe("bob.updated@test.com");
   });
 
+  // Delete CRU[D]
   it("DELETE /users/:id doit supprimer un utilisateur en fonction de son ID", async () => {
     const user = await User.create({
       name: "Eliott",
