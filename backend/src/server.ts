@@ -1,4 +1,5 @@
 import app from "./app";
+import mongoose from "mongoose";
 
 // Health verification du endpoint pour CI/CD
 app.get("/health", function (req, res) {
