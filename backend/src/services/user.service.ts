@@ -8,7 +8,7 @@ export const UserService = {
       const saltLen = 10;
       userData.password = await bcrypt.hash(userData.password, saltLen);
     }
-    return await User.create(userData);
+    return await userData.save();
   },
 
   getAll: async () => {
