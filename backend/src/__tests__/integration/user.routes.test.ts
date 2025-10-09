@@ -47,4 +47,17 @@ describe("User Routes - Integration", () => {
     expect(names).toContain("Bob");
     expect(res.body.length).toBe(2);
   });
+
+  it("GET /user/:id doit retourner un utilisateur en fonction de son ID", async () => {
+    const user = await User.create({
+      name: "Alice",
+      email: "alice@test.com",
+      password: "pass123",
+    });
+
+    const res = await request(app).get(`/api/users/${user._id}`);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.name).toBe("Alice");
+    expect(res.body.email).toBe("alice@test.com");
+  });
 });
