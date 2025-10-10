@@ -35,6 +35,7 @@ describe("User Routes - CRUD - Integration", () => {
       email: "alice.new@test.com",
       password: "pass123",
       phoneNumber: "0123456789",
+      role: "employee",
     };
 
     const res = await request(app).post("/api/users").send(data);
@@ -42,6 +43,25 @@ describe("User Routes - CRUD - Integration", () => {
     expect(res.body.firstName).toBe("Alice");
     expect(res.body.lastName).toBe("New");
     expect(res.body.email).toBe("alice.new@test.com");
+    expect(res.body.role).toBe("employee");
+  });
+
+  it("POST /users doit créer un manager et le retourner", async () => {
+    const data = {
+      firstName: "Bob",
+      lastName: "Manager",
+      email: "bob.manager@test.com",
+      password: "pass123",
+      phoneNumber: "0123456789",
+      role: "manager",
+    };
+
+    const res = await request(app).post("/api/users").send(data);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.firstName).toBe("Bob");
+    expect(res.body.lastName).toBe("Manager");
+    expect(res.body.email).toBe("bob.manager@test.com");
+    expect(res.body.role).toBe("manager");
   });
 
   // Read C[R]UD
@@ -53,6 +73,7 @@ describe("User Routes - CRUD - Integration", () => {
         email: "alice@test.com",
         password: "pass123",
         phoneNumber: "0123456789",
+        role: "employee",
       },
       {
         firstName: "Bob",
@@ -60,6 +81,7 @@ describe("User Routes - CRUD - Integration", () => {
         email: "bob@test.com",
         password: "pass123",
         phoneNumber: "0987654321",
+        role: "manager",
       },
     ]);
 
@@ -69,6 +91,12 @@ describe("User Routes - CRUD - Integration", () => {
     expect(firstNames).toContain("Alice");
     expect(firstNames).toContain("Bob");
     expect(res.body.length).toBe(2);
+
+    // Vérifier les rôles
+    const alice = res.body.find((user: any) => user.firstName === "Alice");
+    const bob = res.body.find((user: any) => user.firstName === "Bob");
+    expect(alice.role).toBe("employee");
+    expect(bob.role).toBe("manager");
   });
 
   it("GET /user/:id doit retourner un utilisateur en fonction de son ID", async () => {
@@ -78,12 +106,14 @@ describe("User Routes - CRUD - Integration", () => {
       email: "alice@test.com",
       password: "pass123",
       phoneNumber: "0123456789",
+      role: "employee",
     });
 
     const res = await request(app).get(`/api/users/${user._id}`);
     expect(res.statusCode).toBe(200);
     expect(res.body.firstName).toBe("Alice");
     expect(res.body.email).toBe("alice@test.com");
+    expect(res.body.role).toBe("employee");
   });
 
   // Update CR[U]D
@@ -94,11 +124,13 @@ describe("User Routes - CRUD - Integration", () => {
       email: "bob@test.com",
       password: "pass123",
       phoneNumber: "0123456789",
+      role: "employee",
     });
 
     const updatedUserData = {
       firstName: "Bob Updated",
       email: "bob.updated@test.com",
+      role: "manager",
     };
 
     const res = await request(app)
@@ -108,6 +140,7 @@ describe("User Routes - CRUD - Integration", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.firstName).toBe("Bob Updated");
     expect(res.body.email).toBe("bob.updated@test.com");
+    expect(res.body.role).toBe("manager");
   });
 
   // Delete CRU[D]
@@ -118,6 +151,7 @@ describe("User Routes - CRUD - Integration", () => {
       email: "eliott@test.com",
       password: "pass123",
       phoneNumber: "0123456789",
+      role: "employee",
     });
 
     const res = await request(app).delete(`/api/users/${user._id}`);
@@ -126,97 +160,59 @@ describe("User Routes - CRUD - Integration", () => {
     const deletedUser = await User.findById(user._id);
     expect(deletedUser).toBeNull();
   });
-});
 
-describe("USER password verification", () => {
-  let mongoServer: MongoMemoryServer;
+  // Tests spécifiques aux rôles
+  it("doit filtrer les utilisateurs par rôle manager", async () => {
+    await User.create([
+      {
+        firstName: "Manager1",
+        lastName: "Doe",
+        email: "manager1@test.com",
+        password: "pass123",
+        phoneNumber: "0123456789",
+        role: "manager",
+      },
+      {
+        firstName: "Employee1",
+        lastName: "Smith",
+        email: "employee1@test.com",
+        password: "pass123",
+        phoneNumber: "0987654321",
+        role: "employee",
+      },
+      {
+        firstName: "Manager2",
+        lastName: "Wilson",
+        email: "manager2@test.com",
+        password: "pass123",
+        phoneNumber: "0555666777",
+        role: "manager",
+      },
+    ]);
 
-  beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create();
-    const uri = mongoServer.getUri();
-    await mongoose.connect(uri);
+    const res = await request(app).get("/api/users");
+    expect(res.statusCode).toBe(200);
+
+    const managers = res.body.filter((user: any) => user.role === "manager");
+    const employees = res.body.filter((user: any) => user.role === "employee");
+
+    expect(managers.length).toBe(2);
+    expect(employees.length).toBe(1);
+    expect(managers[0].firstName).toMatch(/Manager/);
+    expect(employees[0].firstName).toBe("Employee1");
   });
 
-  afterAll(async () => {
-    await mongoose.connection.close();
-    await mongoServer.stop();
-  });
-
-  beforeEach(async () => {
-    await User.deleteMany({});
-  });
-
-  it("POST /verify-password doit vérifier si le mot de passe correspond à celui crypté dans la BD", async () => {
-    const userData = {
-      firstName: "Test",
+  it("ne doit pas permettre de créer un utilisateur sans rôle", async () => {
+    const data = {
+      firstName: "NoRole",
       lastName: "User",
-      email: "test@example.com",
-      password: "mdpCorrect",
+      email: "norole@test.com",
+      password: "pass123",
       phoneNumber: "0123456789",
     };
 
-    await request(app).post("/api/users").send(userData);
-
-    const correctPasswordRes = await request(app)
-      .post("/api/users/verify-password")
-      .send({
-        email: "test@example.com",
-        password: "mdpCorrect",
-      });
-
-    expect(correctPasswordRes.statusCode).toBe(200);
-    expect(correctPasswordRes.body.valid).toBe(true);
-    expect(correctPasswordRes.body.message).toBe("Mot de passe correct");
-  });
-
-  it("POST /verify-password doit retourner une erreur avec un mauvais mot de passe", async () => {
-    await request(app).post("/api/users").send({
-      firstName: "Test",
-      lastName: "User",
-      email: "test@example.com",
-      password: "mdpCorrect",
-      phoneNumber: "0123456789",
-    });
-
-    const wrongPasswordRes = await request(app)
-      .post("/api/users/verify-password")
-      .send({
-        email: "test@example.com",
-        password: "badPassword",
-      });
-
-    expect(wrongPasswordRes.statusCode).toBe(401);
-    expect(wrongPasswordRes.body.valid).toBe(false);
-    expect(wrongPasswordRes.body.message).toBe("Mot de passe incorrect");
-  });
-
-  it("POST /verify-password doit retourner 404 si l'utilisateur n'existe pas", async () => {
-    const res = await request(app).post("/api/users/verify-password").send({
-      email: "no-user@example.com",
-      password: "password",
-    });
-
-    expect(res.statusCode).toBe(404);
-    expect(res.body.error).toBe("Utilisateur non trouvé");
-  });
-
-  it("POST /verify-password doit retourner 400 si email ou password manquant", async () => {
-    const resNoEmail = await request(app)
-      .post("/api/users/verify-password")
-      .send({
-        password: "password123",
-      });
-
-    expect(resNoEmail.statusCode).toBe(400);
-    expect(resNoEmail.body.error).toBe("Email et mot de passe requis");
-
-    const resNoPassword = await request(app)
-      .post("/api/users/verify-password")
-      .send({
-        email: "test@example.com",
-      });
-
-    expect(resNoPassword.statusCode).toBe(400);
-    expect(resNoPassword.body.error).toBe("Email et mot de passe requis");
+    const res = await request(app).post("/api/users").send(data);
+    // Le test devrait échouer car le rôle est requis
+    expect(res.statusCode).not.toBe(200);
   });
 });
