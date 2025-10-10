@@ -28,7 +28,7 @@ services:
       dockerfile: Dockerfile
     environment:
       NODE_ENV: production
-      MONGODB_URI: mongodb://mongodb:27017/time_manager
+      MONGODB_URI: mongodb://epitech_user:s2RO7Uz6YvUWsXnN@mongodb:27017/TimeManager?authSource=admin
     depends_on:
       - mongodb
     restart: always
