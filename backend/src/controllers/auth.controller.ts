@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { User } from "../models/user.model";
@@ -30,5 +31,36 @@ export async function signin(request: Request, response: Response) {
     }
   } catch (error) {
     response.status(400).json({ message: "Error in signing in", body: error });
+  }
+}
+
+export async function signup(request: Request, response: Response) {
+  const { firstName, lastName, email, phoneNumber, password, role } =
+    request.body;
+  try {
+    const alreadyAUser = await User.findOne({ email });
+    if (alreadyAUser) {
+      throw "User is already present in the database with this email address";
+    }
+
+    const hash_password = await bcrypt.hash(password, 10);
+    const _user = new User({
+      firstName,
+      lastName,
+      email,
+      phoneNumber,
+      password: hash_password,
+      role,
+    });
+    const savedUser = await _user.save();
+    response.status(200).json({
+      message: "User is signed up successfully",
+      body: { User: savedUser },
+    });
+  } catch (error) {
+    response.status(400).json({
+      message: "Error while saving the user",
+      error: JSON.stringify(error),
+    });
   }
 }
