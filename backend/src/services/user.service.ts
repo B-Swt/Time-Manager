@@ -32,8 +32,4 @@ export const UserService = {
   deleteUser: async (id: string) => {
     return await User.findByIdAndDelete(id);
   },
-
-  verifyPassword: async (plainPassword: string, hashedPassword: string) => {
-    return await bcrypt.compare(plainPassword, hashedPassword);
-  },
 };
