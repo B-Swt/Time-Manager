@@ -1,11 +1,15 @@
-import mongoose from "mongoose";
+import { Document, Schema, model } from "mongoose";
 
-const teamSchema = new mongoose.Schema({
+export interface ITeam extends Document {
+  name: string;
+  manager_id: Schema.Types.ObjectId;
+  members: Schema.Types.ObjectId[];
+}
+
+const teamSchema = new Schema<ITeam>({
   name: { type: String, required: true },
-  description: { type: String, required: true },
-  members: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
-  manager: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }
-}, { timestamps: true });
+  manager_id: { type: Schema.Types.ObjectId, ref: "Manager", required: true },
+  members: [{ type: Schema.Types.ObjectId, ref: "Employee" }],
+});
 
-const Team = mongoose.model("Team", teamSchema);
-export default Team;
+export const Team = model<ITeam>("Team", teamSchema);

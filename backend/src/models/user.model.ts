@@ -1,7 +1,8 @@
 import bcrypt from "bcrypt";
-import { Document, Schema, model } from "mongoose";
+import { Document, Schema, Types, model } from "mongoose";
 
 export interface IUser extends Document {
+  _id: Types.ObjectId;
   firstName: string;
   lastName: string;
   email: string;
@@ -17,16 +18,15 @@ const userSchema = new Schema<IUser>({
   email: { type: String, required: true, unique: true },
   phoneNumber: { type: String, required: true },
   password: { type: String, required: true },
-  role: { type: String, required: true, unique: true },
+  role: {
+    type: String,
+    enum: ["employee", "manager", "admin"],
+    default: "employee",
+  },
 });
 
 userSchema.methods.authenticate = async function (password: string) {
-  console.log("comparaison en cours..");
   const bCryptedPassword = await bcrypt.compare(password, this.password);
-  console.log("comparaison finis, resultat : ");
-  bCryptedPassword
-    ? console.log("OK => ", bCryptedPassword)
-    : console.log("FAIL FAIL");
   return bCryptedPassword;
 };
 
