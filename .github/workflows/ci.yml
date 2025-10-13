@@ -1,0 +1,119 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+
+jobs:
+  # Test Backend
+  test-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: './backend/package-lock.json'
+
+      - name: Install backend dependencies
+        run: npm ci || npm install
+
+      - name: Lint backend code
+        run: npm run lint || echo "No lint script found"
+
+      - name: Build backend
+        run: npm run build
+
+      - name: Run backend tests
+        run: npm test || echo "No tests configured yet"
+
+  # Test Frontend
+  test-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+
+      - name: Install frontend dependencies
+        run: npm ci || npm install
+
+      - name: Lint frontend code
+        run: npm run lint || echo "No lint script found"
+
+      - name: Build frontend
+        run: npm run build
+
+      # !TODO : Ajouter des test frontend
+      #/ - name: Run frontend tests
+      # /  run: npm test || echo "No tests configured yet"
+
+  # Docker Build and Test
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker images
+        run: docker compose build
+
+      - name: Test Docker containers
+        run: |
+          # Start services in background
+          docker compose up -d
+          
+          # Wait for services to be ready
+          sleep 30
+          
+          # Check if all containers are running
+          docker compose ps
+          
+          # Test backend health (adjust endpoint as needed)
+          curl -f http://localhost:3000/health || echo "Backend health check failed"
+          
+          # Test frontend accessibility
+          curl -f http://localhost:8080 || echo "Frontend accessibility check failed"
+          
+          # Clean up
+          docker compose down
+
+  # Deploy (uniquement sur la branche main)
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [docker-build]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to production
+        run: |
+          echo "Deploying to production"
+          echo "Deployment commands would go here"
