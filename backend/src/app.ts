@@ -1,5 +1,7 @@
-import express, { Application } from "express";
 import cors from "cors";
+import express, { Application } from "express";
+import mongoose from "mongoose";
+import authRoutes from "./routes/auth.route";
 import userRoutes from "./routes/user.route";
 import teamRoutes from "./routes/team.route";
 
@@ -10,5 +12,18 @@ app.use(express.json());
 
 app.use("/api/users", userRoutes);
 app.use("/api/teams", teamRoutes);
+app.use("/api/auth", authRoutes);
+
+app.get("/api/health", function (req, res) {
+  const healthData = {
+    status: "OK",
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    mongodb:
+      mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  };
+
+  return res.status(200).json(healthData);
+});
 
 export default app;
