@@ -78,8 +78,6 @@ export async function signup(request: Request, response: Response) {
 
     if (role === "employee") {
       _employee.userId = savedUser._id as any;
-      _employee.arrival_time = arrival_time;
-      _employee.departure_time = departure_time;
       _employee.manager_id = manager_id;
       _employee.team_id = team_id;
       _employee.save();

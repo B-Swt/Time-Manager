@@ -22,6 +22,7 @@ export const UserService = {
   },
 
   updateUser: async (id: string, updatedData: any) => {
+    console.log("updating user => ", id, updatedData);
     if (updatedData.password) {
       const saltLen = 10;
       updatedData.password = await bcrypt.hash(updatedData.password, saltLen);
