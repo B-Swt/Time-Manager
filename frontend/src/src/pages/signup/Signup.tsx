@@ -60,10 +60,8 @@ export const Signup = () => {
    team_id: teamsId
   }
 
-  console.log("payload : ", payload)
   const req = createNewUser(payload);
   alert(req);
-
  }
 
  return (
