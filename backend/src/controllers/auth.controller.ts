@@ -45,8 +45,6 @@ export async function signup(request: Request, response: Response) {
     password,
     role,
     department,
-    arrival_time,
-    departure_time,
     manager_id,
     team_id,
   } = request.body;
