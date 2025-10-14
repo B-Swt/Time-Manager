@@ -10,9 +10,9 @@ services:
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: epitech_user
-      MONGO_INITDB_ROOT_PASSWORD: s2RO7Uz6YvUWsXnN
-      MONGO_INITDB_DATABASE: TimeManager
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
     volumes:
       - mongo_data:/data/db
     networks:
@@ -28,7 +28,8 @@ services:
       dockerfile: Dockerfile
     environment:
       NODE_ENV: production
-      MONGODB_URI: mongodb+srv://epitech_user:s2RO7Uz6YvUWsXnN@timemanager.u8p7fzl.mongodb.net/?retryWrites=true&w=majority&appName=TimeManager
+      MONGODB_URI: ${MONGO_URI}
+      JWT_SECRET: ${JWT_SECRET}
     depends_on:
       - mongodb
     restart: always
