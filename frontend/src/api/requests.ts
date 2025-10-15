@@ -1,0 +1,66 @@
+const baseUrl = "http://localhost:8080/api";
+
+export const createNewUser = async (payload: any) => {
+  try {
+    const response = await fetch(`${baseUrl}/auth/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("data :", data);
+    return true;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    return false;
+  }
+};
+
+export const getUsers = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/users`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    return false;
+  }
+};
+
+export const getTeams = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/teams`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    return false;
+  }
+};
