@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { createNewUser, getTeams, getUsers } from "../../../api/requests";
+import type { RootState } from "../../../store/index";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/input";
 import Select from "../../components/ui/select";
@@ -10,12 +12,14 @@ export const Signup = () => {
  const [email, setEmail] = useState("erenvarli@test.com");
  const [phoneNumber, setPhoneNumber] = useState("0612345678");
  const [password, setPassword] = useState("Pass123@");
- const [users, setUsers] = useState([]);
- const [teams, setTeams] = useState([]);
+
+ const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
+ const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
+
  const [managerId, setManagerId] = useState("");
  const [teamsId, setTeamsId] = useState("");
 
- const userOptions = users.map((user: any) => ({
+ const managersOptions = managers.map((user: any) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
   value: user._id
@@ -28,23 +32,12 @@ export const Signup = () => {
  }));
 
  useEffect(() => {
-  console.log("Manager selected value => ", managerId)
-  console.log("Teams selected value => ", teamsId)
- }, [managerId, teamsId]);
-
- useEffect(() => {
-  fetchUsers();
-  fetchTeams();
+  fetchData()
  }, []);
 
- const fetchUsers = async () => {
-  const data = await getUsers();
-  setUsers(data);
- }
-
- const fetchTeams = async () => {
-  const data = await getTeams();
-  setTeams(data);
+ const fetchData = async () => {
+  await getUsers();
+  await getTeams();
  }
 
  const handleCreateUserAccount = () => {
@@ -83,7 +76,7 @@ export const Signup = () => {
      <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
     <div style={styles.inputBox}>
-     {users && <Select options={userOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
+     {managers && <Select options={managersOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
      {teams && <Select options={teamsOptions} placeholder="Sélectionnez une équipe" value={teamsId} onChange={(value) => setTeamsId(value)} />}
     </div>
     <div style={styles.button}>

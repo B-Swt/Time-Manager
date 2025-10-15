@@ -1,4 +1,12 @@
-const baseUrl = "http://localhost:8080/api";
+import store from "../store";
+import {
+  setEmployees,
+  setManagers,
+  setTeams,
+  setUsers,
+} from "../store/slices/loadedDataSlice";
+
+const baseUrl = "http://localhost:3000/api";
 
 export const createNewUser = async (payload: any) => {
   try {
@@ -37,6 +45,9 @@ export const getUsers = async () => {
     }
 
     const data = await response.json();
+    store.dispatch(setUsers(data));
+    store.dispatch(setManagers());
+    store.dispatch(setEmployees());
     return data;
   } catch (error) {
     console.error("Error creating user:", error);
@@ -58,6 +69,7 @@ export const getTeams = async () => {
     }
 
     const data = await response.json();
+    store.dispatch(setTeams(data));
     return data;
   } catch (error) {
     console.error("Error creating user:", error);
