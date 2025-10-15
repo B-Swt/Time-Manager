@@ -85,7 +85,7 @@ export const Signup = () => {
     </div>
     <div className="flex-row input-box">
      {users && <Select options={userOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
-     {teams && <Select options={teamsOptions} placeholder="Sélectionnez un manager" value={teamsId} onChange={(value) => setTeamsId(value)} />}
+     {teams && <Select options={teamsOptions} placeholder="Sélectionnez une équipe" value={teamsId} onChange={(value) => setTeamsId(value)} />}
     </div>
     <div className="flex-row right margin-top">
      <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />
