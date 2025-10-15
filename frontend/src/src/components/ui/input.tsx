@@ -1,5 +1,4 @@
 import React from 'react';
-import "../../../ui.css";
 
 interface InputBasicProps {
  text: string;
@@ -12,10 +11,10 @@ interface InputBasicProps {
 export const InputBasic: React.FC<InputBasicProps> = ({ text, value, setValue, placeholder, xl }) => {
  return (
   <div>
-   <div className='flex-column'>
-    <label className='label'>{text}</label>
+   <div style={styles.flexColumn}>
+    <label style={styles.label}>{text}</label>
     <input
-     className={xl ? 'input-basic input-basic-xl' : 'input-basic'}
+     style={xl ? { ...styles.inputBasic, ...styles.inputBasicXl } : styles.inputBasic}
      type="text"
      value={value}
      onChange={(e) => setValue(e.target.value)}
@@ -24,4 +23,32 @@ export const InputBasic: React.FC<InputBasicProps> = ({ text, value, setValue, p
    </div>
   </div>
  );
+}
+
+const styles = {
+ flexColumn: {
+  display: 'flex',
+  flexDirection: 'column' as const,
+ },
+ inputBasic: {
+  backgroundColor: '#fff',
+  padding: '12px',
+  border: '1px solid #e2e8f0',
+  borderRadius: '10px',
+  lineHeight: '25px',
+  width: '400px',
+  boxSizing: 'border-box' as const,
+  fontSize: '13px',
+ },
+ inputBasicXl: {
+  width: '864px',
+ },
+ label: {
+  color: '#000',
+  textAlign: 'left' as const,
+  fontWeight: '500',
+  fontSize: '13px',
+  fontStyle: 'italic' as const,
+  marginBottom: '15px',
+ }
 }
