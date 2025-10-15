@@ -33,8 +33,8 @@ export const Signup = () => {
  }, [managerId, teamsId]);
 
  useEffect(() => {
-  //fetchUsers();
-  //fetchTeams();
+  fetchUsers();
+  fetchTeams();
  }, []);
 
  const fetchUsers = async () => {
