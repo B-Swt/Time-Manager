@@ -3,7 +3,6 @@ import { createNewUser, getTeams, getUsers } from "../../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/input";
 import Select from "../../components/ui/select";
-import "./signup.css";
 
 export const Signup = () => {
  const [firstName, setFirstName] = useState("Eren");
@@ -34,8 +33,8 @@ export const Signup = () => {
  }, [managerId, teamsId]);
 
  useEffect(() => {
-  fetchUsers();
-  fetchTeams();
+  //fetchUsers();
+  //fetchTeams();
  }, []);
 
  const fetchUsers = async () => {
@@ -65,32 +64,76 @@ export const Signup = () => {
  }
 
  return (
-  <div className="container">
+  <div style={styles.container}>
    <div>
-    <h3 className="title italic">Créer un compte</h3>
-    <p className="subtitle">Renseignez les informations de l'utilisateur puis validez. </p>
+    <h3 style={styles.title}>Créer un compte</h3>
+    <p style={styles.subTitle}>Renseignez les informations de l'utilisateur puis validez. </p>
    </div>
 
-   <div className="form">
-    <div className="flex-row input-box">
+   <div style={styles.form}>
+    <div style={styles.inputBox}>
      <InputBasic text="Prénom" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
      <InputBasic text="Nom" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
     </div>
-    <div className="flex-row input-box">
+    <div style={styles.inputBox}>
      <InputBasic text="Email" placeholder="Ex: marie.dupont@exemple.com" value={email} setValue={setEmail} xl />
     </div>
-    <div className="flex-row input-box">
+    <div style={styles.inputBox}>
      <InputBasic text="Téléphone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
      <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
-    <div className="flex-row input-box">
+    <div style={styles.inputBox}>
      {users && <Select options={userOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
      {teams && <Select options={teamsOptions} placeholder="Sélectionnez une équipe" value={teamsId} onChange={(value) => setTeamsId(value)} />}
     </div>
-    <div className="flex-row right margin-top">
+    <div style={styles.button}>
      <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />
     </div>
    </div>
   </div>
  )
+}
+
+const styles = {
+ container: {
+  border: '1px solid #e2e8f0',
+  backgroundColor: '#fff',
+  borderRadius: '20px',
+  padding: '25px',
+  width: '864px',
+  height: '700px',
+  display: 'flex',
+  flexDirection: 'column' as const,
+  margin: '0 auto',
+ },
+ form: {
+  marginTop: 50
+ },
+ title: {
+  color: '#000',
+  fontSize: '28px',
+  fontWeight: 'bold',
+  textAlign: 'left' as const,
+  marginBottom: 0,
+  fontStyle: 'italic',
+ },
+ subTitle: {
+  color: '#000',
+  fontSize: '13px',
+  fontWeight: '300',
+  textAlign: 'left' as const,
+ },
+ inputBox: {
+  display: 'flex',
+  flexDirection: 'row' as const,
+  justifyContent: 'space-between',
+  gap: '50px',
+  marginTop: '25px',
+ },
+ button: {
+  marginTop: 50,
+  marginBottom: 50,
+  display: 'flex',
+  justifyContent: 'flex-end',
+ }
 }
