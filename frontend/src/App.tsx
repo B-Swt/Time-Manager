@@ -8,7 +8,6 @@ const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/signup" element={<Signup />} />
-      <Route path="/signin" element={<SignIn />} />
       <Route path="/" element={<SignIn />} />
     </Routes>
   );
