@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
-import { Signup } from "./src/pages/Signup";
+import { Signup } from "./pages/Signup";
 import { SignIn } from "./pages/SignIn";
 
 const App: React.FC = () => {
