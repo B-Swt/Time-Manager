@@ -2,8 +2,8 @@ import React from 'react';
 
 interface InputBasicProps {
  text: string;
- value: string;
- setValue: React.Dispatch<React.SetStateAction<string>>;
+ value: string | number;
+ setValue: React.Dispatch<React.SetStateAction<string | number>>;
  placeholder?: string;
  xl?: boolean;
 }
