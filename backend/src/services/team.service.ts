@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { Team } from "../models/team.model";
 
 export async function getAll() {
-  return Team.find().populate("members manager");
+  return Team.find();
 }
 
 export async function getById(id: string) {

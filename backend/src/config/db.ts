@@ -3,7 +3,9 @@ import mongoose from "mongoose";
 // Ne pas toucher, connexion à la base de donnée
 export const connectDB = async (): Promise<void> => {
   try {
-    const uri = process.env.MONGODB_URI;
+    //const uri = process.env.MONGODB_URI ;
+    const uri =
+      "mongodb+srv://epitech_user:s2RO7Uz6YvUWsXnN@timemanager.u8p7fzl.mongodb.net/?retryWrites=true&w=majority&appName=TimeManager";
     console.log("mongo uri => ", uri);
     if (uri)
       mongoose
