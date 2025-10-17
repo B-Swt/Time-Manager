@@ -51,6 +51,8 @@ services:
     restart: always
     networks:
       - time_manager_net
+    ports:
+      - "8000:8000"
 
   # Nginx en frontal (reverse-proxy)
   # Expose le port 8080 externe → 80 interne et monte la config personnalisée
