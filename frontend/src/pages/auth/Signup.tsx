@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import { createNewUser, getTeams, getUsers } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import Button from "../../components/ui/button";
-import { InputBasic } from "../../components/ui/input";
+import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
 
 interface Manager {
