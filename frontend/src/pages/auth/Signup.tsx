@@ -1,21 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { createNewUser, getTeams, getUsers } from "../../api/requests";
-import type { RootState } from "../../store/index";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
-
-interface Manager {
- _id: string;
- firstName: string;
- lastName: string;
-}
-
-interface Team {
- _id: string;
- name: string;
-}
+import type { RootState } from "../../store/index";
+import type { Manager, Team } from "../../types/types";
 
 export const Signup = () => {
  const [firstName, setFirstName] = useState("Eren");

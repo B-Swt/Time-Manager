@@ -15,3 +15,14 @@ export interface Teams {
   manager_id: string;
   members: string;
 }
+
+export interface Manager {
+  _id: string;
+  firstName: string;
+  lastName: string;
+}
+
+export interface Team {
+  _id: string;
+  name: string;
+}
