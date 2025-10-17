@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { createNewUser, getTeams, getUsers } from "../../../api/requests";
-import type { RootState } from "../../../store/index";
+import { createNewUser, getTeams, getUsers } from "../../api/requests";
+import type { RootState } from "../../store/index";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/input";
 import Select from "../../components/ui/select";
+
+interface Manager {
+ _id: string;
+ firstName: string;
+ lastName: string;
+}
+
+interface Team {
+ _id: string;
+ name: string;
+}
 
 export const Signup = () => {
  const [firstName, setFirstName] = useState("Eren");
@@ -19,16 +30,16 @@ export const Signup = () => {
  const [managerId, setManagerId] = useState("");
  const [teamsId, setTeamsId] = useState("");
 
- const managersOptions = managers.map((user: any) => ({
+ const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
   value: user._id
  }));
 
- const teamsOptions = teams.map((teams: any) => ({
-  id: teams._id,
-  label: `${teams.name}`,
-  value: teams._id
+ const teamsOptions = teams.map((team: Team) => ({
+  id: team._id,
+  label: `${team.name}`,
+  value: team._id
  }));
 
  useEffect(() => {

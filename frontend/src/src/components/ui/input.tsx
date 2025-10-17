@@ -2,13 +2,13 @@ import React from 'react';
 
 interface InputBasicProps {
  text: string;
- value: any;
- setValue: React.Dispatch<React.SetStateAction<any>>;
+ value: string;
+ setValue: React.Dispatch<React.SetStateAction<string>>;
  placeholder?: string;
  xl?: boolean;
 }
 
-export const InputBasic: React.FC<InputBasicProps> = ({ text, value, setValue, placeholder, xl }) => {
+export const InputBasic = ({ text, value, setValue, placeholder, xl }: InputBasicProps) => {
  return (
   <div>
    <div style={styles.flexColumn}>
