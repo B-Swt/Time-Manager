@@ -5,8 +5,9 @@ export interface User {
   role: string;
   email: string;
   phoneNumber: string;
-  manager_id?: string;
-  teams_id?: string;
+  department?: string;
+  manager?: string;
+  team?: string;
 }
 
 export interface Teams {
@@ -21,6 +22,21 @@ export interface Manager {
   _id: string;
   firstName: string;
   lastName: string;
+  role: string;
+  email: string;
+  phoneNumber: string;
+  department?: string;
+}
+
+export interface Employee {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  email: string;
+  phoneNumber: string;
+  manager?: string;
+  team?: string;
 }
 
 export interface Team {

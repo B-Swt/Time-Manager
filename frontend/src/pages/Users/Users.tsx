@@ -1,18 +1,27 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
-import { getUsers } from "../../api/requests";
+import { getTeams, getUsers } from "../../api/requests";
 import type { RootState } from "../../store/index";
+import type { Employee } from "../../types/types";
 import { Signup } from "../auth/Signup";
+import { EditUser } from "./EditUser";
 import { TopBar } from "./TopBar";
 import { UsersTable } from "./UsersTable";
 
 export const Users = () => {
- const users = useSelector((state: RootState) => state.loadedData.detail.users)
+ const users = useSelector((state: RootState) => state.loadedData.detail.employees)
  const [showSignupForm, setShowSignupForm] = useState<boolean>(false);
+ const [editUserForm, setEditUserForm] = useState<boolean>(false);
+ const [selectedUser, setSelectedUser] = useState<Employee>();
 
  useEffect(() => {
-  getUsers();
- }, [])
+  fetchData()
+ }, []);
+
+ const fetchData = async () => {
+  await getUsers();
+  await getTeams();
+ }
 
  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
   if (e.target === e.currentTarget) {
@@ -26,12 +35,20 @@ export const Users = () => {
     <TopBar setShowSignupForm={setShowSignupForm} />
    </div>
    <div style={{ marginTop: 25 }}>
-    <UsersTable users={users} />
+    <UsersTable users={users} setSelectedUser={setSelectedUser} setEditUserForm={setEditUserForm} />
    </div>
    {showSignupForm &&
     <div style={styles.overlay} onClick={handleOverlayClick}>
-     <div style={styles.signupContainer}>
+     <div style={styles.containerWindow}>
       <Signup />
+     </div>
+    </div>
+   }
+
+   {editUserForm &&
+    <div style={styles.overlay} onClick={handleOverlayClick}>
+     <div style={styles.containerWindow}>
+      {selectedUser && <EditUser user={selectedUser} setEditUserForm={setEditUserForm} />}
      </div>
     </div>
    }
@@ -40,7 +57,7 @@ export const Users = () => {
 }
 
 
-const styles: { signupContainer: CSSProperties; overlay: CSSProperties } = {
+const styles: { containerWindow: CSSProperties; overlay: CSSProperties } = {
  overlay: {
   position: "fixed",
   top: 0,
@@ -53,7 +70,7 @@ const styles: { signupContainer: CSSProperties; overlay: CSSProperties } = {
   justifyContent: "center",
   alignItems: "center"
  },
- signupContainer: {
+ containerWindow: {
   position: "relative",
   backgroundColor: "white",
   borderRadius: 12,

@@ -3,15 +3,18 @@ import type { User } from "../../types/types";
 
 interface UsersTableProps {
  users?: User[];
+ setSelectedUser: (user: User) => void;
+ setEditUserForm: (val: boolean) => void;
 }
 
-export const UsersTable = ({ users = [] }: UsersTableProps) => {
+export const UsersTable = ({ users = [], setSelectedUser, setEditUserForm }: UsersTableProps) => {
  return (
   <div style={styles.table}>
    <table style={styles.tableElement}>
     <thead>
      <tr style={styles.headerRow}>
       <th style={styles.headerCell}>Name</th>
+      <th style={styles.headerCell}>Team</th>
       <th style={styles.headerCell}>Email</th>
       <th style={styles.headerCell}>Phone</th>
       <th style={styles.headerCell}>Role</th>
@@ -23,11 +26,17 @@ export const UsersTable = ({ users = [] }: UsersTableProps) => {
       users.map((user) => (
        <tr key={user._id} style={styles.row}>
         <td style={styles.cell}>{user.lastName} {user.firstName}</td>
+        <td style={styles.cell}>{user.team}</td>
         <td style={styles.cell}>{user.email}</td>
         <td style={styles.cell}>{user.phoneNumber}</td>
         <td style={styles.cell}>{user.role}</td>
         <td style={styles.cell}>
-         <button style={styles.actionButton}>Edit</button>
+         <button style={styles.actionButton} onClick={() => {
+          setSelectedUser(user)
+          setEditUserForm(true);
+         }}>
+          Edit
+         </button>
          <button style={{ ...styles.actionButton, ...styles.deleteButton }}>Delete</button>
         </td>
        </tr>

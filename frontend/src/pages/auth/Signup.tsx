@@ -17,19 +17,20 @@ export const Signup = () => {
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
  const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
 
- const [managerId, setManagerId] = useState("");
- const [teamsId, setTeamsId] = useState("");
+ const [manager, setManager] = useState("");
+ const [team, setTeam] = useState("");
+
 
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
-  value: user._id
+  value: `${user.firstName} ${user.lastName}`
  }));
 
  const teamsOptions = teams.map((team: Team) => ({
   id: team._id,
   label: `${team.name}`,
-  value: team._id
+  value: team.name
  }));
 
  useEffect(() => {
@@ -49,11 +50,11 @@ export const Signup = () => {
    phoneNumber,
    password,
    role: "employee",
-   manager_id: managerId,
-   team_id: teamsId
+   manager: manager,
+   team: team
   }
 
-  const req = createNewUser(payload);
+  createNewUser(payload);
  }
 
  return (
@@ -76,8 +77,8 @@ export const Signup = () => {
      <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
     <div style={styles.inputBox}>
-     {managers && <Select options={managersOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
-     {teams && <Select options={teamsOptions} placeholder="Sélectionnez une équipe" value={teamsId} onChange={(value) => setTeamsId(value)} />}
+     {managers && <Select type="manager" options={managersOptions} placeholder={manager ? manager : "Sélectionnez un manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={team ? team : "Sélectionnez une équipe"} value={team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={styles.button}>
      <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />

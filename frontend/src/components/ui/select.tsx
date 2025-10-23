@@ -13,6 +13,7 @@ interface SelectProps {
  value?: string;
  disabled?: boolean;
  className?: string;
+ type?: string
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -21,7 +22,8 @@ export const Select: React.FC<SelectProps> = ({
  onChange,
  value = "",
  disabled = false,
- className = ""
+ className = "",
+ type
 }) => {
  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   onChange(e.target.value);
@@ -60,7 +62,8 @@ export const Select: React.FC<SelectProps> = ({
      value={option.value}
      style={{ color: '#000000' }}
     >
-     {option.label}
+     {type === "teams" && option.label + " Managed by : J Manager"}
+     {type === "manager" && option.label}
     </option>
    ))}
   </select>
