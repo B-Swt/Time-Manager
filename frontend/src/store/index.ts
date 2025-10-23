@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import loadedDataReducer from "./slices/loadedDataSlice";
+import userDataReducer from "./slices/userDataSlice";
 
 const store = configureStore({
   reducer: {
     loadedData: loadedDataReducer,
+    userData: userDataReducer,
   },
 });
 
