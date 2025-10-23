@@ -9,6 +9,9 @@ export interface IUser extends Document {
   phoneNumber: string;
   password: string;
   role: string;
+  department: string;
+  manager: string;
+  team: string;
   authenticate: (password: string) => boolean;
 }
 
@@ -23,6 +26,9 @@ const userSchema = new Schema<IUser>({
     enum: ["employee", "manager", "admin"],
     default: "employee",
   },
+  department: { type: String },
+  manager: { type: String },
+  team: { type: String },
 });
 
 userSchema.methods.authenticate = async function (password: string) {
