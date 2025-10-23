@@ -22,7 +22,7 @@ export const UsersTable = ({ users = [], setSelectedUser, setEditUserForm }: Use
   if (userToDelete) {
    await deleteUser(userToDelete._id);
   }
-  getUsers();
+  await getUsers();
   setShowDeleteModal(false);
   setUserToDelete(null);
  };

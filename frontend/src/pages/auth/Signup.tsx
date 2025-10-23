@@ -7,7 +7,11 @@ import Select from "../../components/ui/select";
 import type { RootState } from "../../store/index";
 import type { Manager, Team } from "../../types/types";
 
-export const Signup = () => {
+interface SignupProps {
+ setShowSignupForm: (val: boolean) => void;
+}
+
+export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const [firstName, setFirstName] = useState("Eren");
  const [lastName, setLastName] = useState("Varli");
  const [email, setEmail] = useState("erenvarli@test.com");
@@ -42,7 +46,7 @@ export const Signup = () => {
   await getTeams();
  }
 
- const handleCreateUserAccount = () => {
+ const handleCreateUserAccount = async () => {
   const payload = {
    firstName,
    lastName,
@@ -55,6 +59,10 @@ export const Signup = () => {
   }
 
   createNewUser(payload);
+
+  if (setShowSignupForm) {
+   setShowSignupForm(false);
+  }
  }
 
  return (

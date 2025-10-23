@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
-import { getUsers, updateUser } from "../../api/requests";
+import { updateUser } from "../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
@@ -49,7 +49,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
   const req = await updateUser(user._id, payload)
   if (req) {
    setEditUserForm(false);
-   getUsers()
   }
  }
 

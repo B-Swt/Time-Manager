@@ -62,8 +62,7 @@ export const Select: React.FC<SelectProps> = ({
      value={option.value}
      style={{ color: '#000000' }}
     >
-     {type === "teams" && option.label + " Managed by : J Manager"}
-     {type === "manager" && option.label}
+     {option.label}
     </option>
    ))}
   </select>

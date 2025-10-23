@@ -24,9 +24,7 @@ export const Users = () => {
  }
 
  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-  if (e.target === e.currentTarget) {
-   setShowSignupForm(false);
-  }
+  if (e.target === e.currentTarget) setShowSignupForm(false);
  }
 
  return (
@@ -40,7 +38,7 @@ export const Users = () => {
    {showSignupForm &&
     <div style={styles.overlay} onClick={handleOverlayClick}>
      <div style={styles.containerWindow}>
-      <Signup />
+      <Signup setShowSignupForm={setShowSignupForm} />
      </div>
     </div>
    }
