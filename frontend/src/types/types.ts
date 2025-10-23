@@ -4,6 +4,7 @@ export interface User {
   lastName: string;
   role: string;
   email: string;
+  phoneNumber: string;
   manager_id?: string;
   teams_id?: string;
 }

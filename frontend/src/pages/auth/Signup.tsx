@@ -54,7 +54,6 @@ export const Signup = () => {
   }
 
   const req = createNewUser(payload);
-  alert(req);
  }
 
  return (
