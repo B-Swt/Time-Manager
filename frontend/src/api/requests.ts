@@ -77,6 +77,27 @@ export const updateUser = async (id: string, payload: any) => {
   }
 };
 
+export const deleteUser = async (id: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/users/${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    await response.json();
+    return true;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    return false;
+  }
+};
+
 export const getTeams = async () => {
   try {
     const response = await fetch(`${baseUrl}/teams`, {
