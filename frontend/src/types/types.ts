@@ -22,3 +22,16 @@ export interface Clock {
   arrival_time: string;
   departure_time: string;
 }
+
+export interface Employee {
+  _id: string;
+  userId: string;
+  manager_id: string;
+  team_id: string;
+}
+
+export interface Manager {
+  _id: string;
+  userId: string;
+  department: string;
+}
