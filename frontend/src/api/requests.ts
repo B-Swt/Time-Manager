@@ -119,3 +119,8 @@ export const getTeams = async () => {
     return false;
   }
 };
+
+export const fetchDataToStores = async () => {
+  await getUsers();
+  await getTeams();
+};

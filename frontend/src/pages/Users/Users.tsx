@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
-import { getTeams, getUsers } from "../../api/requests";
+import { fetchDataToStores } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import type { Employee } from "../../types/types";
 import { Signup } from "../auth/Signup";
@@ -15,13 +15,8 @@ export const Users = () => {
  const [selectedUser, setSelectedUser] = useState<Employee>();
 
  useEffect(() => {
-  fetchData()
- }, []);
-
- const fetchData = async () => {
-  await getUsers();
-  await getTeams();
- }
+  fetchDataToStores();
+ }, [editUserForm, showSignupForm]);
 
  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
   if (e.target === e.currentTarget) setShowSignupForm(false);
@@ -53,7 +48,6 @@ export const Users = () => {
   </>
  )
 }
-
 
 const styles: { containerWindow: CSSProperties; overlay: CSSProperties } = {
  overlay: {

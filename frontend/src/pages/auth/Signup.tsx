@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
-import { createNewUser, getTeams, getUsers } from "../../api/requests";
+import { createNewUser, fetchDataToStores } from "../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
@@ -24,7 +24,6 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const [manager, setManager] = useState("");
  const [team, setTeam] = useState("");
 
-
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
@@ -36,15 +35,6 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
   label: `${team.name}`,
   value: team.name
  }));
-
- useEffect(() => {
-  fetchData()
- }, []);
-
- const fetchData = async () => {
-  await getUsers();
-  await getTeams();
- }
 
  const handleCreateUserAccount = async () => {
   const payload = {
@@ -58,7 +48,8 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    team: team
   }
 
-  createNewUser(payload);
+  await createNewUser(payload);
+  fetchDataToStores();
 
   if (setShowSignupForm) {
    setShowSignupForm(false);

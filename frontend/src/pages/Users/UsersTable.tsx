@@ -31,6 +31,7 @@ export const UsersTable = ({ users = [], setSelectedUser, setEditUserForm }: Use
   setShowDeleteModal(false);
   setUserToDelete(null);
  };
+
  return (
   <>
    <div style={styles.table}>

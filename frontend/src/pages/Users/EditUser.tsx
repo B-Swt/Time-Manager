@@ -21,8 +21,8 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
  const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
 
- const [manager, setManager] = useState("");
- const [team, setTeam] = useState("");
+ const [manager, setManager] = useState(user.manager);
+ const [team, setTeam] = useState(user.team);
 
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
@@ -72,12 +72,12 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
     </div>
     <div style={styles.item}>
      <h6 style={styles.label}>Manager</h6>
-     {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
     </div>
 
     <div style={styles.item}>
      <h6 style={styles.label}>Team</h6>
-     {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={team} onChange={(value) => setTeam(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={{ marginTop: 25 }}>
      <Button text="Save changes" onClick={() => handleUpdateUser(user)} />
