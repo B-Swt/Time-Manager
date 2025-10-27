@@ -1,8 +1,6 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { Employee } from "../models/employee.model";
-import { Manager } from "../models/manager.model";
 import { User } from "../models/user.model";
 
 const JWT_SECRET = process?.env?.JWT_SECRET ?? "secretpsw55455";
@@ -45,12 +43,10 @@ export async function signup(request: Request, response: Response) {
     password,
     role,
     department,
-    manager_id,
-    team_id,
+    manager,
+    team,
   } = request.body;
   try {
-    const _manager = new Manager({});
-    const _employee = new Employee({});
     const alreadyAUser = await User.findOne({ email });
     if (alreadyAUser) {
       throw "User is already present in the database with this email address";
@@ -68,17 +64,15 @@ export async function signup(request: Request, response: Response) {
 
     const savedUser = await _user.save();
 
-    if (role === "manager") {
-      (_manager.userId = savedUser._id as any),
-        (_manager.department = department);
-      await _manager.save();
+    if (role === "manager" && department) {
+      savedUser.department = department;
+      await savedUser.save();
     }
 
-    if (role === "employee") {
-      _employee.userId = savedUser._id as any;
-      _employee.manager_id = manager_id;
-      _employee.team_id = team_id;
-      _employee.save();
+    if (role === "employee" && manager && team) {
+      savedUser.manager = manager;
+      savedUser.team = team;
+      await savedUser.save();
     }
 
     response.status(200).json({

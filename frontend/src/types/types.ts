@@ -4,8 +4,10 @@ export interface User {
   lastName: string;
   role: string;
   email: string;
-  manager_id?: string;
-  teams_id?: string;
+  phoneNumber: string;
+  department?: string;
+  manager?: string;
+  team?: string;
 }
 
 export interface Teams {
@@ -14,4 +16,30 @@ export interface Teams {
   description: string;
   manager_id: string;
   members: string;
+}
+
+export interface Manager {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  email: string;
+  phoneNumber: string;
+  department?: string;
+}
+
+export interface Employee {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  email: string;
+  phoneNumber: string;
+  manager?: string;
+  team?: string;
+}
+
+export interface Team {
+  _id: string;
+  name: string;
 }
