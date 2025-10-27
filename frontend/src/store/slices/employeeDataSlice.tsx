@@ -48,14 +48,14 @@ const employeeDataSlice = createSlice({
     // Action to update the employee's manager
     updateEmployeeManager: (state, action: PayloadAction<string>) => {
       if (state.currentEmployee) {
-        state.currentEmployee.manager_id = action.payload;
+        state.currentEmployee.manager = action.payload;
       }
     },
 
     // Action to update the employee's team
     updateEmployeeTeam: (state, action: PayloadAction<string>) => {
       if (state.currentEmployee) {
-        state.currentEmployee.team_id = action.payload;
+        state.currentEmployee.team = action.payload;
       }
     },
 
