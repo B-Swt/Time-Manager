@@ -5,10 +5,11 @@ import {
   setTeams,
   setUsers,
 } from "../store/slices/loadedDataSlice";
+import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
 
-export const createNewUser = async (payload: any) => {
+export const createNewUser = async (payload: User) => {
   try {
     const response = await fetch(`${baseUrl}/auth/signup`, {
       method: "POST",
@@ -55,7 +56,7 @@ export const getUsers = async () => {
   }
 };
 
-export const updateUser = async (id: string, payload: any) => {
+export const updateUser = async (id: string, payload: User) => {
   try {
     const response = await fetch(`${baseUrl}/users/${id}`, {
       method: "PUT",
