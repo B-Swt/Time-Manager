@@ -1,23 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
-import { createNewUser, getTeams, getUsers } from "../../api/requests";
-import type { RootState } from "../../store/index";
+import { createNewUser, fetchDataToStores } from "../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
+import type { RootState } from "../../store/index";
+import type { Manager, Team } from "../../types/types";
 
-interface Manager {
- _id: string;
- firstName: string;
- lastName: string;
+interface SignupProps {
+ setShowSignupForm: (val: boolean) => void;
 }
 
-interface Team {
- _id: string;
- name: string;
-}
-
-export const Signup = () => {
+export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const [firstName, setFirstName] = useState("Eren");
  const [lastName, setLastName] = useState("Varli");
  const [email, setEmail] = useState("erenvarli@test.com");
@@ -27,31 +21,22 @@ export const Signup = () => {
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
  const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
 
- const [managerId, setManagerId] = useState("");
- const [teamsId, setTeamsId] = useState("");
+ const [manager, setManager] = useState("");
+ const [team, setTeam] = useState("");
 
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
-  value: user._id
+  value: `${user.firstName} ${user.lastName}`
  }));
 
  const teamsOptions = teams.map((team: Team) => ({
   id: team._id,
   label: `${team.name}`,
-  value: team._id
+  value: team.name
  }));
 
- useEffect(() => {
-  fetchData()
- }, []);
-
- const fetchData = async () => {
-  await getUsers();
-  await getTeams();
- }
-
- const handleCreateUserAccount = () => {
+ const handleCreateUserAccount = async () => {
   const payload = {
    firstName,
    lastName,
@@ -59,12 +44,16 @@ export const Signup = () => {
    phoneNumber,
    password,
    role: "employee",
-   manager_id: managerId,
-   team_id: teamsId
+   manager: manager,
+   team: team
   }
 
-  const req = createNewUser(payload);
-  alert(req);
+  await createNewUser(payload);
+  fetchDataToStores();
+
+  if (setShowSignupForm) {
+   setShowSignupForm(false);
+  }
  }
 
  return (
@@ -87,8 +76,8 @@ export const Signup = () => {
      <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
     <div style={styles.inputBox}>
-     {managers && <Select options={managersOptions} placeholder="Sélectionnez un manager" value={managerId} onChange={(value) => setManagerId(value)} />}
-     {teams && <Select options={teamsOptions} placeholder="Sélectionnez une équipe" value={teamsId} onChange={(value) => setTeamsId(value)} />}
+     {managers && <Select type="manager" options={managersOptions} placeholder={manager ? manager : "Sélectionnez un manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={team ? team : "Sélectionnez une équipe"} value={team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={styles.button}>
      <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />
