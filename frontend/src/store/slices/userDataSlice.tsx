@@ -2,12 +2,22 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { User } from "../../types/types";
 
 interface UserDataState {
+  firstname: string | null;
+  lastname: string | null;
+  email: string | null;
+  phoneNumber: string | null;
+  role: string | null;
   currentUser: User | null;
   isAuthenticated: boolean;
   token: string | null;
 }
 
 const initialState: UserDataState = {
+  firstname: null,
+  lastname: null,
+  email: null,
+  phoneNumber: null,
+  role: null,
   currentUser: null,
   isAuthenticated: false,
   token: null,
