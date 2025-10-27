@@ -18,6 +18,13 @@ export interface Teams {
   members: string;
 }
 
+export interface Clock {
+  _id: string;
+  userId: string;
+  arrival_time: string;
+  departure_time: string;
+}
+
 export interface Manager {
   _id: string;
   firstName: string;
