@@ -5,9 +5,41 @@ import {
   setTeams,
   setUsers,
 } from "../store/slices/loadedDataSlice";
+import { loginUser as loginUserAction } from "../store/slices/userDataSlice";
 import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
+
+export const loginUser = async (email: string, password: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/auth/signin`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const { token, user } = data.body;
+
+    // Dispatch to Redux store
+    store.dispatch(loginUserAction({ user, token }));
+
+    return { success: true, token, user };
+  } catch (error) {
+    console.error("Error logging in:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Login failed"
+    };
+  }
+};
 
 export const createNewUser = async (payload: User) => {
   try {
