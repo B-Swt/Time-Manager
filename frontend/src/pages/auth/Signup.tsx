@@ -12,11 +12,11 @@ interface SignupProps {
 }
 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
- const [firstName, setFirstName] = useState("Eren");
- const [lastName, setLastName] = useState("Varli");
- const [email, setEmail] = useState("erenvarli@test.com");
- const [phoneNumber, setPhoneNumber] = useState("0612345678");
- const [password, setPassword] = useState("Pass123@");
+ const [firstName, setFirstName] = useState();
+ const [lastName, setLastName] = useState();
+ const [email, setEmail] = useState();
+ const [phoneNumber, setPhoneNumber] = useState();
+ const [password, setPassword] = useState();
  const [role, setRole] = useState("employee");
 
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
