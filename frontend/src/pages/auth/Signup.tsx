@@ -8,7 +8,7 @@ import type { RootState } from "../../store/index";
 import type { Manager, Team } from "../../types/types";
 
 interface SignupProps {
- setShowSignupForm: (val: boolean) => void;
+ setShowSignupForm?: (val: boolean) => void;
 }
 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
@@ -17,6 +17,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const [email, setEmail] = useState("erenvarli@test.com");
  const [phoneNumber, setPhoneNumber] = useState("0612345678");
  const [password, setPassword] = useState("Pass123@");
+ const [role, setRole] = useState("employee");
 
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
  const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
@@ -36,6 +37,11 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
   value: team.name
  }));
 
+ const roleOptions = [
+  { id: "employee", label: "Employee", value: "employee" },
+  { id: "manager", label: "Manager", value: "manager" },
+ ];
+
  const handleCreateUserAccount = async () => {
   const payload = {
    firstName,
@@ -43,7 +49,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    email,
    phoneNumber,
    password,
-   role: "employee",
+   role: role,
    manager: manager,
    team: team
   }
@@ -76,8 +82,11 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
      <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
     <div style={styles.inputBox}>
-     {managers && <Select type="manager" options={managersOptions} placeholder={manager ? manager : "Sélectionnez un manager"} value={manager} onChange={(value) => setManager(value)} />}
-     {teams && <Select type="teams" options={teamsOptions} placeholder={team ? team : "Sélectionnez une équipe"} value={team} onChange={(value) => setTeam(value)} />}
+     <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
+    </div>
+    <div style={styles.inputBox}>
+     {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Sélectionnez un manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Sélectionnez une équipe"} value={team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={styles.button}>
      <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />
