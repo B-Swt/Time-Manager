@@ -14,8 +14,9 @@ export interface Teams {
   _id: string;
   name: string;
   description: string;
-  manager_id: string;
-  members: string;
+  manager: string;
+  manager_id?: string;
+  members: string[];
 }
 
 export interface Clock {
