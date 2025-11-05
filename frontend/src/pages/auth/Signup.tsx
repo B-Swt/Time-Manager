@@ -8,7 +8,7 @@ import type { RootState } from "../../store/index";
 import type { Manager, Team } from "../../types/types";
 
 interface SignupProps {
- setShowSignupForm: (val: boolean) => void;
+ setShowSignupForm?: (val: boolean) => void;
 }
 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {

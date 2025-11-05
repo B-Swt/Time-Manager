@@ -19,10 +19,11 @@ export interface Teams {
 }
 
 export interface Clock {
-  _id: string;
   userId: string;
-  arrival_time: string;
-  departure_time: string;
+  userFirstName?: string;
+  userLastName?: string;
+  arrival_time?: string;
+  departure_time?: string;
 }
 
 export interface Manager {
