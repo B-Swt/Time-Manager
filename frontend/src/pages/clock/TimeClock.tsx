@@ -84,7 +84,7 @@ export const TimeClock = () => {
 
 const styles: { container: CSSProperties; topBar: CSSProperties; buttonPrimary: CSSProperties; buttonSecondary: CSSProperties; title: CSSProperties, titleSmall: CSSProperties; buttonsContainer: CSSProperties; labelArrival: CSSProperties; labelDepart: CSSProperties; timeContainer: CSSProperties } = {
  topBar: {
-  backgroundColor: "#2f2f2fff",
+  backgroundColor: "#fff",
   borderRadius: 12,
   display: "flex",
   flexDirection: "row",
@@ -95,7 +95,7 @@ const styles: { container: CSSProperties; topBar: CSSProperties; buttonPrimary: 
  },
  container: {
   border: '1px solid #e2e8f0',
-  backgroundColor: '#313131ff',
+  backgroundColor: '#fff',
   borderRadius: 12,
   padding: '20px',
   display: 'flex',
