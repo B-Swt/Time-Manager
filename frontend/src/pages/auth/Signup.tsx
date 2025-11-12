@@ -75,25 +75,25 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
 
    <div style={styles.form}>
     <div style={styles.inputBox}>
-     <InputBasic text="Prénom" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
-     <InputBasic text="Nom" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
+     <InputBasic text="FirstName" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
+     <InputBasic text="LastName" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
     </div>
     <div style={styles.inputBox}>
      <InputBasic text="Email" placeholder="Ex: marie.dupont@exemple.com" value={email} setValue={setEmail} xl />
     </div>
     <div style={styles.inputBox}>
-     <InputBasic text="Téléphone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
-     <InputBasic text="Mot de passe" placeholder="●●●●●" value={password} setValue={setPassword} />
+     <InputBasic text="PhoneNumber" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
+     <InputBasic text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
     </div>
     <div style={styles.inputBox}>
      <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
     </div>
     <div style={styles.inputBox}>
-     {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Sélectionnez un manager"} value={manager} onChange={(value) => setManager(value)} />}
-     {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Sélectionnez une équipe"} value={team} onChange={(value) => setTeam(value)} />}
+     {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={styles.button}>
-     <Button text="Créer le compte" onClick={handleCreateUserAccount} type="submit" />
+     <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
     </div>
    </div>
   </div>
