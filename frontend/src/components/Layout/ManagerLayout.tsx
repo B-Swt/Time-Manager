@@ -1,5 +1,4 @@
 import React from "react";
-import { Sidebar } from "../Sidebar";
 
 interface ManagerLayoutProps {
   children: React.ReactNode;
@@ -8,7 +7,6 @@ interface ManagerLayoutProps {
 export const ManagerLayout: React.FC<ManagerLayoutProps> = ({ children }) => {
   return (
     <div style={styles.container}>
-      <Sidebar />
       <main style={styles.main}>{children}</main>
     </div>
   );

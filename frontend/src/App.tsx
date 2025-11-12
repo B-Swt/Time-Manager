@@ -1,12 +1,13 @@
 import React, { useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
 import { Signup } from "./pages/auth/Signup";
-import { Users } from "./pages/Users/Users";
-import { Teams } from "./pages/Teams/Teams";
 import { ManagerDashboard } from "./pages/Dashboard/ManagerDashboard";
+import { Teams } from "./pages/Teams/Teams";
+import { Users } from "./pages/Users/Users";
 import { loginUser } from "./store/slices/userDataSlice";
 
 const App: React.FC = () => {
@@ -16,7 +17,7 @@ const App: React.FC = () => {
   useEffect(() => {
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
     const userStr = localStorage.getItem("user") || sessionStorage.getItem("user");
-    
+
     if (token && userStr) {
       try {
         const user = JSON.parse(userStr);
@@ -28,14 +29,17 @@ const App: React.FC = () => {
   }, [dispatch]);
 
   return (
-    <Routes>
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/signin" element={<SignIn />} />
-      <Route path="/dashboard/manager" element={<ManagerDashboard />} />
-      <Route path="/users" element={<Users />} />
-      <Route path="/teams" element={<Teams />} />
-      <Route path="/" element={<SignIn />} />
-    </Routes>
+    <>
+      <Sidebar />
+      <Routes>
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/dashboard/manager" element={<ManagerDashboard />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/teams" element={<Teams />} />
+        <Route path="/" element={<SignIn />} />
+      </Routes>
+    </>
   );
 };
 export default App;

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { createNewUser, fetchDataToStores } from "../../api/requests";
+import { createNewUser, fetchDataToStores, getUsers } from "../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
@@ -12,11 +12,11 @@ interface SignupProps {
 }
 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
- const [firstName, setFirstName] = useState();
- const [lastName, setLastName] = useState();
- const [email, setEmail] = useState();
- const [phoneNumber, setPhoneNumber] = useState();
- const [password, setPassword] = useState();
+ const [firstName, setFirstName] = useState("");
+ const [lastName, setLastName] = useState("");
+ const [email, setEmail] = useState("");
+ const [phoneNumber, setPhoneNumber] = useState("");
+ const [password, setPassword] = useState("");
  const [role, setRole] = useState("employee");
 
  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
@@ -61,6 +61,10 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    setShowSignupForm(false);
   }
  }
+
+ useEffect(() => {
+  getUsers();
+ }, []);
 
  return (
   <div style={styles.container}>
