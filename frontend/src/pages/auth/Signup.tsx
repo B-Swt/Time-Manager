@@ -28,13 +28,13 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
-  value: `${user.firstName} ${user.lastName}`
+    value: user._id
  }));
 
  const teamsOptions = teams.map((team: Team) => ({
   id: team._id,
   label: `${team.name}`,
-  value: team.name
+    value: team._id
  }));
 
  const roleOptions = [
@@ -89,8 +89,8 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
      <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
     </div>
     <div style={styles.inputBox}>
-     {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
-     {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
+     {managers && <Select type="manager" options={managersOptions} placeholder={"Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+     {teams && <Select type="teams" options={teamsOptions} placeholder={"Select a team"} value={team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={styles.button}>
      <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
