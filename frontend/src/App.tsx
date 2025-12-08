@@ -6,10 +6,10 @@ import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
 import { Signup } from "./pages/auth/Signup";
 import { TimeClock } from "./pages/clock/TimeClock";
-import { ManagerDashboard } from "./pages/Dashboard/ManagerDashboard";
 import { Teams } from "./pages/Teams/Teams";
 import { Users } from "./pages/Users/Users";
 import { loginUser } from "./store/slices/userDataSlice";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 const App: React.FC = () => {
   const dispatch = useDispatch();
@@ -31,11 +31,10 @@ const App: React.FC = () => {
 
   return (
     <>
-      <Sidebar />
       <Routes>
         <Route path="/signup" element={<Signup />} />
         <Route path="/signin" element={<SignIn />} />
-        <Route path="/dashboard/manager" element={<ManagerDashboard />} />
+        <Route path="/dashboard/" element={<Dashboard />} />
         <Route path="/users" element={<Users />} />
         <Route path="/teams" element={<Teams />} />
         <Route path="/time-clock" element={<TimeClock />} />

@@ -1,20 +1,38 @@
 import React from "react";
-import { ManagerLayout } from "../../components/Layout/ManagerLayout";
+import Box from "./components/Box";
+import MiddleBox from "./components/MiddleBox";
+import BottomBox from "./components/BottomBox";
 
 export const ManagerDashboard: React.FC = () => {
   return (
-    <ManagerLayout>
       <div style={styles.container}>
-        {/* Waiting Darryl's work to merge or delete this file */}
+        <div style={styles.topContainer}>
+          <Box title="Today total time" content="8:30"/>
+          <Box title="Active employees" content="15"/>
+          <Box title="Weekly Avg" content="42"/>
+          <Box title="Late Arrival" content="7:15"/>
+        </div>
+        <div>
+          <MiddleBox />
+        </div>
+        <div>
+          <BottomBox />
+        </div>
       </div>
-    </ManagerLayout>
   );
 };
 
-const styles: { [key: string]: React.CSSProperties } = {
+const styles = {
   container: {
-    padding: "40px",
-    minHeight: "100vh",
+    flex: 1,
+    flexDirection: "column" as const,
+    display: "flex",
+    gap: "20px",
+  },
+  topContainer: {
+    display: "flex",
+    gap: "20px",
+    marginBottom: "20px",
   },
 };
 
