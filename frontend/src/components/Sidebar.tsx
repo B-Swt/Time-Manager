@@ -4,11 +4,22 @@ import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../store";
 import { logoutUser } from "../store/slices/userDataSlice";
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  onCollapseChange?: (isCollapsed: boolean) => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
   const currentUser = useSelector((state: RootState) => state.userData.currentUser);
+  const [isCollapsed, setIsCollapsed] = React.useState(false);
+  
+  const toggleCollapse = () => {
+    const newState = !isCollapsed;
+    setIsCollapsed(newState);
+    onCollapseChange?.(newState);
+  };
 
   const handleLogout = () => {
     dispatch(logoutUser());
@@ -20,26 +31,37 @@ export const Sidebar: React.FC = () => {
   };
 
   const menuItems = [
-    { path: "/dashboard/manager", label: "Dashboard" },
+    { path: "/dashboard/", label: "Dashboard" },
     { path: "/teams", label: "Teams", requiredRole: "manager" },
     { path: "/users", label: "Users", requiredRole: "manager" },
   ];
 
   return (
-    <aside style={styles.sidebar}>
+    <aside style={{...styles.sidebar, width: isCollapsed ? "80px" : "260px"}}>
       <div style={styles.sidebarHeader}>
-        <h2 style={styles.logo}>Time Manager</h2>
+        <div style={styles.headerTop}>
+          <h2 style={{...styles.logo, display: isCollapsed ? "none" : "block"}}>Time Manager</h2>
+          <button 
+            onClick={toggleCollapse} 
+            style={styles.toggleButton}
+            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {isCollapsed ? "→" : "←"}
+          </button>
+        </div>
         {currentUser && (
           <div style={styles.userInfo}>
             <div style={styles.userAvatar}>
               {currentUser.firstName?.[0]}{currentUser.lastName?.[0]}
             </div>
-            <div style={styles.userDetails}>
-              <p style={styles.userName}>
-                {currentUser.firstName} {currentUser.lastName}
-              </p>
-              <p style={styles.userRole}>{currentUser.role}</p>
-            </div>
+            {!isCollapsed && (
+              <div style={styles.userDetails}>
+                <p style={styles.userName}>
+                  {currentUser.firstName} {currentUser.lastName}
+                </p>
+                <p style={styles.userRole}>{currentUser.role}</p>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -56,17 +78,30 @@ export const Sidebar: React.FC = () => {
                 style={{
                   ...styles.navItem,
                   ...(isActive ? styles.navItemActive : {}),
+                  justifyContent: isCollapsed ? "center" : "flex-start",
                 }}
+                title={isCollapsed ? item.label : undefined}
               >
-                <span style={styles.navLabel}>{item.label}</span>
+                <span style={{...styles.navLabel, display: isCollapsed ? "none" : "block"}}>
+                  {isCollapsed ? item.label[0] : item.label}
+                </span>
               </button>
             );
           })}
       </nav>
 
       <div style={styles.sidebarFooter}>
-        <button onClick={handleLogout} style={styles.logoutButton}>
-          <span style={styles.navLabel}>Logout</span>
+        <button 
+          onClick={handleLogout} 
+          style={{
+            ...styles.logoutButton,
+            justifyContent: isCollapsed ? "center" : "flex-start",
+          }}
+          title={isCollapsed ? "Logout" : undefined}
+        >
+          <span style={{...styles.navLabel, display: isCollapsed ? "none" : "block"}}>
+            {isCollapsed ? "⎋" : "Logout"}
+          </span>
         </button>
       </div>
     </aside>
@@ -86,21 +121,43 @@ const styles: { [key: string]: React.CSSProperties } = {
     top: 0,
     zIndex: 1000,
     borderRight: "1px solid #e0e0e0",
+    transition: "width 0.3s ease-in-out",
   },
   sidebarHeader: {
     padding: "24px 20px",
     borderBottom: "1px solid #e0e0e0",
   },
+  headerTop: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: "24px",
+  },
   logo: {
     fontSize: "20px",
     fontWeight: "700",
-    margin: "0 0 24px 0",
+    margin: "0",
     color: "#1a1a2e",
+    transition: "opacity 0.2s ease-in-out",
+  },
+  toggleButton: {
+    backgroundColor: "transparent",
+    border: "1px solid #e0e0e0",
+    borderRadius: "6px",
+    padding: "6px 10px",
+    cursor: "pointer",
+    fontSize: "16px",
+    color: "#666",
+    transition: "all 0.2s ease-in-out",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   userInfo: {
     display: "flex",
     alignItems: "center",
     gap: "12px",
+    transition: "all 0.3s ease-in-out",
   },
   userAvatar: {
     width: "40px",
@@ -117,6 +174,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   userDetails: {
     flex: 1,
+    transition: "opacity 0.2s ease-in-out",
   },
   userName: {
     margin: 0,
@@ -148,7 +206,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontSize: "14px",
     fontWeight: "500",
     cursor: "pointer",
-    transition: "all 0.2s",
+    transition: "all 0.2s ease-in-out",
     textAlign: "left",
     width: "100%",
   },
@@ -159,6 +217,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   navLabel: {
     fontSize: "14px",
+    transition: "opacity 0.2s ease-in-out",
   },
   sidebarFooter: {
     padding: "20px",
@@ -176,7 +235,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontSize: "14px",
     fontWeight: "500",
     cursor: "pointer",
-    transition: "all 0.2s",
+    transition: "all 0.2s ease-in-out",
     width: "100%",
   },
   main: {

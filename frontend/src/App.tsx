@@ -13,8 +13,8 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 
 const App: React.FC = () => {
   const dispatch = useDispatch();
+  const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
 
-  // Restore user from localStorage/sessionStorage on app load
   useEffect(() => {
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
     const userStr = localStorage.getItem("user") || sessionStorage.getItem("user");
@@ -30,17 +30,20 @@ const App: React.FC = () => {
   }, [dispatch]);
 
   return (
-    <>
-      <Routes>
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/dashboard/" element={<Dashboard />} />
-        <Route path="/users" element={<Users />} />
-        <Route path="/teams" element={<Teams />} />
-        <Route path="/time-clock" element={<TimeClock />} />
-        <Route path="/" element={<SignIn />} />
-      </Routes>
-    </>
+    <div>
+      <Sidebar onCollapseChange={setSidebarCollapsed} />
+      <div style={{ marginLeft: sidebarCollapsed ? "80px" : "260px", transition: "margin-left 0.3s ease-in-out" }}>
+        <Routes>
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/dashboard/" element={<Dashboard />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/teams" element={<Teams />} />
+          <Route path="/time-clock" element={<TimeClock />} />
+          <Route path="/" element={<SignIn />} />
+        </Routes>
+      </div>
+    </div>
   );
 };
 export default App;
