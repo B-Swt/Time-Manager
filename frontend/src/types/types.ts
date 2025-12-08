@@ -14,8 +14,9 @@ export interface Teams {
   _id: string;
   name: string;
   description: string;
-  manager_id: string;
-  members: string;
+  manager: string;
+  manager_id?: string;
+  members: string[];
 }
 
 export interface Clock {
@@ -50,4 +51,13 @@ export interface Employee {
 export interface Team {
   _id: string;
   name: string;
+}
+export interface UserDataState {
+  firstname: string | null;
+  lastname: string | null;
+  email: string | null;
+  phoneNumber: string | null;
+  role: string | null;
+  isAuthenticated: boolean;
+  token: string | null;
 }

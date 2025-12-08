@@ -6,10 +6,43 @@ import {
   setTeams,
   setUsers,
 } from "../store/slices/loadedDataSlice";
+import { loginUser as loginUserAction } from "../store/slices/userDataSlice";
+import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
 
-export const createNewUser = async (payload: any) => {
+export const loginUser = async (email: string, password: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/auth/signin`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const { token, user } = data.body;
+
+    // Dispatch to Redux store
+    store.dispatch(loginUserAction({ user, token }));
+
+    return { success: true, token, user };
+  } catch (error) {
+    console.error("Error logging in:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Login failed"
+    };
+  }
+};
+
+export const createNewUser = async (payload: User) => {
   try {
     const response = await fetch(`${baseUrl}/auth/signup`, {
       method: "POST",
@@ -51,12 +84,12 @@ export const getUsers = async () => {
     store.dispatch(setEmployees());
     return data;
   } catch (error) {
-    console.error("Error creating user:", error);
+    console.error("Error fetching users:", error);
     return false;
   }
 };
 
-export const updateUser = async (id: string, payload: any) => {
+export const updateUser = async (id: string, payload: User) => {
   try {
     const response = await fetch(`${baseUrl}/users/${id}`, {
       method: "PUT",
@@ -116,8 +149,86 @@ export const getTeams = async () => {
     store.dispatch(setTeams(data));
     return data;
   } catch (error) {
-    console.error("Error creating user:", error);
+    console.error("Error fetching teams:", error);
     return false;
+  }
+};
+
+export const createTeam = async (payload: { 
+  name: string; 
+  description?: string; 
+  manager?: string;
+  members?: string[];
+}) => {
+  try {
+    const response = await fetch(`${baseUrl}/teams`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${store.getState().userData.token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to create team");
+    }
+
+    // Refresh teams list
+    await fetchDataToStores();
+    
+    return await response.json();
+  } catch (error) {
+    console.error("Error creating team:", error);
+    throw error;
+  }
+};
+
+export const updateTeam = async (teamId: string, payload: { name: string; members: string[] }) => {
+  try {
+    const response = await fetch(`${baseUrl}/teams/${teamId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${store.getState().userData.token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to update team");
+    }
+
+    // Refresh teams list
+    await fetchDataToStores();
+    
+    return await response.json();
+  } catch (error) {
+    console.error("Error updating team:", error);
+    throw error;
+  }
+};
+
+export const deleteTeam = async (teamId: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/teams/${teamId}`, {
+      method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${store.getState().userData.token}`,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to delete team");
+    }
+
+    // Refresh teams list
+    await fetchDataToStores();
+    
+    return await response.json();
+  } catch (error) {
+    console.error("Error deleting team:", error);
+    throw error;
   }
 };
 

@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { loginUser } from "../../store/slices/userDataSlice";
 
 export const SignIn: React.FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -26,11 +29,12 @@ export const SignIn: React.FC = () => {
       });
 
       const data = await response.json();
-      console.log("Response status:", response.status);
-      console.log("Response data:", data);
 
       if (response.ok) {
         const { token, user } = data.body;
+        
+        // Update Redux store
+        dispatch(loginUser({ user, token }));
         
         if (rememberMe) {
           localStorage.setItem("token", token);
@@ -41,10 +45,9 @@ export const SignIn: React.FC = () => {
         }
 
         setSuccess(`Welcome back, ${user.firstName || user.email}!`);
-        console.log("Sign in successful:", { token, user });
         
         if (user.role === "manager") {
-          navigate("/dashboard/manager");
+          navigate("/teams");
         } else {
           navigate("/dashboard/employee");
         }

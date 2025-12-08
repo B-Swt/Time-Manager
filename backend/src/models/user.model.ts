@@ -10,8 +10,8 @@ export interface IUser extends Document {
   password: string;
   role: string;
   department: string;
-  manager: string;
-  team: string;
+  manager: Types.ObjectId | null;
+  team: Types.ObjectId | null;
   authenticate: (password: string) => boolean;
 }
 
@@ -27,8 +27,8 @@ const userSchema = new Schema<IUser>({
     default: "employee",
   },
   department: { type: String },
-  manager: { type: String },
-  team: { type: String },
+  manager: { type: Schema.Types.ObjectId, ref: "User", default: null },
+  team: { type: Schema.Types.ObjectId, ref: "Team", default: null },
 });
 
 userSchema.methods.authenticate = async function (password: string) {
