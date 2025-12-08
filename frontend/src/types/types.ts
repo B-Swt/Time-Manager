@@ -55,8 +55,9 @@ export interface Team {
 }
 export interface UserDataState {
   user: {
-    firstname: string | null;
-    lastname: string | null;
+    _id: string | null;
+    firstName: string | null;
+    lastName: string | null;
     email: string | null;
     phoneNumber: string | null;
     role: string | null;

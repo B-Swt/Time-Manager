@@ -13,7 +13,7 @@ export const Teams = () => {
   const navigate = useNavigate();
   const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
   const users = useSelector((state: RootState) => state.loadedData.detail.users);
-  const currentUser = useSelector((state: RootState) => state.userData.currentUser);
+  const currentUser = useSelector((state: RootState) => state.userData.user);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTeam, setSelectedTeam] = useState<TeamType | null>(null);

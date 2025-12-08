@@ -12,7 +12,7 @@ import { ManagerLayout } from "../../components/Layout/ManagerLayout";
 
 export const Users = () => {
  const navigate = useNavigate();
- const currentUser = useSelector((state: RootState) => state.userData.currentUser);
+ const currentUser = useSelector((state: RootState) => state.userData.user);
  const users = useSelector((state: RootState) => state.loadedData.detail.employees)
  const [showSignupForm, setShowSignupForm] = useState<boolean>(false);
  const [editUserForm, setEditUserForm] = useState<boolean>(false);

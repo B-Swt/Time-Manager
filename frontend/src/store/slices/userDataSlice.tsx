@@ -4,8 +4,9 @@ import type { UserDataState } from "../../types/types";
 
 const initialState: UserDataState = {
   user: {
-    firstname: null,
-    lastname: null,
+    _id: null,
+    firstName: null,
+    lastName: null,
     email: null,
     phoneNumber: null,
     role: null,
@@ -23,8 +24,9 @@ const userDataSlice = createSlice({
 
       const { firstName, lastName, email, phoneNumber, role} = action.payload.user;
       const { token, isAuthenticated } = action.payload;
-      state.user.firstname = firstName;
-      state.user.lastname = lastName;
+      state.user._id = action.payload.user._id;
+      state.user.firstName = firstName;
+      state.user.lastName = lastName;
       state.user.email = email;
       state.user.phoneNumber = phoneNumber;
       state.user.role = role;
@@ -33,8 +35,9 @@ const userDataSlice = createSlice({
     },
 
     logoutUser: (state) => {
-      state.user.firstname = null;
-      state.user.lastname = null;
+      state.user._id = null;
+      state.user.firstName = null;
+      state.user.lastName = null;
       state.user.email = null;
       state.user.phoneNumber = null;
       state.user.role = null;
