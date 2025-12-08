@@ -12,9 +12,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
-  const currentUser = useSelector((state: RootState) => state.userData.currentUser);
+  const currentUser = useSelector((state: RootState) => state.userData.user);
   const [isCollapsed, setIsCollapsed] = React.useState(false);
-  
+
   const toggleCollapse = () => {
     const newState = !isCollapsed;
     setIsCollapsed(newState);
@@ -32,8 +32,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
 
   const menuItems = [
     { path: "/dashboard/", label: "Dashboard" },
-    { path: "/teams", label: "Teams", requiredRole: "manager" },
-    { path: "/users", label: "Users", requiredRole: "manager" },
+    { path: "/teams/", label: "Teams", requiredRole: "manager" },
+    { path: "/users/", label: "Users", requiredRole: "manager" },
   ];
 
   return (
