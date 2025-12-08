@@ -5,7 +5,7 @@ import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
 import type { RootState } from "../../store/index";
-import type { Manager, Team } from "../../types/types";
+import type { Manager, Team, User } from "../../types/types";
 
 interface SignupProps {
  setShowSignupForm?: (val: boolean) => void;
@@ -54,7 +54,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    team: team
   }
 
-  await createNewUser(payload);
+  await createNewUser(payload as User);
   fetchDataToStores();
 
   if (setShowSignupForm) {

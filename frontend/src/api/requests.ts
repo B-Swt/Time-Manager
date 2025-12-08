@@ -6,7 +6,7 @@ import {
   setTeams,
   setUsers,
 } from "../store/slices/loadedDataSlice";
-import { loginUser as loginUserAction } from "../store/slices/userDataSlice";
+import { loginUser as loginUserAction, setUserData } from "../store/slices/userDataSlice";
 import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
@@ -29,7 +29,7 @@ export const loginUser = async (email: string, password: string) => {
     const data = await response.json();
     const { token, user } = data.body;
 
-    // Dispatch to Redux store
+    store.dispatch(setUserData({user}));
     store.dispatch(loginUserAction({ user, token }));
 
     return { success: true, token, user };

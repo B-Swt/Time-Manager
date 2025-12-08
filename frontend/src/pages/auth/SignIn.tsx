@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { data, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { loginUser } from "../../store/slices/userDataSlice";
+import { loginUser } from "../../api/requests";
 
 export const SignIn: React.FC = () => {
   const navigate = useNavigate();
@@ -20,37 +20,19 @@ export const SignIn: React.FC = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/auth/signin", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      const response = await loginUser(email, password);
 
-      const data = await response.json();
-
-      if (response.ok) {
-        const { token, user } = data.body;
+      if (response.success) {
         
-        // Update Redux store
-        dispatch(loginUser({ user, token }));
-        
-        if (rememberMe) {
+        /*if (rememberMe) {
           localStorage.setItem("token", token);
           localStorage.setItem("user", JSON.stringify(user));
         } else {
           sessionStorage.setItem("token", token);
           sessionStorage.setItem("user", JSON.stringify(user));
         }
-
-        setSuccess(`Welcome back, ${user.firstName || user.email}!`);
-        
-        if (user.role === "manager") {
-          navigate("/teams");
-        } else {
-          navigate("/dashboard/employee");
-        }
+        */
+          navigate("/dashboard/");
       } else {
         setError("Incorrect email or password. Please try again.");
       }
