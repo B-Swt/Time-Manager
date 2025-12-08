@@ -22,7 +22,7 @@ const Dashboard = () => {
                     )}
                 </div>
                 <div style={styles.nameContainer}>
-                    <h3 style={styles.userName}>{sessionUser?.firstname} {sessionUser?.lastname}</h3>
+                    <h3 style={styles.userName}>{sessionUser?.firstName} {sessionUser?.lastName}</h3>
                 </div>
             </div>
             <div>

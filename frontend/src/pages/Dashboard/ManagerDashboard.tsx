@@ -7,10 +7,10 @@ export const ManagerDashboard: React.FC = () => {
   return (
       <div style={styles.container}>
         <div style={styles.topContainer}>
-          <Box title="Today total time" content="8:30"/>
-          <Box title="Active employees" content="15"/>
-          <Box title="Weekly Avg" content="42"/>
-          <Box title="Late Arrival" content="7:15"/>
+          <Box title="Today total time" content="Coming soon"/>
+          <Box title="Active employees" content="Coming soon"/>
+          <Box title="Weekly Avg" content="Coming soon"/>
+          <Box title="Late Arrival" content="Coming soon"/>
         </div>
         <div>
           <MiddleBox />
