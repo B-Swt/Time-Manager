@@ -4,6 +4,7 @@ export interface User {
   lastName: string;
   role: string;
   email: string;
+  password?: string;
   phoneNumber: string;
   department?: string;
   manager?: string;
@@ -53,11 +54,13 @@ export interface Team {
   name: string;
 }
 export interface UserDataState {
-  firstname: string | null;
-  lastname: string | null;
-  email: string | null;
-  phoneNumber: string | null;
-  role: string | null;
+  user: {
+    firstname: string | null;
+    lastname: string | null;
+    email: string | null;
+    phoneNumber: string | null;
+    role: string | null;
+  };
   isAuthenticated: boolean;
   token: string | null;
 }
