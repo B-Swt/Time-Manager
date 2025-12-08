@@ -85,7 +85,7 @@ export const Teams = () => {
 
   // Handle team creation
   const handleCreateTeam = async (teamName: string, selectedMembers: string[]) => {
-    if (!currentUser) {
+    if (!currentUser || !currentUser._id) {
       return;
     }
 
