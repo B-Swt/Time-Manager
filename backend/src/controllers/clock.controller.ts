@@ -3,9 +3,17 @@ import { Clock } from "../models/clock.model";
 
 export async function newClock(request: Request, response: Response) {
   try {
-    const { userId, departure_time, arrival_time } = request.body;
+    const {
+      userId,
+      userFirstName,
+      userLastName,
+      departure_time,
+      arrival_time,
+    } = request.body;
     const data = {
       userId,
+      userFirstName,
+      userLastName,
       departure_time,
       arrival_time,
     };
@@ -27,6 +35,22 @@ export async function newClock(request: Request, response: Response) {
   } catch (error) {
     response.status(500).json({
       message: "Error updating clock",
+      error: error,
+    });
+  }
+}
+
+export async function getClocks(request: Request, response: Response) {
+  try {
+    const clocks = await Clock.find();
+
+    response.status(200).json({
+      message: "SUCCESS Clocks Retrieved !",
+      body: clocks,
+    });
+  } catch (error) {
+    response.status(500).json({
+      message: "Error retrieving clocks",
       error: error,
     });
   }

@@ -5,6 +5,7 @@ import "./App.css";
 import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
 import { Signup } from "./pages/auth/Signup";
+import { TimeClock } from "./pages/clock/TimeClock";
 import { ManagerDashboard } from "./pages/Dashboard/ManagerDashboard";
 import { Teams } from "./pages/Teams/Teams";
 import { Users } from "./pages/Users/Users";
@@ -37,6 +38,7 @@ const App: React.FC = () => {
         <Route path="/dashboard/manager" element={<ManagerDashboard />} />
         <Route path="/users" element={<Users />} />
         <Route path="/teams" element={<Teams />} />
+        <Route path="/time-clock" element={<TimeClock />} />
         <Route path="/" element={<SignIn />} />
       </Routes>
     </>

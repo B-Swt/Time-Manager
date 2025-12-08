@@ -21,40 +21,6 @@ const clockDataSlice = createSlice({
   name: "clockData",
   initialState,
   reducers: {
-    // Action to clock in (start work)
-    clockIn: (state, action: PayloadAction<Clock>) => {
-      state.currentClock = action.payload;
-      state.isClockedIn = true;
-      state.lastClockIn = action.payload.arrival_time;
-    },
-
-    // Action to clock out (end work)
-    clockOut: (state, action: PayloadAction<Clock>) => {
-      if (state.currentClock) {
-        state.currentClock.departure_time = action.payload.departure_time;
-        state.clockHistory.push(state.currentClock);
-      }
-      state.isClockedIn = false;
-      state.lastClockOut = action.payload.departure_time;
-      state.currentClock = null;
-    },
-
-    // Action to set the clock history
-    setClockHistory: (state, action: PayloadAction<Clock[]>) => {
-      state.clockHistory = action.payload;
-      
-      // Check if the user is currently clocked in
-      const activeClock = action.payload.find(
-        (clock) => !clock.departure_time || clock.departure_time === ""
-      );
-      
-      if (activeClock) {
-        state.currentClock = activeClock;
-        state.isClockedIn = true;
-        state.lastClockIn = activeClock.arrival_time;
-      }
-    },
-
     // Action to clear all clock data
     clearClockData: (state) => {
       state.currentClock = null;
@@ -75,16 +41,21 @@ const clockDataSlice = createSlice({
     addClockToHistory: (state, action: PayloadAction<Clock>) => {
       state.clockHistory.push(action.payload);
     },
+
+    // Action to set all clocks
+    setClocks: (state, action: PayloadAction<Clock[]>) => {
+      console.log("getting in store..")
+      state.clockHistory = action.payload;
+      console.log("got clocks => ", state.clockHistory)
+    },
   },
 });
 
 export const {
-  clockIn,
-  clockOut,
-  setClockHistory,
   clearClockData,
   updateCurrentClock,
   addClockToHistory,
+  setClocks
 } = clockDataSlice.actions;
 
 export default clockDataSlice.reducer;
