@@ -30,6 +30,7 @@ export const loginUser = async (email: string, password: string) => {
     const { token, user } = data.body;
 
     store.dispatch(setUser({ user, token, isAuthenticated: true }));
+    getClocks();
 
     return { success: true, token, user };
   } catch (error) {
@@ -268,6 +269,7 @@ export const getClocks = async () => {
     }
 
     const data = await response.json();
+    console.log("Data fetched from getClocks:", data);
     store.dispatch(setClocks(data.body));
     return data;
   } catch (error) {

@@ -44,9 +44,7 @@ const clockDataSlice = createSlice({
 
     // Action to set all clocks
     setClocks: (state, action: PayloadAction<Clock[]>) => {
-      console.log("getting in store..")
       state.clockHistory = action.payload;
-      console.log("got clocks => ", state.clockHistory)
     },
   },
 });

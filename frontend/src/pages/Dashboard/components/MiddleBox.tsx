@@ -1,11 +1,23 @@
 import React from 'react';
+import type { Clock } from '../../../types/types';
 
-const MiddleBox: React.FC = () => {
+interface MiddleBoxProps {
+    clocks: Clock[];
+}
+
+const MiddleBox: React.FC<MiddleBoxProps> = ({ clocks }) => {
     return (
         <div style={styles.middleBox}>
-            <h1 style={styles.middleBoxTitle}>This Week Time Line (team)</h1>
+            <h1 style={styles.middleBoxTitle}>Recent Activities</h1>
             <div style={styles.separator}></div>
-            <h3 style={styles.middleBoxContent}>Coming Soon...</h3>
+            <div style={{...styles.middleBoxContent, overflowY: 'auto', maxHeight: '150px'}}>
+                {clocks.map((clock, index) => (
+                    <div key={index}>
+                        {clock.arrival_time && <h1 style={styles.activityArrive}>{clock.userFirstName} {clock.userLastName} arrived {new Date(clock.arrival_time).toLocaleTimeString()}</h1>}
+                        {clock.departure_time && <h1 style={styles.activityDepart}>{clock.userFirstName} {clock.userLastName} pointed {new Date(clock.departure_time).toLocaleTimeString()}</h1>}
+                    </div>
+                ))}
+            </div>
         </div>
     );
 };
@@ -38,6 +50,26 @@ const styles = {
         color: "#343434ff",
         alignSelf: "flex-start" as const,
         justifyContent: "flex-start" as const,
+        width: "100%",
+        textAlign: "left" as const,
+    },
+    activityArrive: {
+        margin: "5px 0",
+        fontSize: "14px",
+        color: "#555",
+        fontWeight: "400",
+        backgroundColor: "#a6ffa6ff",
+        borderRadius: "4px",
+        padding: "2px 4px",
+    },
+    activityDepart: {
+        margin: "5px 0",
+        fontSize: "14px",
+        color: "#555",
+        fontWeight: "400",
+        backgroundColor: "#ffb3b3ff",
+        borderRadius: "4px",
+        padding: "2px 4px",
     },
 };
 export default MiddleBox;
