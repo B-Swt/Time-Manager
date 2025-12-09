@@ -9,7 +9,6 @@ const MiddleBox: React.FC<MiddleBoxProps> = ({ clocks }) => {
     return (
         <div style={styles.middleBox}>
             <h1 style={styles.middleBoxTitle}>Recent Activities</h1>
-            <div style={styles.separator}></div>
             <div style={{...styles.middleBoxContent, overflowY: 'auto', maxHeight: '150px'}}>
                 {clocks.map((clock, index) => (
                     <div key={index}>
@@ -58,7 +57,7 @@ const styles = {
         fontSize: "14px",
         color: "#555",
         fontWeight: "400",
-        backgroundColor: "#a6ffa6ff",
+        backgroundColor: "#e3e3e3ff",
         borderRadius: "4px",
         padding: "2px 4px",
     },
@@ -67,7 +66,7 @@ const styles = {
         fontSize: "14px",
         color: "#555",
         fontWeight: "400",
-        backgroundColor: "#ffb3b3ff",
+        backgroundColor: "#d2d2d2ff",
         borderRadius: "4px",
         padding: "2px 4px",
     },
