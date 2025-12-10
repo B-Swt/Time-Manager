@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { createNewUser, fetchDataToStores, getUsers } from "../../api/requests";
+import { createNewUser, fetchDataToStores, getTeams, getUsers } from "../../api/requests";
 import Button from "../../components/ui/button";
 import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
@@ -28,13 +28,13 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
   label: `${user.firstName} ${user.lastName}`,
-    value: user._id
+  value: `${user.firstName} ${user.lastName}`
  }));
 
  const teamsOptions = teams.map((team: Team) => ({
   id: team._id,
   label: `${team.name}`,
-    value: team._id
+  value: team.name
  }));
 
  const roleOptions = [
@@ -64,37 +64,38 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
 
  useEffect(() => {
   getUsers();
+  getTeams();
  }, []);
 
  return (
   <div style={styles.container}>
    <div>
-    <h3 style={styles.title}>Créer un compte</h3>
-    <p style={styles.subTitle}>Renseignez les informations de l'utilisateur puis validez. </p>
+    <h3 style={styles.title}>Create an Account</h3>
+    <p style={styles.subTitle}>Fill in the user information and confirm.</p>
    </div>
 
-   <div style={styles.form}>
-    <div style={styles.inputBox}>
-     <InputBasic text="FirstName" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
-     <InputBasic text="LastName" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
-    </div>
-    <div style={styles.inputBox}>
-     <InputBasic text="Email" placeholder="Ex: marie.dupont@exemple.com" value={email} setValue={setEmail} xl />
-    </div>
-    <div style={styles.inputBox}>
-     <InputBasic text="PhoneNumber" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
-     <InputBasic text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
-    </div>
-    <div style={styles.inputBox}>
-     <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
-    </div>
-    <div style={styles.inputBox}>
-     {managers && <Select type="manager" options={managersOptions} placeholder={"Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
-     {teams && <Select type="teams" options={teamsOptions} placeholder={"Select a team"} value={team} onChange={(value) => setTeam(value)} />}
-    </div>
-    <div style={styles.button}>
-     <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
-    </div>
+  <div style={styles.form}>
+   <div style={styles.inputBox}>
+    <InputBasic text="First Name" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
+    <InputBasic text="Last Name" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
+   </div>
+   <div style={styles.inputBox}>
+    <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} xl />
+   </div>
+   <div style={styles.inputBox}>
+    <InputBasic text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
+    <InputBasic text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
+   </div>
+   <div style={styles.inputBox}>
+    <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
+   </div>
+   <div style={styles.inputBox}>
+    {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+    {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
+   </div>
+   <div style={styles.button}>
+    <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
+   </div>
    </div>
   </div>
  )

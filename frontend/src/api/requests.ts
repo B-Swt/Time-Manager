@@ -43,6 +43,7 @@ export const loginUser = async (email: string, password: string) => {
 };
 
 export const createNewUser = async (payload: User) => {
+  console.log("Payload in createNewUser:", payload);
   try {
     const response = await fetch(`${baseUrl}/auth/signup`, {
       method: "POST",
@@ -160,6 +161,7 @@ export const createTeam = async (payload: {
   manager?: string;
   members?: string[];
 }) => {
+
   try {
     const response = await fetch(`${baseUrl}/teams`, {
       method: "POST",
