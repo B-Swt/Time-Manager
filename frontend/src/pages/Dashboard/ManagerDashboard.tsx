@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Box from "./components/Box";
 import MiddleBox from "./components/MiddleBox";
 import BottomBox from "./components/BottomBox";
 import { useSelector } from "react-redux";
 
 export const ManagerDashboard: React.FC = () => {
-  const [clocks, setClocks] = useState(useSelector((state: any) => state.clockData.clockHistory));
+  const clocks = useSelector((state: any) => state.clockData.clockHistory);
 
   useEffect(() => {
     console.log("Clocks data updated:", clocks);
