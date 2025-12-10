@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchDataToStores, createTeam, updateTeam, deleteTeam } from "../../api/requests";
+import { fetchDataToStores, createTeam, updateTeam, deleteTeam, getTeams } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import type { Teams as TeamType, User } from "../../types/types";
 import { TeamCard } from "./TeamCard";
@@ -21,6 +21,13 @@ export const Teams = () => {
   useEffect(() => {
     fetchDataToStores();
   }, []);
+
+  // DEBUG: Log current state
+  console.log("=== DEBUG TEAMS ===");
+  console.log("currentUser:", currentUser);
+  console.log("currentUser._id:", currentUser?._id);
+  console.log("teams:", teams);
+  console.log("teams managers:", teams.map((t: TeamType) => ({ name: t.name, manager: t.manager, manager_id: t.manager_id })));
 
   // Check if user is authenticated and is a manager
   if (!currentUser) {
@@ -167,6 +174,7 @@ export const Teams = () => {
         </div>
 
         {/* Empty state */}
+        {console.log("Filtered Teams:", filteredTeams, "Managed Teams:", managedTeams)}
         {filteredTeams.length === 0 && managedTeams.length > 0 && (
           <div style={styles.emptyState}>
             <p>No teams found matching "{searchQuery}"</p>
