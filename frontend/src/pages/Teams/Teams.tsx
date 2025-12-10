@@ -165,8 +165,6 @@ export const Teams = () => {
           })}
         </div>
 
-        {/* Empty state */}
-        {console.log("Filtered Teams:", filteredTeams, "Managed Teams:", managedTeams)}
         {filteredTeams.length === 0 && managedTeams.length > 0 && (
           <div style={styles.emptyState}>
             <p>No teams found matching "{searchQuery}"</p>
@@ -183,7 +181,7 @@ export const Teams = () => {
         {showCreateModal && (
           <CreateTeamModal
             users={users}
-            currentUser={currentUser}
+            currentUser={currentUser as User}
             onClose={() => setShowCreateModal(false)}
             onCreateTeam={handleCreateTeam}
           />
