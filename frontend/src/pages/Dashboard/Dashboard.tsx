@@ -3,12 +3,14 @@ import type { RootState } from "../../store";
 import { ManagerDashboard } from "./ManagerDashboard";
 import { EmployeeDashboard } from "./EmployeeDashboard";
 import { useEffect } from "react";
+import { getTeams, getUsers } from "../../api/requests";
 
 const Dashboard = () => {
     const sessionUser = useSelector((state: RootState) => state.userData.user);
 
     useEffect(() => {
-        console.log("Session User:", sessionUser);
+        getTeams();
+        getUsers();
     }, [sessionUser]);
 
     return (
