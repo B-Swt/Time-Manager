@@ -16,11 +16,10 @@ const styles: { [key: string]: React.CSSProperties } = {
   container: {
     display: "flex",
     minHeight: "100vh",
-    backgroundColor: "#f5f5f5",
+    width: "100%",
   },
   main: {
     flex: 1,
-    marginLeft: "260px",
     padding: "0",
     minHeight: "100vh",
   },

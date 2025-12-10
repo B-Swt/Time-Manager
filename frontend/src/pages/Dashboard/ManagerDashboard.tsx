@@ -11,13 +11,31 @@ export const ManagerDashboard: React.FC = () => {
     console.log("Clocks data updated:", clocks);
   }, [clocks]);
 
+  const getArrivalsCount = () => {
+    return clocks.filter((clock: any) => clock.arrival_time).length;
+  }
+
+  const getDeparturesCount = () => {
+    return clocks.filter((clock: any) => clock.departure_time).length;
+  } 
+
+  const getDailyArrivals = () => {
+    const today = new Date().toISOString().split('T')[0];
+    return clocks.filter((clock: any) => clock.arrival_time && clock.arrival_time.startsWith(today)).length;
+  }
+
+  const getDailyDepartures = () => {
+    const today = new Date().toISOString().split('T')[0];
+    return clocks.filter((clock: any) => clock.departure_time && clock.departure_time.startsWith(today)).length;
+  }
+
   return (
       <div style={styles.container}>
         <div style={styles.topContainer}>
-          <Box title="Today total time" content="Coming soon"/>
-          <Box title="Active employees" content="Coming soon"/>
-          <Box title="Weekly Avg" content="Coming soon"/>
-          <Box title="Late Arrival" content="Coming soon"/>
+          <Box title="Today arrivals" content={getDailyArrivals().toString()}/>
+          <Box title="Today departures" content={getDailyDepartures().toString()}/>
+          <Box title="Weekly arrivals" content={getArrivalsCount().toString()}/>
+          <Box title="Weekly departures" content={getDeparturesCount().toString()}/>
         </div>
         <div>
           <MiddleBox clocks={clocks} />
