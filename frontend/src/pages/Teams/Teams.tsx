@@ -22,14 +22,6 @@ export const Teams = () => {
     fetchDataToStores();
   }, []);
 
-  // DEBUG: Log current state
-  console.log("=== DEBUG TEAMS ===");
-  console.log("currentUser:", currentUser);
-  console.log("currentUser._id:", currentUser?._id);
-  console.log("teams:", teams);
-  console.log("teams managers:", teams.map((t: TeamType) => ({ name: t.name, manager: t.manager, manager_id: t.manager_id })));
-
-  // Check if user is authenticated and is a manager
   if (!currentUser) {
     return (
       <div style={styles.container}>
