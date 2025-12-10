@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchDataToStores, createTeam, updateTeam, deleteTeam, getTeams } from "../../api/requests";
+import { fetchDataToStores, createTeam, updateTeam, deleteTeam } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import type { Teams as TeamType, User } from "../../types/types";
 import { TeamCard } from "./TeamCard";
