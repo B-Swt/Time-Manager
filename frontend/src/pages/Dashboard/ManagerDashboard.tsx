@@ -28,16 +28,16 @@ export const ManagerDashboard: React.FC = () => {
   return (
       <div style={styles.container}>
         <div style={styles.topContainer}>
-          <Box title="Today arrivals" content={getDailyArrivals().toString()}/>
-          <Box title="Today departures" content={getDailyDepartures().toString()}/>
-          <Box title="Weekly arrivals" content={getArrivalsCount().toString()}/>
-          <Box title="Weekly departures" content={getDeparturesCount().toString()}/>
-        </div>
-        <div>
-          <MiddleBox clocks={clocks} />
+          <Box title="Today arrivals" content={getDailyArrivals()}/>
+          <Box title="Today departures" content={getDailyDepartures()}/>
+          <Box title="Weekly arrivals" content={getArrivalsCount()}/>
+          <Box title="Weekly departures" content={getDeparturesCount()}/>
         </div>
         <div>
           <BottomBox />
+        </div>
+        <div>
+          <MiddleBox clocks={clocks} />
         </div>
       </div>
   );
@@ -53,7 +53,6 @@ const styles = {
   topContainer: {
     display: "flex",
     gap: "20px",
-    marginBottom: "20px",
   },
 };
 

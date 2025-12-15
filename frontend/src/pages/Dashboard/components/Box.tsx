@@ -1,8 +1,9 @@
+import { Gauge } from '@mui/x-charts';
 import React from 'react';
 
 interface BoxProps {
     title: string;
-    content: string;
+    content: number;
 }
 
 const Box: React.FC<BoxProps> = ({ title, content }) => {
@@ -10,7 +11,7 @@ const Box: React.FC<BoxProps> = ({ title, content }) => {
         <div style={styles.box}>
             <h4 style={styles.boxTitle}>{title}</h4>
             <div style={styles.separator}></div>
-            <p style={styles.content}>{content}</p>
+            <p style={styles.content}><Gauge width={100} height={100} value={content} /></p>
         </div>
     );
 }
@@ -21,6 +22,10 @@ box: {
     padding: "20px",
     borderRadius: "12px",
     flex: 1,
+    justifyContent: "center" as const,
+    alignItems: "center" as const,
+    display: "flex",
+    flexDirection: "column" as const,
   },
   boxTitle: {
     margin: 0,
