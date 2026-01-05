@@ -16,17 +16,24 @@ const App: React.FC = () => {
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
 
-  const isAuthPage = location.pathname === "/signin" || location.pathname === "/signup" || location.pathname === "/";
+  const isAuthPage =
+    location.pathname === "/signin" ||
+    location.pathname === "/signup" ||
+    location.pathname === "/";
 
   useEffect(() => {
     checkAuth();
   }, [dispatch]);
-  
 
   return (
     <div>
       {!isAuthPage && <Sidebar onCollapseChange={setSidebarCollapsed} />}
-      <div style={{ marginLeft: !isAuthPage ? (sidebarCollapsed ? "80px" : "260px") : "0", transition: "margin-left 0.3s ease-in-out" }}>
+      <div
+        style={{
+          marginLeft: !isAuthPage ? (sidebarCollapsed ? "80px" : "260px") : "0",
+          transition: "margin-left 0.3s ease-in-out",
+        }}
+      >
         <Routes>
           <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />
