@@ -266,7 +266,7 @@ export const deleteTeam = async (teamId: string) => {
   }
 };
 
-export const updateClock = async (payload: any) => {
+export const updateClock = async (payload: { userId: string; arrival_time?: string; departure_time?: string }) => {
   try {
     const response = await fetch(`${baseUrl}/clocks/`, {
       method: "POST",

@@ -53,7 +53,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
  }
 
  return (
-  <>
    <div style={styles.form}>
     <h1 style={styles.title}>Editing {user.firstName} {user.lastName}...</h1>
     <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
@@ -83,7 +82,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
      <Button text="Save changes" onClick={() => handleUpdateUser(user)} />
     </div>
    </div>
-  </>
  )
 }
 

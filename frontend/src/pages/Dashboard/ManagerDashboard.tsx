@@ -3,26 +3,28 @@ import Box from "./components/Box";
 import MiddleBox from "./components/MiddleBox";
 import BottomBox from "./components/BottomBox";
 import { useSelector } from "react-redux";
+import type { RootState } from "../../store";
+import type { Clock } from "../../types/types";
 
 export const ManagerDashboard: React.FC = () => {
-  const clocks = useSelector((state: any) => state.clockData.clockHistory);
+  const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
 
   const getArrivalsCount = () => {
-    return clocks.filter((clock: any) => clock.arrival_time).length;
+    return clocks.filter((clock: Clock) => clock.arrival_time).length;
   }
 
   const getDeparturesCount = () => {
-    return clocks.filter((clock: any) => clock.departure_time).length;
+    return clocks.filter((clock: Clock) => clock.departure_time).length;
   } 
 
   const getDailyArrivals = () => {
     const today = new Date().toISOString().split('T')[0];
-    return clocks.filter((clock: any) => clock.arrival_time && clock.arrival_time.startsWith(today)).length;
+    return clocks.filter((clock: Clock) => clock.arrival_time && clock.arrival_time.startsWith(today)).length;
   }
 
   const getDailyDepartures = () => {
     const today = new Date().toISOString().split('T')[0];
-    return clocks.filter((clock: any) => clock.departure_time && clock.departure_time.startsWith(today)).length;
+    return clocks.filter((clock: Clock) => clock.departure_time && clock.departure_time.startsWith(today)).length;
   }
 
   return (

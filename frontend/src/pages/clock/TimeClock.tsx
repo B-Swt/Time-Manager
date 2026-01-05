@@ -5,9 +5,9 @@ import type { RootState } from "../../store";
 
 export const TimeClock = () => {
  const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
- const [userId, setUserId] = useState<string>("64b8f3a4c2e5d7f9a0b12345");
- const [userFirstName, setUserFirstName] = useState<string>("Eren");
- const [userLastName, setUseLastName] = useState<string>("Varli");
+ const [userId] = useState<string>("64b8f3a4c2e5d7f9a0b12345");
+ const [userFirstName] = useState<string>("Eren");
+ const [userLastName] = useState<string>("Varli");
 
  const handleSaveArrivalTime = async (userId: string) => {
   const current_time = new Date().toISOString();
@@ -64,8 +64,8 @@ export const TimeClock = () => {
      </h1>
     </div>
     <div>
-     {clocks.map((clock, index) => (
-      <div key={index}>
+     {clocks.map((clock) => (
+      <div key={clock._id}>
        {clock.arrival_time &&
         <div style={styles.timeContainer}>
          <p style={{ ...styles.titleSmall, ...styles.labelArrival }}>Arrival {new Date(clock.arrival_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>

@@ -30,7 +30,7 @@ const App: React.FC = () => {
       {!isAuthPage && <Sidebar onCollapseChange={setSidebarCollapsed} />}
       <div
         style={{
-          marginLeft: !isAuthPage ? (sidebarCollapsed ? "80px" : "260px") : "0",
+          marginLeft: isAuthPage ? "0" : (sidebarCollapsed ? "80px" : "260px"),
           transition: "margin-left 0.3s ease-in-out",
         }}
       >

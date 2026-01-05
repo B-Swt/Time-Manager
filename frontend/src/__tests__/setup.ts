@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 
 // Mock window.matchMedia
-Object.defineProperty(window, 'matchMedia', {
+Object.defineProperty(globalThis, 'matchMedia', {
   writable: true,
   value: (query: string) => ({
     matches: false,
@@ -17,11 +17,17 @@ Object.defineProperty(window, 'matchMedia', {
 
 // Mock ResizeObserver
 class MockResizeObserver {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
+  observe(): void {
+    // Mock implementation
+  }
+  unobserve(): void {
+    // Mock implementation
+  }
+  disconnect(): void {
+    // Mock implementation
+  }
 }
-(globalThis as any).ResizeObserver = MockResizeObserver;
+(globalThis as unknown as { ResizeObserver: typeof MockResizeObserver }).ResizeObserver = MockResizeObserver;
 
 // Mock localStorage
 const localStorageMock = {
@@ -30,7 +36,7 @@ const localStorageMock = {
   removeItem: () => {},
   clear: () => {},
 };
-Object.defineProperty(window, 'localStorage', {
+Object.defineProperty(globalThis, 'localStorage', {
   value: localStorageMock,
 });
 
@@ -41,12 +47,12 @@ const sessionStorageMock = {
   removeItem: () => {},
   clear: () => {},
 };
-Object.defineProperty(window, 'sessionStorage', {
+Object.defineProperty(globalThis, 'sessionStorage', {
   value: sessionStorageMock,
 });
 
 // Mock fetch globally
-(globalThis as any).fetch = () => Promise.resolve({
+(globalThis as unknown as { fetch: () => Promise<{ ok: boolean; json: () => Promise<Record<string, unknown>> }> }).fetch = () => Promise.resolve({
   ok: true,
   json: () => Promise.resolve({}),
 });
