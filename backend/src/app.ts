@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { Application } from "express";
 import mongoose from "mongoose";
+import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.route";
 import clockRoutes from "./routes/clock.route";
 import teamRoutes from "./routes/team.route";
@@ -8,8 +9,12 @@ import userRoutes from "./routes/user.route";
 
 const app: Application = express();
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:8080",
+  credentials: true
+}));
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/api/users", userRoutes);
 app.use("/api/teams", teamRoutes);

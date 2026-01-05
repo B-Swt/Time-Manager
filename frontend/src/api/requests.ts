@@ -11,6 +11,33 @@ import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
 
+export const checkAuth = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/auth/me`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      return { success: false, user: null };
+    }
+
+    const data = await response.json();
+    const { user } = data.body;
+
+    store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
+    await getClocks();
+
+    return { success: true, user };
+  } catch (error) {
+    console.error("Error checking auth:", error);
+    return { success: false, user: null };
+  }
+};
+
 export const loginUser = async (email: string, password: string) => {
   try {
     const response = await fetch(`${baseUrl}/auth/signin`, {
@@ -18,6 +45,7 @@ export const loginUser = async (email: string, password: string) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify({ email, password }),
     });
 
@@ -27,12 +55,12 @@ export const loginUser = async (email: string, password: string) => {
     }
 
     const data = await response.json();
-    const { token, user } = data.body;
+    const { user } = data.body;
 
-    store.dispatch(setUser({ user, token, isAuthenticated: true }));
+    store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
     getClocks();
 
-    return { success: true, token, user };
+    return { success: true, user };
   } catch (error) {
     console.error("Error logging in:", error);
     return {
@@ -50,6 +78,7 @@ export const createNewUser = async (payload: User) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -73,6 +102,7 @@ export const getUsers = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -97,6 +127,7 @@ export const updateUser = async (id: string, payload: User) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -119,6 +150,7 @@ export const deleteUser = async (id: string) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -140,6 +172,7 @@ export const getTeams = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -167,8 +200,8 @@ export const createTeam = async (payload: {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${store.getState().userData.token}`,
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -176,7 +209,6 @@ export const createTeam = async (payload: {
       throw new Error("Failed to create team");
     }
 
-    // Refresh teams list
     await fetchDataToStores();
     
     return await response.json();
@@ -192,8 +224,8 @@ export const updateTeam = async (teamId: string, payload: { name: string; member
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${store.getState().userData.token}`,
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -201,7 +233,6 @@ export const updateTeam = async (teamId: string, payload: { name: string; member
       throw new Error("Failed to update team");
     }
 
-    // Refresh teams list
     await fetchDataToStores();
     
     return await response.json();
@@ -216,8 +247,9 @@ export const deleteTeam = async (teamId: string) => {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "DELETE",
       headers: {
-        "Authorization": `Bearer ${store.getState().userData.token}`,
+        "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -241,6 +273,7 @@ export const updateClock = async (payload: any) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -264,6 +297,7 @@ export const getClocks = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
