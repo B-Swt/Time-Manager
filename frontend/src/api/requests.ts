@@ -11,6 +11,33 @@ import type { User } from "../types/types";
 
 const baseUrl = "http://localhost:3000/api";
 
+export const checkAuth = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/auth/me`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      return { success: false, user: null };
+    }
+
+    const data = await response.json();
+    const { user } = data.body;
+
+    store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
+    await getClocks();
+
+    return { success: true, user };
+  } catch (error) {
+    console.error("Error checking auth:", error);
+    return { success: false, user: null };
+  }
+};
+
 export const loginUser = async (email: string, password: string) => {
   try {
     const response = await fetch(`${baseUrl}/auth/signin`, {
@@ -182,7 +209,6 @@ export const createTeam = async (payload: {
       throw new Error("Failed to create team");
     }
 
-    // Refresh teams list
     await fetchDataToStores();
     
     return await response.json();
