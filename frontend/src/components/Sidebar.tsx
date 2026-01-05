@@ -32,8 +32,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
 
   const menuItems = [
     { path: "/dashboard/", label: "Dashboard" },
-    { path: "/teams/", label: "Teams", requiredRole: "manager" },
-    { path: "/users/", label: "Users", requiredRole: "manager" },
+    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager" },
+    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager" },
+    { path: "/time-clock/", label: "Clocks", icon: "⏰", requiredRole: "employee" },
   ];
 
   return (

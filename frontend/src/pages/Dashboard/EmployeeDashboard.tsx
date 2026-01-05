@@ -7,10 +7,10 @@ export const EmployeeDashboard: React.FC = () => {
   return (
       <div style={styles.container}>
         <div style={styles.topContainer}>
-          <Box title="My total time" content="Coming soon"/>
-          <Box title="My activitities" content="Coming soon"/>
-          <Box title="Weekly Avg" content="Coming soon"/>
-          <Box title="Late Arrival" content="Coming soon"/>
+          <Box title="My total time" content={2}/>
+          <Box title="My activitities" content={2}/>
+          <Box title="Weekly Avg" content={2} />
+          <Box title="Late Arrival" content={2}/>
         </div>
         <div>
           <MiddleBox />
