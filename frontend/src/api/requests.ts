@@ -51,6 +51,7 @@ export const createNewUser = async (payload: User) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -74,6 +75,7 @@ export const getUsers = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -98,6 +100,7 @@ export const updateUser = async (id: string, payload: User) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -120,6 +123,7 @@ export const deleteUser = async (id: string) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -141,6 +145,7 @@ export const getTeams = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -168,8 +173,8 @@ export const createTeam = async (payload: {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${store.getState().userData.token}`,
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -193,8 +198,8 @@ export const updateTeam = async (teamId: string, payload: { name: string; member
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${store.getState().userData.token}`,
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -202,7 +207,6 @@ export const updateTeam = async (teamId: string, payload: { name: string; member
       throw new Error("Failed to update team");
     }
 
-    // Refresh teams list
     await fetchDataToStores();
     
     return await response.json();
@@ -217,8 +221,9 @@ export const deleteTeam = async (teamId: string) => {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "DELETE",
       headers: {
-        "Authorization": `Bearer ${store.getState().userData.token}`,
+        "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -242,6 +247,7 @@ export const updateClock = async (payload: any) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -265,6 +271,7 @@ export const getClocks = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
