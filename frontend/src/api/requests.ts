@@ -18,6 +18,7 @@ export const loginUser = async (email: string, password: string) => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify({ email, password }),
     });
 
@@ -27,12 +28,12 @@ export const loginUser = async (email: string, password: string) => {
     }
 
     const data = await response.json();
-    const { token, user } = data.body;
+    const { user } = data.body;
 
-    store.dispatch(setUser({ user, token, isAuthenticated: true }));
+    store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
     getClocks();
 
-    return { success: true, token, user };
+    return { success: true, user };
   } catch (error) {
     console.error("Error logging in:", error);
     return {
