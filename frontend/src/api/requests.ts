@@ -219,7 +219,8 @@ export const createTeam = async (payload: {
   }
 };
 
-export const updateTeam = async (teamId: string, payload: { name: string; members: string[] }) => {
+export const updateTeam = async (teamId: string, payload: { name: string; description?: string; manager?: string; members: string[] }) => {
+  console.log("Updating team in API with ID:", teamId, "and payload:", payload);
   try {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "PUT",

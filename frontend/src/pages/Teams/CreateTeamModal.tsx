@@ -1,20 +1,26 @@
-import { useState } from "react";
-import type { User } from "../../types/types";
+import { useEffect, useState } from "react";
+import type { Manager, User } from "../../types/types";
+import Select from "../../components/ui/select";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../store";
+import { createTeam } from "../../api/requests";
 
 interface CreateTeamModalProps {
   users: User[];
   currentUser: User | null;
   onClose: () => void;
-  onCreateTeam: (teamName: string, selectedMembers: string[]) => void;
 }
 
-export const CreateTeamModal = ({ users, currentUser, onClose, onCreateTeam }: CreateTeamModalProps) => {
+export const CreateTeamModal = ({ users, currentUser, onClose }: CreateTeamModalProps) => {
   const [teamName, setTeamName] = useState("");
   const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
+  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
+  const [manager, setManager] = useState("");
+  const [managerId, setManagerId] = useState("");
 
   const handleMemberToggle = (userId: string) => {
-    setSelectedMembers(prev => 
-      prev.includes(userId) 
+    setSelectedMembers(prev =>
+      prev.includes(userId)
         ? prev.filter(id => id !== userId)
         : [...prev, userId]
     );
@@ -23,10 +29,27 @@ export const CreateTeamModal = ({ users, currentUser, onClose, onCreateTeam }: C
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (teamName.trim()) {
-      onCreateTeam(teamName, selectedMembers);
+      const pl = {
+        name: teamName,
+        description: "Team managed by " + manager,
+        manager: manager,
+        managerId: managerId,
+        members: selectedMembers
+      };
+      createTeam(pl);
       onClose();
     }
   };
+
+  const managersOptions = managers.map((user: Manager) => ({
+    id: user._id,
+    label: `${user.firstName} ${user.lastName}`,
+    value: user._id
+  }));
+
+  useEffect(() => {
+    setManager(managers.find((m) => m._id === managerId) ? `${managers.find((m) => m._id === managerId)?.firstName} ${managers.find((m) => m._id === managerId)?.lastName}` : "");
+  }, [managerId]);
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -35,7 +58,6 @@ export const CreateTeamModal = ({ users, currentUser, onClose, onCreateTeam }: C
           <h2 className="modal-title">Create New Team</h2>
           <button className="modal-close-button" onClick={onClose}>×</button>
         </div>
-
         <form onSubmit={handleSubmit} className="modal-form">
           <div className="form-group">
             <label className="form-label">Team Name</label>
@@ -47,6 +69,11 @@ export const CreateTeamModal = ({ users, currentUser, onClose, onCreateTeam }: C
               className="form-input"
               required
             />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Select Manager</label>
+            <Select type="manager" label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={managerId} onChange={(value) => setManagerId(value)} />
           </div>
 
           <div className="form-group">

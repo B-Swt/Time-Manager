@@ -43,7 +43,7 @@ export const TimeClock = () => {
 
  return (
   <>
-  {userRole && userRole !== "manager" &&
+  {userRole && (userRole !== "manager" && userRole !== "admin") &&
    <div className="clock-topbar">
     <div className="clock-title-container">
      <h1 className="clock-title">

@@ -13,18 +13,18 @@ interface SignupProps {
 }
 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [email, setEmail] = useState("");
-    const [phoneNumber, setPhoneNumber] = useState("");
-    const [password, setPassword] = useState("");
+    const [firstName, setFirstName] = useState("EREN");
+    const [lastName, setLastName] = useState("VARLI");
+    const [email, setEmail] = useState("erenvarli@test.com");
+    const [phoneNumber, setPhoneNumber] = useState("0612345678");
+    const [password, setPassword] = useState("Password123!");
     const [role, setRole] = useState("employee");
-
     const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
     const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
-
     const [manager, setManager] = useState("");
     const [team, setTeam] = useState("");
+    const sessionUser = useSelector((state: RootState) => state.userData.user);
+    let roleOptions = [] as any[];
 
     const managersOptions = managers.map((user: Manager) => ({
         id: user._id,
@@ -38,10 +38,16 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
         value: team.name
     }));
 
-    const roleOptions = [
-        { id: "employee", label: "Employee", value: "employee" },
-        { id: "manager", label: "Manager", value: "manager" },
-    ];
+    if (sessionUser && sessionUser.role === "admin") {
+        roleOptions = [
+            { id: "employee", label: "Employee", value: "employee" },
+            { id: "manager", label: "Manager", value: "manager" },
+        ];
+    } else if (sessionUser && sessionUser.role === "manager") {
+        roleOptions = [
+            { id: "employee", label: "Employee", value: "employee" },
+        ];
+    }
 
     const handleCreateUserAccount = async () => {
         const payload = {
@@ -55,6 +61,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
             team: team
         }
 
+        console.log("Creating user with payload:", payload);
         await createNewUser(payload as User);
         fetchDataToStores();
 
@@ -64,9 +71,13 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
     }
 
     useEffect(() => {
+        loadDisplay()
+    }, []);
+
+    const loadDisplay = () => {
         getUsers();
         getTeams();
-    }, []);
+    }
 
     return (
         <div className="signup-container">
@@ -84,7 +95,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
                     <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} />
                 </div>
                 <div className="signup-input-box">
-                    <InputBasic text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
+                    <InputBasic maxLength={10} text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
                     <InputBasic type="password" text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
                 </div>
                 <div className="signup-input-box">
@@ -92,11 +103,11 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
                 </div>
                 {role === "employee" &&
                     <div className="signup-input-box">
-                        {managers && <Select label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+                        {managers && <Select type="manager" label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
                     </div>
                 }
                 <div className="signup-input-box">
-                    {teams && <Select label="Choose a team" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
+                    {teams && <Select type="team" label="Choose a team" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
                 </div>
                 <div className="signup-button-container">
                     <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />

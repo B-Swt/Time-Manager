@@ -35,8 +35,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
 
   const menuItems = [
     { path: "/dashboard/", label: "Dashboard" },
-    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager" },
-    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager" },
+    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager", requiredRole2: "admin" },
+    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager", requiredRole2: "admin" },
     { path: "/time-clock/", label: "Clocks", icon: "⏰" },
   ];
 
@@ -90,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
 
       <nav style={styles.nav}>
         {menuItems
-          .filter((item) => !item.requiredRole || currentUser?.role === item.requiredRole)
+          .filter((item) => (!item.requiredRole || currentUser?.role === item.requiredRole || currentUser?.role === item.requiredRole2))
           .map((item) => {
             const isActive = location.pathname === item.path;
             return (

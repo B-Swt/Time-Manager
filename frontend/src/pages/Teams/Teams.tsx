@@ -9,11 +9,12 @@ import { CreateTeamModal } from "./CreateTeamModal";
 import { TeamDetailsModal } from "./TeamDetailsModal";
 import { ManagerLayout } from "../../components/Layout/ManagerLayout";
 import "./index.css";
+import store from "../../store/index";
 
 export const Teams = () => {
   const navigate = useNavigate();
   const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
-  const users = useSelector((state: RootState) => state.loadedData.detail.users);
+  const [users, setUsers] = useState<User[]>(useSelector((state: RootState) => state.loadedData.detail.employees));
   const currentUser = useSelector((state: RootState) => state.userData.user);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -22,6 +23,14 @@ export const Teams = () => {
   useEffect(() => {
     fetchDataToStores();
   }, []);
+
+  useEffect(() => {
+    if (currentUser && currentUser.role === "admin") {
+      setUsers(store.getState().loadedData.detail.employees);
+      setUsers([...users, ...store.getState().loadedData.detail.managers]);
+    }
+  }, [currentUser]);
+
 
   if (!currentUser) {
     return (
@@ -40,8 +49,7 @@ export const Teams = () => {
     );
   }
 
-  // Check if user is a manager
-  if (currentUser.role !== "manager") {
+  if (currentUser.role !== "manager" && currentUser.role !== "admin") {
     return (
       <ManagerLayout>
         <div className="teams-container">
@@ -50,8 +58,8 @@ export const Teams = () => {
             <p style={{ fontSize: '16px', color: '#666', marginBottom: '12px', lineHeight: '1.6' }}>
               You need to be a manager to access this page.
             </p>
-            <button 
-              onClick={() => navigate("/dashboard/employee")} 
+            <button
+              onClick={() => navigate("/dashboard/employee")}
               className="teams-create-button"
               style={{ marginTop: '20px' }}
             >
@@ -63,28 +71,23 @@ export const Teams = () => {
     );
   }
 
-  // Filter teams managed by current user
-  const managedTeams = teams.filter((team: TeamType) => 
+  const managedTeams = teams.filter((team: TeamType) =>
     (team.manager || team.manager_id) === currentUser?._id
   );
 
-  // Filter teams by search query
   const filteredTeams = managedTeams.filter((team: TeamType) =>
     team.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // Get team members for each team - using members array from team
   const getTeamMembers = (team: TeamType): User[] => {
     if (!team.members || team.members.length === 0) return [];
     return users.filter((user: User) => team.members.includes(user._id));
   };
 
-  // Get manager info
   const getManager = (managerId: string): User | undefined => {
     return users.find((user: User) => user._id === managerId);
   };
 
-  // Handle team creation
   const handleCreateTeam = async (teamName: string, selectedMembers: string[]) => {
     if (!currentUser || !currentUser._id) {
       return;
@@ -106,7 +109,6 @@ export const Teams = () => {
     }
   };
 
-  // Handle team update
   const handleUpdateTeam = async (teamId: string, teamName: string, description: string, selectedMembers: string[]) => {
     const payload = {
       name: teamName,
@@ -122,7 +124,6 @@ export const Teams = () => {
     }
   };
 
-  // Handle team delete
   const handleDeleteTeam = async (teamId: string) => {
     try {
       await deleteTeam(teamId);
@@ -135,7 +136,6 @@ export const Teams = () => {
   return (
     <ManagerLayout>
       <div className="teams-container">
-        {/* Header with Search and Create Button */}
         <div className="teams-header">
           <input
             type="text"
@@ -149,12 +149,11 @@ export const Teams = () => {
           </button>
         </div>
 
-        {/* Teams Grid */}
         <div className="teams-grid">
           {filteredTeams.map((team: TeamType) => {
             const manager = getManager(team.manager || team.manager_id || "");
             const members = getTeamMembers(team);
-            
+
             return (
               <TeamCard
                 key={team._id}
@@ -179,17 +178,14 @@ export const Teams = () => {
           </div>
         )}
 
-        {/* Create Team Modal */}
         {showCreateModal && (
           <CreateTeamModal
             users={users}
             currentUser={currentUser as User}
             onClose={() => setShowCreateModal(false)}
-            onCreateTeam={handleCreateTeam}
           />
         )}
 
-        {/* Team Details Modal */}
         {selectedTeam && (
           <TeamDetailsModal
             team={selectedTeam}

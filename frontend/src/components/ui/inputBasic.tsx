@@ -6,9 +6,10 @@ interface InputBasicProps {
     setValue: React.Dispatch<React.SetStateAction<string>>;
     placeholder?: string;
     type?: string;
+    maxLength?: number;
 }
 
-export const InputBasic = ({ text, value, setValue, placeholder, type = "text" }: InputBasicProps) => {
+export const InputBasic = ({ text, value, setValue, placeholder, type = "text", maxLength }: InputBasicProps) => {
     const [displayPassword, setDisplayPassword] = useState<boolean>(false);
 
     return (
@@ -22,6 +23,7 @@ export const InputBasic = ({ text, value, setValue, placeholder, type = "text" }
                         value={value}
                         onChange={(e) => setValue(e.target.value)}
                         placeholder={placeholder}
+                        maxLength={maxLength}
                     />
                     {type === "password" && <p style={styles.displayPasswordText} onClick={() => setDisplayPassword(!displayPassword)}>{displayPassword ? 'hide' : 'show'}</p>}
                 </div>

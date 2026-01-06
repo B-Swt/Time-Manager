@@ -1,5 +1,9 @@
 import { useState } from "react";
-import type { Teams, User } from "../../types/types";
+import type { Manager, Teams, User } from "../../types/types";
+import { Select } from "../../components/ui/select";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../store";
+import { updateTeam } from "../../api/requests";
 
 interface TeamDetailsModalProps {
   team: Teams;
@@ -10,24 +14,30 @@ interface TeamDetailsModalProps {
   onDeleteTeam: (teamId: string) => void;
 }
 
-export const TeamDetailsModal = ({ 
-  team, 
-  users, 
+export const TeamDetailsModal = ({
+  team,
+  users,
   currentMembers,
-  onClose, 
+  onClose,
   onUpdateTeam,
-  onDeleteTeam 
+  onDeleteTeam
 }: TeamDetailsModalProps) => {
   const [teamName, setTeamName] = useState(team.name);
   const [description, setDescription] = useState(team.description || "");
-  const [selectedMembers, setSelectedMembers] = useState<string[]>(
-    currentMembers.map(member => member._id)
-  );
+  const [selectedMembers, setSelectedMembers] = useState<string[]>(currentMembers.map(member => member._id));
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
+  const [manager, setManager] = useState("");
+
+  const managersOptions = managers.map((user: Manager) => ({
+    id: user._id,
+    label: `${user.firstName} ${user.lastName}`,
+    value: `${user.firstName} ${user.lastName}`
+  }));
 
   const handleMemberToggle = (userId: string) => {
-    setSelectedMembers(prev => 
-      prev.includes(userId) 
+    setSelectedMembers(prev =>
+      prev.includes(userId)
         ? prev.filter(id => id !== userId)
         : [...prev, userId]
     );
@@ -44,6 +54,11 @@ export const TeamDetailsModal = ({
   const handleDelete = () => {
     onDeleteTeam(team._id);
     onClose();
+  };
+
+  const handleUpdateTeam = (pl: any) => {
+    console.log("Updating team with payload:", pl);
+      updateTeam(team._id, pl)
   };
 
   return (
@@ -79,6 +94,11 @@ export const TeamDetailsModal = ({
           </div>
 
           <div className="form-group">
+            <label className="form-label">Team Manager</label>
+            <Select type="manager" label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />
+          </div>
+
+          <div className="form-group">
             <label className="form-label">Team Members ({selectedMembers.length})</label>
             <div className="members-list">
               {users.length === 0 ? (
@@ -87,8 +107,8 @@ export const TeamDetailsModal = ({
                 users.map((user) => {
                   const isSelected = selectedMembers.includes(user._id);
                   return (
-                    <div 
-                      key={user._id} 
+                    <div
+                      key={user._id}
                       style={{
                         padding: '10px',
                         borderRadius: '6px',
@@ -116,9 +136,9 @@ export const TeamDetailsModal = ({
           </div>
 
           <div className="modal-button-group">
-            <button 
-              type="button" 
-              className="btn-delete" 
+            <button
+              type="button"
+              className="btn-delete"
               onClick={() => setShowDeleteConfirm(true)}
             >
               Delete Team
@@ -127,14 +147,13 @@ export const TeamDetailsModal = ({
               <button type="button" className="btn-cancel" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn-submit">
+              <button type="submit" className="btn-submit" onClick={() => handleUpdateTeam({ teamName, description, manager, selectedMembers })}>
                 Save Changes
               </button>
             </div>
           </div>
         </form>
 
-        {/* Delete Confirmation */}
         {showDeleteConfirm && (
           <div className="confirm-overlay" onClick={() => setShowDeleteConfirm(false)}>
             <div className="confirm-box" onClick={(e) => e.stopPropagation()}>
@@ -143,15 +162,15 @@ export const TeamDetailsModal = ({
                 Are you sure you want to delete "{team.name}"? This action cannot be undone.
               </p>
               <div className="confirm-buttons">
-                <button 
-                  className="btn-cancel" 
+                <button
+                  className="btn-cancel"
                   onClick={() => setShowDeleteConfirm(false)}
                   style={{ padding: '8px 16px' }}
                 >
                   Cancel
                 </button>
-                <button 
-                  style={{ 
+                <button
+                  style={{
                     padding: '8px 16px',
                     fontSize: '14px',
                     border: 'none',
@@ -159,7 +178,7 @@ export const TeamDetailsModal = ({
                     backgroundColor: '#ff4444',
                     color: 'white',
                     cursor: 'pointer'
-                  }} 
+                  }}
                   onClick={handleDelete}
                 >
                   Delete

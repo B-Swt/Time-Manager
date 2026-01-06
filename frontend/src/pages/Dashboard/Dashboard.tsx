@@ -29,7 +29,7 @@ const Dashboard = () => {
                 </div>
             </div>
             <div>
-                {sessionUser?.role === "manager" ? (
+                {sessionUser?.role === "manager" || sessionUser?.role === "admin" ? (
                     <ManagerDashboard />
                 ) : (
                     <EmployeeDashboard />
