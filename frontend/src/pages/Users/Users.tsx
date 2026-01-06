@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchDataToStores } from "../../api/requests";
+import { fetchDataToStores, getUsers } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import type { Employee, User } from "../../types/types";
 import { Signup } from "../auth/Signup";
@@ -15,7 +15,8 @@ import store from "../../store/index";
 export const Users = () => {
     const navigate = useNavigate();
     const currentUser = useSelector((state: RootState) => state.userData.user);
-    const [users, setUsers] = useState<User[]>(useSelector((state: RootState) => state.loadedData.detail.employees));
+    const users = useSelector((state: RootState) => state.loadedData.detail.users);
+    const employees = useSelector((state: RootState) => state.loadedData.detail.employees);
     const [showSignupForm, setShowSignupForm] = useState<boolean>(false);
     const [editUserForm, setEditUserForm] = useState<boolean>(false);
     const [selectedUser, setSelectedUser] = useState<Employee>();
@@ -25,15 +26,11 @@ export const Users = () => {
     }, [editUserForm, showSignupForm]);
 
     const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (e.target === e.currentTarget) setShowSignupForm(false);
-    }
-
-    useEffect(() => {
-        if (currentUser && currentUser.role === "admin") {
-            setUsers(store.getState().loadedData.detail.employees);
-            setUsers([...users, ...store.getState().loadedData.detail.managers]);
+        if (e.target === e.currentTarget) {
+            setShowSignupForm(false);
+            setEditUserForm(false);
         }
-    }, [currentUser]);
+    }
 
     if (!currentUser) {
         return (
@@ -72,7 +69,7 @@ export const Users = () => {
             </div>
             <div className="users-table-container">
                 <div className="users-table-wrapper">
-                    <UsersTable users={users} setSelectedUser={setSelectedUser} setEditUserForm={setEditUserForm} />
+                    <UsersTable users={currentUser.role === "admin" ? users : employees} setSelectedUser={setSelectedUser} setEditUserForm={setEditUserForm} />
                 </div>
             </div>
             {showSignupForm &&

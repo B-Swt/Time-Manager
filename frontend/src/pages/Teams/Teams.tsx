@@ -9,12 +9,12 @@ import { CreateTeamModal } from "./CreateTeamModal";
 import { TeamDetailsModal } from "./TeamDetailsModal";
 import { ManagerLayout } from "../../components/Layout/ManagerLayout";
 import "./index.css";
-import store from "../../store/index";
 
 export const Teams = () => {
   const navigate = useNavigate();
   const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
-  const [users, setUsers] = useState<User[]>(useSelector((state: RootState) => state.loadedData.detail.employees));
+  const employees = useSelector((state: RootState) => state.loadedData.detail.employees);
+  const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
   const currentUser = useSelector((state: RootState) => state.userData.user);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -28,13 +28,9 @@ export const Teams = () => {
     console.log("Fetched teams", teams);
   }, [teams]);
 
-
-  useEffect(() => {
-    if (currentUser && currentUser.role === "admin") {
-      setUsers(store.getState().loadedData.detail.employees);
-      setUsers([...users, ...store.getState().loadedData.detail.managers]);
-    }
-  }, [currentUser]);
+  const users = (currentUser && currentUser.role === "admin")
+    ? [...employees, ...managers]
+    : employees;
 
   if (!currentUser) {
     return (

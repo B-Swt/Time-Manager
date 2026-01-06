@@ -157,6 +157,10 @@ export const deleteUser = async (id: string) => {
     }
 
     await response.json();
+
+    const users = await getUsers();
+    store.dispatch(setUsers(users));
+    
     return true;
   } catch (error) {
     console.error("Error creating user:", error);
