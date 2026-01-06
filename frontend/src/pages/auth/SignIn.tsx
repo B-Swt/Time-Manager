@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/requests";
 import "./index.css";
+import { InputBasic } from "../../components/ui/inputBasic";
 
 export const SignIn: React.FC = () => {
   const navigate = useNavigate();
@@ -22,16 +23,7 @@ export const SignIn: React.FC = () => {
       const response = await loginUser(email, password);
 
       if (response.success) {
-        
-        /*if (rememberMe) {
-          localStorage.setItem("token", token);
-          localStorage.setItem("user", JSON.stringify(user));
-        } else {
-          sessionStorage.setItem("token", token);
-          sessionStorage.setItem("user", JSON.stringify(user));
-        }
-        */
-          navigate("/dashboard/");
+        navigate("/dashboard/");
       } else {
         setError("Incorrect email or password. Please try again.");
       }
@@ -49,41 +41,11 @@ export const SignIn: React.FC = () => {
         <h1 className="page-title">Time Managers</h1>
         <form onSubmit={handleSubmit} className="signin-form">
           <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="your@mail.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+            <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} />
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              placeholder="••••••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="signin-options">
-            <label className="remember-me">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-              />
-              Remember me
-            </label>
-            <a href="/forgot-password" className="forgot-link">
-              Forgot password?
-            </a>
+            <InputBasic type="password" text="Password" placeholder="•••••••" value={password} setValue={setPassword} />
           </div>
 
           {error && <div className="error-message">{error}</div>}
