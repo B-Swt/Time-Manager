@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
@@ -14,19 +14,111 @@ import { checkAuth } from "./api/requests";
 const App: React.FC = () => {
   const dispatch = useDispatch();
   const location = useLocation();
-  const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const isAuthPage = location.pathname === "/signin" || location.pathname === "/signup" || location.pathname === "/";
 
   useEffect(() => {
     checkAuth();
   }, [dispatch]);
-  
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (!mobile) {
+        setSidebarOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Close sidebar when navigating on mobile
+  useEffect(() => {
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [location.pathname, isMobile]);
+
+  const toggleMobileSidebar = () => {
+    setSidebarOpen(!sidebarOpen);
+  };
+
+  const getMainContentStyle = (): React.CSSProperties => {
+    if (isAuthPage) {
+      return { marginLeft: 0 };
+    }
+    
+    if (isMobile) {
+      return { 
+        marginLeft: 0,
+        paddingTop: '60px',
+        padding: '70px 16px 16px 16px',
+        transition: 'none'
+      };
+    }
+
+    return {
+      marginLeft: sidebarCollapsed ? "80px" : "260px",
+      transition: "margin-left 0.3s ease-in-out",
+      padding: "20px"
+    };
+  };
 
   return (
     <div>
-      {!isAuthPage && <Sidebar onCollapseChange={setSidebarCollapsed} />}
-      <div style={{ marginLeft: !isAuthPage ? (sidebarCollapsed ? "80px" : "260px") : "0", transition: "margin-left 0.3s ease-in-out" }}>
+      {!isAuthPage && isMobile && (
+        <button 
+          className="mobile-menu-button"
+          onClick={toggleMobileSidebar}
+          style={{
+            display: 'flex',
+            position: 'fixed',
+            top: '16px',
+            left: '16px',
+            zIndex: 1001,
+            backgroundColor: '#1a1a2e',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '10px 14px',
+            fontSize: '20px',
+            cursor: 'pointer'
+          }}
+        >
+          {sidebarOpen ? '✕' : '☰'}
+        </button>
+      )}
+      
+      {!isAuthPage && isMobile && sidebarOpen && (
+        <div 
+          className="sidebar-overlay visible"
+          onClick={() => setSidebarOpen(false)}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 999
+          }}
+        />
+      )}
+      
+      {!isAuthPage && (
+        <Sidebar 
+          onCollapseChange={setSidebarCollapsed} 
+          isOpen={sidebarOpen}
+          isMobile={isMobile}
+        />
+      )}
+      
+      <div style={getMainContentStyle()}>
         <Routes>
           <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />

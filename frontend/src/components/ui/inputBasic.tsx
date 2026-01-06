@@ -5,16 +5,15 @@ interface InputBasicProps {
  value: string;
  setValue: React.Dispatch<React.SetStateAction<string>>;
  placeholder?: string;
- xl?: boolean;
 }
 
-export const InputBasic = ({ text, value, setValue, placeholder, xl }: InputBasicProps) => {
+export const InputBasic = ({ text, value, setValue, placeholder }: InputBasicProps) => {
  return (
   <div>
    <div style={styles.flexColumn}>
     <label style={styles.label}>{text}</label>
     <input
-     style={xl ? { ...styles.inputBasic, ...styles.inputBasicXl } : styles.inputBasic}
+     style={{ ...styles.inputBasic} }
      type="text"
      value={value}
      onChange={(e) => setValue(e.target.value)}
@@ -29,19 +28,16 @@ const styles = {
  flexColumn: {
   display: 'flex',
   flexDirection: 'column' as const,
+  marginTop: '10px',
  },
  inputBasic: {
   backgroundColor: '#fff',
   padding: '12px',
-  border: '1px solid #e2e8f0',
+  border: '1px solid #e7eaeeff',
   borderRadius: '10px',
   lineHeight: '25px',
-  width: '400px',
-  boxSizing: 'border-box' as const,
+  minWidth: '100%',
   fontSize: '13px',
- },
- inputBasicXl: {
-  width: '864px',
  },
  label: {
   color: '#000',
@@ -49,6 +45,6 @@ const styles = {
   fontWeight: '500',
   fontSize: '13px',
   fontStyle: 'italic' as const,
-  marginBottom: '15px',
+  marginBottom: '3px',
  }
 }
