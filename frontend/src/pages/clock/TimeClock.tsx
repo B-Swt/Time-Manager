@@ -9,6 +9,7 @@ export const TimeClock = () => {
  const [userId, setUserId] = useState<string>(useSelector((state: RootState) => state.userData.user?._id) || "");
  const [userFirstName, setUserFirstName] = useState<string>(useSelector((state: RootState) => state.userData.user?.firstName) || "");
  const [userLastName, setUseLastName] = useState<string>(useSelector((state: RootState) => state.userData.user?.lastName) || "");
+ const [userRole, setUserRole] = useState<string>(useSelector((state: RootState) => state.userData.user?.role) || "");
 
  const handleSaveArrivalTime = async (userId: string) => {
   const current_time = new Date().toISOString();
@@ -42,6 +43,7 @@ export const TimeClock = () => {
 
  return (
   <>
+  {userRole && userRole !== "manager" &&
    <div className="clock-topbar">
     <div className="clock-title-container">
      <h1 className="clock-title">
@@ -57,7 +59,7 @@ export const TimeClock = () => {
      </button>
     </div>
    </div>
-
+}
    <div className="clock-container">
     <div>
      <h1 className="clock-title-small">

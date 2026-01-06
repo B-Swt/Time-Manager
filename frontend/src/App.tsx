@@ -37,7 +37,6 @@ const App: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Close sidebar when navigating on mobile
   useEffect(() => {
     if (isMobile) {
       setSidebarOpen(false);
@@ -120,13 +119,13 @@ const App: React.FC = () => {
       
       <div style={getMainContentStyle()}>
         <Routes>
-          <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/dashboard/" element={<Dashboard />} />
           <Route path="/users" element={<Users />} />
           <Route path="/teams" element={<Teams />} />
           <Route path="/time-clock" element={<TimeClock />} />
           <Route path="/" element={<SignIn />} />
+          <Route path="/admin" element={<SignIn />} />
         </Routes>
       </div>
     </div>

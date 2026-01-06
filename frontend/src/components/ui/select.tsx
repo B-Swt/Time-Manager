@@ -75,6 +75,10 @@ const style = {
     fontSize: '14px',
     color: '#000000',
     fontWeight: '400',
+    Height: '40px',
+    appearance: 'none' as 'none',
+    WebkitAppearance: 'none' as 'none',
+    MozAppearance: 'none' as 'none',
     }
 
 export default Select;
