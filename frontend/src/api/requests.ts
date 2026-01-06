@@ -72,7 +72,6 @@ export const loginUser = async (email: string, password: string) => {
 };
 
 export const createNewUser = async (payload: User) => {
-  console.log("Payload in createNewUser:", payload);
   try {
     const response = await fetch(`${baseUrl}/auth/signup`, {
       method: "POST",
@@ -87,8 +86,7 @@ export const createNewUser = async (payload: User) => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const data = await response.json();
-    console.log("data :", data);
+    await response.json();
     return true;
   } catch (error) {
     console.error("Error creating user:", error);
@@ -220,7 +218,6 @@ export const createTeam = async (payload: {
 };
 
 export const updateTeam = async (teamId: string, payload: { name: string; description?: string; manager?: string; members: string[] }) => {
-  console.log("Updating team in API with ID:", teamId, "and payload:", payload);
   try {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "PUT",
@@ -292,7 +289,6 @@ export const updateClock = async (payload: any) => {
 };
 
 export const getClocks = async () => {
-  console.log("GC ok");
   try {
     const response = await fetch(`${baseUrl}/clocks`, {
       method: "GET",
@@ -307,7 +303,6 @@ export const getClocks = async () => {
     }
 
     const data = await response.json();
-    console.log("Data fetched from getClocks:", data);
     store.dispatch(setClocks(data.body));
     return data;
   } catch (error) {

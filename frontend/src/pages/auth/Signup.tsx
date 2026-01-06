@@ -61,7 +61,6 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
             team: team
         }
 
-        console.log("Creating user with payload:", payload);
         await createNewUser(payload as User);
         fetchDataToStores();
 

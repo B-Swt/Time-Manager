@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchDataToStores, createTeam, updateTeam, deleteTeam } from "../../api/requests";
+import { fetchDataToStores, updateTeam, deleteTeam } from "../../api/requests";
 import type { RootState } from "../../store/index";
 import type { Teams as TeamType, User } from "../../types/types";
 import { TeamCard } from "./TeamCard";
@@ -30,7 +30,6 @@ export const Teams = () => {
       setUsers([...users, ...store.getState().loadedData.detail.managers]);
     }
   }, [currentUser]);
-
 
   if (!currentUser) {
     return (
@@ -86,27 +85,6 @@ export const Teams = () => {
 
   const getManager = (managerId: string): User | undefined => {
     return users.find((user: User) => user._id === managerId);
-  };
-
-  const handleCreateTeam = async (teamName: string, selectedMembers: string[]) => {
-    if (!currentUser || !currentUser._id) {
-      return;
-    }
-
-    const payload = {
-      name: teamName,
-      description: `Team managed by ${currentUser.firstName} ${currentUser.lastName}`,
-      manager: currentUser._id,
-      members: selectedMembers,
-    };
-
-    try {
-      await createTeam(payload);
-      await fetchDataToStores();
-      setShowCreateModal(false);
-    } catch {
-      alert("Failed to create team.");
-    }
   };
 
   const handleUpdateTeam = async (teamId: string, teamName: string, description: string, selectedMembers: string[]) => {

@@ -59,7 +59,6 @@ export async function signup(request: Request, response: Response) {
       throw "User is already present in the database with this email address";
     }
 
-    console.log("received signup data:", request.body);
     const hash_password = await bcrypt.hash(password, 10);
     const _user = new User({
       firstName,
@@ -80,7 +79,6 @@ export async function signup(request: Request, response: Response) {
     if (role === "employee" && (manager || team)) {
       savedUser.manager = manager;
       savedUser.team = team;
-      console.log("Saving user with manager and team:", savedUser);
       await savedUser.save();
     }
 

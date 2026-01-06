@@ -15,7 +15,6 @@ export const createTeam = async (req: Request, res: Response) => {
 /// CR[U]D Team Controller
 export const updateTeam = async (req: Request, res: Response) => {
   try {
-    console.log("Updating team with data:", req.body);
     const team = await teamService.update(req.params.id, req.body);
     res.json(team);
   } catch (error: any) {

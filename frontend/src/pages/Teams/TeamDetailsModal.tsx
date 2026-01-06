@@ -57,7 +57,6 @@ export const TeamDetailsModal = ({
   };
 
   const handleUpdateTeam = (pl: any) => {
-    console.log("Updating team with payload:", pl);
       updateTeam(team._id, pl)
   };
 

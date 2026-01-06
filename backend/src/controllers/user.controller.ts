@@ -7,7 +7,6 @@ export const createNewUser = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  console.log("Received request to create user with data:", req.body);
   try {
     const data = req.body;
     const user = await UserService.createUser(data);
