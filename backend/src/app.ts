@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.route";
 import clockRoutes from "./routes/clock.route";
 import teamRoutes from "./routes/team.route";
 import userRoutes from "./routes/user.route";
+import kpiRoutes from "./routes/kpi.route";
 
 const app: Application = express();
 
@@ -20,6 +21,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/teams", teamRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/clocks", clockRoutes);
+app.use("/api/kpi", kpiRoutes);
 
 app.get("/api/health", function (req, res) {
   const healthData = {

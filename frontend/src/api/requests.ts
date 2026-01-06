@@ -5,6 +5,7 @@ import {
   setManagers,
   setTeams,
   setUsers,
+  setKPIs,
 } from "../store/slices/loadedDataSlice";
 import { loginUser as setUser} from "../store/slices/userDataSlice";
 import type { User } from "../types/types";
@@ -314,7 +315,31 @@ export const getClocks = async () => {
   }
 };
 
+export const getKPIs = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/kpi`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    store.dispatch(setKPIs(data.body));
+    return data.body;
+  } catch (error) {
+    console.error("Error fetching KPIs:", error);
+    return null;
+  }
+};
+
 export const fetchDataToStores = async () => {
   await getUsers();
   await getTeams();
+  await getKPIs();
 };
