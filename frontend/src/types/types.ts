@@ -16,7 +16,7 @@ export interface Teams {
   name: string;
   description: string;
   manager: string;
-  manager_id?: string;
+  managerId?: string;
   members: string[];
 }
 
@@ -64,4 +64,25 @@ export interface UserDataState {
   };
   isAuthenticated: boolean;
   token: string | null;
+}
+
+export interface KPIs {
+  totalClocks: number;
+  totalUsers: number;
+  totalTeams: number;
+  recentClocks: number;
+  avgClocksPerUser: number;
+  usersByRole: Record<string, number>;
+}
+
+export interface LoadedDataDetail {
+  users: User[];
+  teams: Teams[];
+  managers: User[];
+  employees: Employee[];
+  kpis: KPIs | null;
+}
+
+export interface LoadedDataState {
+  detail: LoadedDataDetail;
 }

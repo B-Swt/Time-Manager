@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Teams, User } from "../../types/types";
 
 interface TeamCardProps {
@@ -17,7 +18,7 @@ export const TeamCard = ({ team, manager, members, onViewDetails }: TeamCardProp
       <div className="team-card-header">
         <h3 className="team-name">{team.name}</h3>
         <p className="team-manager-name">
-          Manager: {manager ? `${manager.firstName} ${manager.lastName}` : "Unknown"}
+          {!manager ? `Managed by ${team.manager}` : "No manager assigned"}
         </p>
       </div>
 

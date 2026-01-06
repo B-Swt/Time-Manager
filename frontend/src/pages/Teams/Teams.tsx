@@ -25,6 +25,11 @@ export const Teams = () => {
   }, []);
 
   useEffect(() => {
+    console.log("Fetched teams", teams);
+  }, [teams]);
+
+
+  useEffect(() => {
     if (currentUser && currentUser.role === "admin") {
       setUsers(store.getState().loadedData.detail.employees);
       setUsers([...users, ...store.getState().loadedData.detail.managers]);
@@ -71,7 +76,7 @@ export const Teams = () => {
   }
 
   const managedTeams = teams.filter((team: TeamType) =>
-    (team.manager || team.manager_id) === currentUser?._id
+    (team.managerId) === currentUser?._id
   );
 
   const filteredTeams = managedTeams.filter((team: TeamType) =>
@@ -129,7 +134,7 @@ export const Teams = () => {
 
         <div className="teams-grid">
           {filteredTeams.map((team: TeamType) => {
-            const manager = getManager(team.manager || team.manager_id || "");
+            const manager = getManager(team.manager || team.managerId || "");
             const members = getTeamMembers(team);
 
             return (
