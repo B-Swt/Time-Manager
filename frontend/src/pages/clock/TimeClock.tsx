@@ -6,9 +6,9 @@ import "./index.css";
 
 export const TimeClock = () => {
  const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
- const [userId, setUserId] = useState<string>("64b8f3a4c2e5d7f9a0b12345");
- const [userFirstName, setUserFirstName] = useState<string>("Eren");
- const [userLastName, setUseLastName] = useState<string>("Varli");
+ const [userId, setUserId] = useState<string>(useSelector((state: RootState) => state.userData.user?._id) || "");
+ const [userFirstName, setUserFirstName] = useState<string>(useSelector((state: RootState) => state.userData.user?.firstName) || "");
+ const [userLastName, setUseLastName] = useState<string>(useSelector((state: RootState) => state.userData.user?.lastName) || "");
 
  const handleSaveArrivalTime = async (userId: string) => {
   const current_time = new Date().toISOString();
@@ -43,7 +43,7 @@ export const TimeClock = () => {
  return (
   <>
    <div className="clock-topbar">
-    <div>
+    <div className="clock-title-container">
      <h1 className="clock-title">
       Clock In / Out
      </h1>
