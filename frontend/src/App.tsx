@@ -1,35 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { Route, Routes, useLocation } from "react-router-dom";
+import "./App.css";
+import { Sidebar } from "./components/Sidebar";
+import { SignIn } from "./pages/auth/SignIn";
+import { Signup } from "./pages/auth/Signup";
+import { TimeClock } from "./pages/clock/TimeClock";
+import { Teams } from "./pages/Teams/Teams";
+import { Users } from "./pages/Users/Users";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import { checkAuth } from "./api/requests";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App: React.FC = () => {
+  const dispatch = useDispatch();
+  const location = useLocation();
+  const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
+
+  const isAuthPage =
+    location.pathname === "/signin" ||
+    location.pathname === "/signup" ||
+    location.pathname === "/";
+
+  useEffect(() => {
+    checkAuth();
+  }, [dispatch]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div>
+      {!isAuthPage && <Sidebar onCollapseChange={setSidebarCollapsed} />}
+      <div
+        style={{
+          marginLeft: isAuthPage ? "0" : (sidebarCollapsed ? "80px" : "260px"),
+          transition: "margin-left 0.3s ease-in-out",
+        }}
+      >
+        <Routes>
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/dashboard/" element={<Dashboard />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/teams" element={<Teams />} />
+          <Route path="/time-clock" element={<TimeClock />} />
+          <Route path="/" element={<SignIn />} />
+        </Routes>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
-
-export default App
+    </div>
+  );
+};
+export default App;

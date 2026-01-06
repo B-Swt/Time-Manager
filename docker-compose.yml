@@ -1,0 +1,78 @@
+version: "3.4"
+
+services:
+  # Base de données MongoDB
+  # Port exposé 27017 et données persistantes dans le volume 'mongo_data'
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - time_manager_net
+
+  # Backend Node.js
+  # Construit depuis ./backend ; utilise la variable MONGODB_URI pour se connecter à Mongo
+  backend:
+    container_name: time-manager-backend
+    image: time-manager-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: ${MONGO_URI}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - mongodb
+    restart: always
+    networks:
+      - time_manager_net
+
+  # Frontend (app web)
+  # Construit depuis ./frontend ; dépend du backend
+  frontend:
+    container_name: time-manager-frontend
+    image: time-manager-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      - time_manager_net
+    ports:
+      - "8000:8000"
+
+  # Nginx en frontal (reverse-proxy)
+  # Expose le port 8080 externe → 80 interne et monte la config personnalisée
+  nginx:
+    container_name: time-manager-nginx
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: always
+    networks:
+      - time_manager_net
+
+volumes:
+  mongo_data:
+
+networks:
+  time_manager_net:
+    driver: bridge
