@@ -37,7 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
     { path: "/dashboard/", label: "Dashboard" },
     { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager" },
     { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager" },
-    { path: "/time-clock/", label: "Clocks", icon: "⏰", requiredRole: "employee" },
+    { path: "/time-clock/", label: "Clocks", icon: "⏰" },
   ];
 
   const getSidebarStyle = (): React.CSSProperties => {
