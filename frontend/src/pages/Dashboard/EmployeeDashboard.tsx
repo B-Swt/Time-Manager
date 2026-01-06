@@ -32,8 +32,8 @@ export const EmployeeDashboard: React.FC = () => {
         <div style={styles.topContainer}>
           <Box title="My total time" content={2}/>
           <Box title="My activitities" content={2}/>
-          <Box title="On Time" content={`${onTimeArrivals}/${totalArrivals}`} />
-          <Box title="Late Arrival" content={`${lateArrivals}/${totalArrivals}`}/>
+          <Box title="On Time" content={onTimeArrivals} />
+          <Box title="Late Arrival" content={lateArrivals}/>
         </div>
         <div>
           <MiddleBox clocks={myClocks} />

@@ -1,31 +1,33 @@
-#/ Utilise une version stable (alpine) de Node.js
-FROM node:20-alpine
+# Build stage
+FROM node:20-alpine AS builder
 
-#/ Défini le répertoire de travail dans le conteneur
 WORKDIR /app
 
-#/ Copie le manifeste de dépendance dans le package.json
-COPY package.json .
+# Copy package files
+COPY package*.json ./
 
-#/ Installe les dépendances avec une commande que docker utilisera (npm install)
-RUN npm install
-RUN npm i -g serve
+# Install dependencies
+RUN npm ci
 
-#/ # Copier le reste et builder
+# Copy source code
 COPY . .
+
+# Build the application
 RUN npm run build
 
-#/ Expose le port sur lequel l'application s'exécute et démarre l'application
+# Production stage - Serve the built app
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install serve to run the production build
+RUN npm install -g serve
+
+# Copy built application from builder
+COPY --from=builder /app/dist ./dist
+
+# Expose port
 EXPOSE 8000
 
-CMD [ "serve", "-s", "dist", "-l", "8000" ]
-
-# ONLY FOR DEV MODE
-
-#FROM node:18-alpine
-#WORKDIR /app
-#COPY package.json .
-#RUN npm install
-#COPY . .
-#EXPOSE 8080
-#CMD [ "npm", "run", "dev" ]
+# Start the application
+CMD ["serve", "-s", "dist", "-l", "8000"]

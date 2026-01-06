@@ -1,13 +1,17 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { useSelector } from "react-redux";
 import { getClocks, updateClock } from "../../api/requests";
 import type { RootState } from "../../store";
 
 export const TimeClock = () => {
  const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
- const [userId, setUserId] = useState<string>("64b8f3a4c2e5d7f9a0b12345");
- const [userFirstName, setUserFirstName] = useState<string>("Eren");
- const [userLastName, setUseLastName] = useState<string>("Varli");
+ const { currentEmployee } = useSelector((state: RootState) => state.employeeData);
+ const userData = useSelector((state: RootState) => state.userData);
+ 
+ // Use currentEmployee if available, otherwise fall back to userData
+ const userId = currentEmployee?._id || userData.user._id || "";
+ const userFirstName = currentEmployee?.firstName || userData.user.firstName || "";
+ const userLastName = currentEmployee?.lastName || userData.user.lastName || "";
 
  const handleSaveArrivalTime = async (userId: string) => {
   const current_time = new Date().toISOString();

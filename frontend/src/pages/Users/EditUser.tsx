@@ -37,7 +37,8 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
  }));
 
  const handleUpdateUser = async (user: User) => {
-  const payload = {
+  const payload: any = {
+   _id: user._id,
    firstName,
    lastName,
    email,
@@ -72,12 +73,12 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
     </div>
     <div style={styles.item}>
      <h6 style={styles.label}>Manager</h6>
-     {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
+     {managers && <Select options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
     </div>
 
     <div style={styles.item}>
      <h6 style={styles.label}>Team</h6>
-     {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
+     {teams && <Select options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
     </div>
     <div style={{ marginTop: 25 }}>
      <Button text="Save changes" onClick={() => handleUpdateUser(user)} />

@@ -87,11 +87,11 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
     <InputBasic text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
    </div>
    <div style={styles.inputBox}>
-    <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
+    <Select options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
    </div>
    <div style={styles.inputBox}>
-    {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
-    {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
+    {managers && <Select options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+    {teams && <Select options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
    </div>
    <div style={styles.button}>
     <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
