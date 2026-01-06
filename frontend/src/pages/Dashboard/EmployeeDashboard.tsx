@@ -28,8 +28,8 @@ export const EmployeeDashboard: React.FC = () => {
   const onTimeArrivals = totalArrivals - lateArrivals;
 
   return (
-      <div style={styles.container}>
-        <div style={styles.topContainer}>
+      <div className="dashboard-container">
+        <div className="dashboard-top-container">
           <Box title="My total time" content={2}/>
           <Box title="My activitities" content={2}/>
           <Box title="On Time" content={`${onTimeArrivals}/${totalArrivals}`} />
@@ -43,19 +43,5 @@ export const EmployeeDashboard: React.FC = () => {
         </div>
       </div>
   );
-};
-
-const styles = {
-  container: {
-    flex: 1,
-    flexDirection: "column" as const,
-    display: "flex",
-    gap: "20px",
-  },
-  topContainer: {
-    display: "flex",
-    gap: "20px",
-    marginBottom: "20px",
-  },
 };
 

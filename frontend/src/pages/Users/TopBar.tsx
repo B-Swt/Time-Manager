@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import "./index.css";
 
 interface TopBarProps {
  setShowSignupForm: (val: boolean) => void;
@@ -6,46 +6,17 @@ interface TopBarProps {
 
 export const TopBar: React.FC<TopBarProps> = ({ setShowSignupForm }) => {
  return (
-  <div style={styles.topBar}>
+  <div className="users-topbar">
    <div>
-    <h1 style={styles.title}>
+    <h1 className="users-topbar-title">
      Users
     </h1>
    </div>
    <div>
-    <button style={styles.button} onClick={() => setShowSignupForm(true)}>
+    <button className="users-topbar-button" onClick={() => setShowSignupForm(true)}>
      New User
     </button>
    </div>
   </div>
  )
-}
-
-const styles: { topBar: CSSProperties; button: CSSProperties; title: CSSProperties } = {
- topBar: {
-  backgroundColor: "#fff",
-  borderRadius: 12,
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: 20,
-  border: "solid 1px #E4E7EC"
- },
- button:
- {
-  backgroundColor: "#111827",
-  padding: "12px 48px",
-  color: "#ffffffff",
-  border: "none",
-  borderRadius: 12,
-  fontSize: 14,
-  cursor: "pointer"
- },
- title: {
-  color: "black",
-  fontSize: 18,
-  fontWeight: 600
-
- }
 }

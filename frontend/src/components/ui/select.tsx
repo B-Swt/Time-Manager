@@ -14,16 +14,18 @@ interface SelectProps {
     disabled?: boolean;
     className?: string;
     label?: string
+    type?: string;
 }
 
 export const Select: React.FC<SelectProps> = ({
     options,
-    placeholder = "Sélectionner une option",
+    placeholder = "Select an option",
     onChange,
     value = "",
     disabled = false,
     className = "",
-    label
+    label,
+    type
 }) => {
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         onChange(e.target.value);

@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { fetchDataToStores } from "../../api/requests";
@@ -9,6 +9,7 @@ import { EditUser } from "./EditUser";
 import { TopBar } from "./TopBar";
 import { UsersTable } from "./UsersTable";
 import { ManagerLayout } from "../../components/Layout/ManagerLayout";
+import "./index.css";
 
 export const Users = () => {
  const navigate = useNavigate();
@@ -26,30 +27,28 @@ export const Users = () => {
   if (e.target === e.currentTarget) setShowSignupForm(false);
  }
 
- // Check if user is authenticated
  if (!currentUser) {
   return (
-   <div style={styles.accessDenied}>
+   <div className="users-access-denied">
     <h2>Authentication Required</h2>
     <p>You need to be logged in to view users.</p>
     <p>
-     Please <a href="/signin" style={styles.link}>sign in</a> or{" "}
-     <a href="/signup" style={styles.link}>sign up</a> to continue.
+     Please <a href="/signin" style={{ color: '#1a1a2e', fontWeight: 600, textDecoration: 'underline' }}>sign in</a> or{" "}
+     <a href="/signup" style={{ color: '#1a1a2e', fontWeight: 600, textDecoration: 'underline' }}>sign up</a> to continue.
     </p>
    </div>
   );
  }
 
- // Check if user is a manager
  if (currentUser.role !== "manager") {
   return (
    <ManagerLayout>
-    <div style={styles.accessDenied}>
+    <div className="users-access-denied">
      <h2>Access Denied</h2>
      <p>You need to be a manager to access this page.</p>
      <button 
       onClick={() => navigate("/dashboard/employee")} 
-      style={styles.backButton}
+      className="users-back-button"
      >
       Go to Dashboard
      </button>
@@ -63,71 +62,26 @@ export const Users = () => {
    <div>
     <TopBar setShowSignupForm={setShowSignupForm} />
    </div>
-   <div style={{ marginTop: 25 }}>
-    <UsersTable users={users} setSelectedUser={setSelectedUser} setEditUserForm={setEditUserForm} />
+   <div className="users-table-container">
+    <div className="users-table-wrapper">
+     <UsersTable users={users} setSelectedUser={setSelectedUser} setEditUserForm={setEditUserForm} />
+    </div>
    </div>
    {showSignupForm &&
-    <div style={styles.overlay} onClick={handleOverlayClick}>
-     <div style={styles.containerWindow}>
+    <div className="users-overlay" onClick={handleOverlayClick}>
+     <div className="users-modal-window">
       <Signup setShowSignupForm={setShowSignupForm} />
      </div>
     </div>
    }
 
    {editUserForm &&
-    <div style={styles.overlay} onClick={handleOverlayClick}>
-     <div style={styles.containerWindow}>
+    <div className="users-overlay" onClick={handleOverlayClick}>
+     <div className="users-modal-window">
       {selectedUser && <EditUser user={selectedUser} setEditUserForm={setEditUserForm} />}
      </div>
     </div>
    }
   </ManagerLayout>
  )
-}
-
-const styles: { containerWindow: CSSProperties; overlay: CSSProperties; accessDenied: CSSProperties; link: CSSProperties; backButton: CSSProperties } = {
- overlay: {
-  position: "fixed",
-  top: 0,
-  left: 0,
-  width: "100%",
-  height: "100%",
-  backgroundColor: "rgba(0, 0, 0, 0.5)",
-  zIndex: 1000,
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center"
- },
- containerWindow: {
-  position: "relative",
-  backgroundColor: "white",
-  borderRadius: 12,
-  boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2)"
- },
- accessDenied: {
-  backgroundColor: "white",
-  borderRadius: "12px",
-  padding: "40px",
-  maxWidth: "600px",
-  margin: "60px auto",
-  textAlign: "center",
-  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
- },
- link: {
-  color: "#1a1a2e",
-  fontWeight: "600",
-  textDecoration: "underline",
- },
- backButton: {
-  backgroundColor: "#1a1a2e",
-  color: "white",
-  border: "none",
-  borderRadius: "8px",
-  padding: "12px 24px",
-  fontSize: "14px",
-  fontWeight: "500",
-  cursor: "pointer",
-  marginTop: "20px",
-  transition: "background-color 0.2s",
- },
 }
