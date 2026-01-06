@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { BarChart } from '@mui/x-charts/BarChart';
 import { LineChart } from '@mui/x-charts';
 import { PieChart } from '@mui/x-charts/PieChart';
 import { getKPIs } from '../../../api/requests';
@@ -8,7 +7,6 @@ import { getKPIs } from '../../../api/requests';
 const BottomBox: React.FC = () => {
     const kpis = useSelector((state: any) => state.loadedData.detail.kpis);
     const clocks = useSelector((state: any) => state.clockData.clockHistory);
-    const users = useSelector((state: any) => state.loadedData.detail.users);
     const currentUser = useSelector((state: any) => state.userData.user);
 
     useEffect(() => {
