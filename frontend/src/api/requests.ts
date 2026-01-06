@@ -10,7 +10,7 @@ import {
 import { loginUser as setUser} from "../store/slices/userDataSlice";
 import type { User } from "../types/types";
 
-const baseUrl = "http://localhost:3000/api";
+const baseUrl = "/api";
 
 export const checkAuth = async () => {
   try {
