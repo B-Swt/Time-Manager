@@ -24,6 +24,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
 
  const [manager, setManager] = useState("");
  const [team, setTeam] = useState("");
+ const [department, setDepartment] = useState("");
 
  const managersOptions = managers.map((user: Manager) => ({
   id: user._id,
@@ -49,16 +50,18 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    email,
    phoneNumber,
    password,
-   role: role,
-   manager: manager,
-   team: team
+   role: role.toLowerCase(), // Ensure role is lowercase
+   ...(role === "manager" && department ? { department } : {}),
+   ...(role === "employee" && manager ? { manager } : {}),
+   ...(role === "employee" && team ? { team } : {}),
   }
 
-  await createNewUser(payload as User);
-  fetchDataToStores();
-
-  if (setShowSignupForm) {
-   setShowSignupForm(false);
+  const result = await createNewUser(payload as User);
+  if (result) {
+   await fetchDataToStores();
+   if (setShowSignupForm) {
+    setShowSignupForm(false);
+   }
   }
  }
 
@@ -88,6 +91,9 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
    </div>
    <div style={styles.inputBox}>
     <Select options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
+    {role === "manager" && (
+     <InputBasic text="Department" placeholder="Ex: Engineering" value={department} setValue={setDepartment} />
+    )}
    </div>
    <div style={styles.inputBox}>
     {managers && <Select options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
