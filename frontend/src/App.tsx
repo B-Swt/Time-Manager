@@ -4,7 +4,6 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import "./App.css";
 import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
-import { Signup } from "./pages/auth/Signup";
 import { TimeClock } from "./pages/clock/TimeClock";
 import { Teams } from "./pages/Teams/Teams";
 import { Users } from "./pages/Users/Users";
@@ -135,7 +134,6 @@ const App: React.FC = () => {
       
       <div style={getMainContentStyle()}>
         <Routes>
-          <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/dashboard/" element={<Dashboard />} />
           <Route path="/users" element={<Users />} />
