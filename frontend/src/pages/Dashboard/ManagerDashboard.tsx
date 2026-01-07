@@ -5,10 +5,18 @@ import BottomBox from "./components/BottomBox";
 import { useSelector } from "react-redux";
 
 export const ManagerDashboard: React.FC = () => {
-  const clocks = useSelector((state: any) => state.clockData.clockHistory);
+  const clocks = useSelector((state: any) => state.clockData.clockHistory) || [];
   const kpis = useSelector((state: any) => state.loadedData.detail.kpis);
   const users = useSelector((state: any) => state.loadedData.detail.users);
   const teams = useSelector((state: any) => state.loadedData.detail.teams);
+
+  const recentClocks = [...clocks]
+    .sort((a: any, b: any) => {
+      const timeA = a.arrival_time ? new Date(a.arrival_time).getTime() : 0;
+      const timeB = b.arrival_time ? new Date(b.arrival_time).getTime() : 0;
+      return timeB - timeA;
+    })
+    .slice(0, 20);
 
   const getTotalEmployees = () => {
     return users.filter((user: any) => user.role === 'employee').length;
@@ -52,7 +60,7 @@ export const ManagerDashboard: React.FC = () => {
           <BottomBox />
         </div>
         <div>
-          <MiddleBox clocks={clocks} />
+          <MiddleBox clocks={recentClocks} />
         </div>
       </div>
   );

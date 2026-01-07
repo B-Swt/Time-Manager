@@ -45,10 +45,10 @@ const BottomBox: React.FC = () => {
         }
 
         const userClocks = clocks.filter((clock: any) => {
-            return (clock.userId === currentUser._id || 
-                    clock.userId?._id === currentUser._id ||
-                    String(clock.userId) === String(currentUser._id)) && 
-                   clock.arrival_time;
+            return (clock.userId === currentUser._id ||
+                clock.userId?._id === currentUser._id ||
+                String(clock.userId) === String(currentUser._id)) &&
+                clock.arrival_time;
         });
 
         userClocks.sort((a: any, b: any) => new Date(a.arrival_time).getTime() - new Date(b.arrival_time).getTime());
@@ -60,12 +60,12 @@ const BottomBox: React.FC = () => {
             const arrivalTime = new Date(clock.arrival_time);
             const arrivalHour = arrivalTime.getHours();
             const arrivalMinutes = arrivalTime.getMinutes();
-            
-            dates.push(arrivalTime.toLocaleDateString('fr-FR', { 
-                month: 'short', 
-                day: 'numeric' 
+
+            dates.push(arrivalTime.toLocaleDateString('fr-FR', {
+                month: 'short',
+                day: 'numeric'
             }));
-            
+
             hours.push(arrivalHour + (arrivalMinutes / 60));
         });
 
@@ -78,10 +78,10 @@ const BottomBox: React.FC = () => {
         }
 
         const userClocks = clocks.filter((clock: any) => {
-            return (clock.userId === currentUser._id || 
-                    clock.userId?._id === currentUser._id ||
-                    String(clock.userId) === String(currentUser._id)) && 
-                   clock.arrival_time;
+            return (clock.userId === currentUser._id ||
+                clock.userId?._id === currentUser._id ||
+                String(clock.userId) === String(currentUser._id)) &&
+                clock.arrival_time;
         });
 
         userClocks.sort((a: any, b: any) => new Date(a.arrival_time).getTime() - new Date(b.arrival_time).getTime());
@@ -92,12 +92,12 @@ const BottomBox: React.FC = () => {
         userClocks.forEach((clock: any) => {
             const arrivalTime = new Date(clock.arrival_time);
             const arrivalHour = arrivalTime.getHours();
-            
-            dates.push(arrivalTime.toLocaleDateString('fr-FR', { 
-                month: 'short', 
-                day: 'numeric' 
+
+            dates.push(arrivalTime.toLocaleDateString('fr-FR', {
+                month: 'short',
+                day: 'numeric'
             }));
-            
+
             if (arrivalHour === 9) {
                 values.push(0);
             } else if (arrivalHour > 9) {
@@ -128,66 +128,68 @@ const BottomBox: React.FC = () => {
                     />
                 </div>
 
-                <div className="bottom-chart-box">
-                    <h1 className="chart-title">Daily Arrival Times</h1>
-                    {dailyArrivalData.hours.length > 0 ? (
-                        <LineChart
-                            xAxis={[{ 
-                                data: dailyArrivalData.dates,
-                                scaleType: 'point' 
-                            }]}
-                            yAxis={[{
-                                min: 0,
-                                max: 24,
-                                label: 'Hour'
-                            }]}
-                            series={[
-                                {
-                                    data: dailyArrivalData.hours,
-                                    area: true,
-                                    color: '#4CAF50',
-                                    label: 'Arrival Time',
-                                },
-                            ]}
-                            height={chartHeight}
-                        />
-                    ) : (
-                        <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
-                            No arrival data available
-                        </p>
-                    )}
-                </div>
-            </div>
+                {currentUser?.role === 'employee' && (
+                    <div className="bottom-chart-box">
+                        <h1 className="chart-title">Daily Arrival Times</h1>
+                        {dailyArrivalData.hours.length > 0 ? (
+                            <LineChart
+                                xAxis={[{
+                                    data: dailyArrivalData.dates,
+                                    scaleType: 'point'
+                                }]}
+                                yAxis={[{
+                                    min: 0,
+                                    max: 24,
+                                    label: 'Hour'
+                                }]}
+                                series={[
+                                    {
+                                        data: dailyArrivalData.hours,
+                                        area: true,
+                                        color: '#4CAF50',
+                                        label: 'Arrival Time',
+                                    },
+                                ]}
+                                height={chartHeight}
+                            />
+                        ) : (
+                            <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
+                                No arrival data available
+                            </p>
+                        )}
+                    </div>
+                )}
 
-            {currentUser?.role === 'employee' && (
-                <div className="bottom-wide-box">
-                    <h1 className="chart-title">My Arrivals (Before vs After 9:00 AM)</h1>
-                    {employeeArrivalsData.values.length > 0 ? (
-                        <LineChart
-                            series={[{
-                                data: employeeArrivalsData.values, 
-                                area: true
-                            }]}
-                            xAxis={[{ 
-                                data: employeeArrivalsData.dates,
-                                scaleType: 'point' 
-                            }]}
-                            yAxis={[{
-                                colorMap: {
-                                    type: 'piecewise',
-                                    thresholds: [0],
-                                    colors: ['red', 'blue'],
-                                }
-                            }]}
-                            height={chartHeight + 100}
-                        />
-                    ) : (
-                        <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
-                            No arrival data available
-                        </p>
-                    )}
-                </div>
-            )}
+                {currentUser?.role === 'employee' && (
+                    <div className="bottom-wide-box">
+                        <h1 className="chart-title">My Arrivals (Before vs After 9:00 AM)</h1>
+                        {employeeArrivalsData.values.length > 0 ? (
+                            <LineChart
+                                series={[{
+                                    data: employeeArrivalsData.values,
+                                    area: true
+                                }]}
+                                xAxis={[{
+                                    data: employeeArrivalsData.dates,
+                                    scaleType: 'point'
+                                }]}
+                                yAxis={[{
+                                    colorMap: {
+                                        type: 'piecewise',
+                                        thresholds: [0],
+                                        colors: ['red', 'blue'],
+                                    }
+                                }]}
+                                height={chartHeight + 100}
+                            />
+                        ) : (
+                            <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
+                                No arrival data available
+                            </p>
+                        )}
+                    </div>
+                )}
+            </div>
         </div>
     );
 };

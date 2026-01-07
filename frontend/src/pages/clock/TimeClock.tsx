@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { getClocks, updateClock } from "../../api/requests";
 import type { RootState } from "../../store";
 import "./index.css";
+import type { Clock } from "../../types/types";
 
 export const TimeClock = () => {
    const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
@@ -49,6 +50,11 @@ export const TimeClock = () => {
       getClocks();
    }, [])
 
+   const filteredClocks =
+    userRole && (userRole !== "manager" && userRole !== "admin")
+      ? clocks.filter((clock: Clock) => clock.userId === userId)
+      : clocks;
+
    return (
       <>
          {userRole && (userRole !== "manager" && userRole !== "admin") &&
@@ -80,10 +86,10 @@ export const TimeClock = () => {
                </h1>
             </div>
             <div>
-               {clocks && clocks.length === 0 ?
+               {filteredClocks && filteredClocks.length === 0 ?
                   <p style={{ fontSize: '32px', color: '#000' }}>No clock entries yet</p> :
                   <>
-                     {clocks.map((clock, index) => (
+                     {filteredClocks.map((clock, index) => (
                         <div key={index}>
                            {clock.arrival_time &&
                               <div className="clock-time-container">
