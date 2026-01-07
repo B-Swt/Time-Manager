@@ -94,7 +94,7 @@ export const TeamDetailsModal = ({
 
           <div className="form-group">
             <label className="form-label">Team Manager</label>
-            <Select type="manager" label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={team.manager? team.manager : manager} onChange={(value) => setManager(value)} />
+            <Select label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={team.manager? team.manager : manager} onChange={(value) => setManager(value)} />
           </div>
 
           <div className="form-group">

@@ -73,7 +73,7 @@ export const CreateTeamModal = ({ users, currentUser, onClose }: CreateTeamModal
 
           <div className="form-group">
             <label className="form-label">Select Manager</label>
-            <Select type="manager" label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={managerId} onChange={(value) => setManagerId(value)} />
+            <Select label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={managerId} onChange={(value) => setManagerId(value)} />
           </div>
 
           <div className="form-group">

@@ -83,7 +83,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
     <InputBasic text="Last Name" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
    </div>
    <div style={styles.inputBox}>
-    <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} xl />
+    <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} />
    </div>
    <div style={styles.inputBox}>
     <InputBasic text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />

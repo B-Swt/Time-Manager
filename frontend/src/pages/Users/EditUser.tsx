@@ -66,7 +66,7 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
      </div>
     </div>
     <div style={styles.item}>
-     <InputBasic text="Email" placeholder="Ex: marie.dupont@exemple.com" value={email} setValue={setEmail} xl />
+     <InputBasic text="Email" placeholder="Ex: marie.dupont@exemple.com" value={email} setValue={setEmail} />
     </div>
     <div style={styles.item}>
      <InputBasic text="Phone Number" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
