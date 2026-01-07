@@ -33,14 +33,12 @@ const BottomBox: React.FC = () => {
     const roleLabels = kpis?.usersByRole ? Object.keys(kpis.usersByRole) : ['employee', 'manager', 'admin'];
     const roleData = kpis?.usersByRole ? Object.values(kpis.usersByRole) as number[] : [0, 0, 0];
 
-    // Données pour le PieChart
     const pieData = roleLabels.map((label, index) => ({
         id: index,
         value: roleData[index],
         label: label.charAt(0).toUpperCase() + label.slice(1),
     }));
 
-    // Heures d'arrivée quotidiennes de l'utilisateur
     const getDailyArrivalTimes = () => {
         if (!currentUser?._id) {
             return { dates: [], hours: [] };
@@ -53,6 +51,8 @@ const BottomBox: React.FC = () => {
                    clock.arrival_time;
         });
 
+        userClocks.sort((a: any, b: any) => new Date(a.arrival_time).getTime() - new Date(b.arrival_time).getTime());
+
         const dates: string[] = [];
         const hours: number[] = [];
 
@@ -61,13 +61,11 @@ const BottomBox: React.FC = () => {
             const arrivalHour = arrivalTime.getHours();
             const arrivalMinutes = arrivalTime.getMinutes();
             
-            // Formater la date pour l'axe X
             dates.push(arrivalTime.toLocaleDateString('fr-FR', { 
                 month: 'short', 
                 day: 'numeric' 
             }));
             
-            // Convertir en format décimal (ex: 9h30 = 9.5)
             hours.push(arrivalHour + (arrivalMinutes / 60));
         });
 
@@ -85,6 +83,8 @@ const BottomBox: React.FC = () => {
                     String(clock.userId) === String(currentUser._id)) && 
                    clock.arrival_time;
         });
+
+        userClocks.sort((a: any, b: any) => new Date(a.arrival_time).getTime() - new Date(b.arrival_time).getTime());
 
         const dates: string[] = [];
         const values: number[] = [];
