@@ -1,6 +1,7 @@
 import { Document, Schema, Types, model } from "mongoose";
 
 export interface ITeam extends Document {
+  _id: Types.ObjectId;
   name: string;
   description: string;
   manager: string;
@@ -9,6 +10,7 @@ export interface ITeam extends Document {
 }
 
 const teamSchema = new Schema<ITeam>({
+  _id: { type: Schema.Types.ObjectId, auto: true },
   name: { type: String, required: true },
   description: { type: String, required: true },
   manager: { type: String, required: true },
