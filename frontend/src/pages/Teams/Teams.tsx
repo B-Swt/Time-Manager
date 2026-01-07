@@ -71,11 +71,21 @@ export const Teams = () => {
     );
   }
 
-  const managedTeams = teams.filter((team: TeamType) =>
-    (team.managerId) === currentUser?._id
-  );
+  const handleDefineManagedTeams = () => {
+    let managedTeams = [] as TeamType[]; 
 
-  const filteredTeams = managedTeams.filter((team: TeamType) =>
+    if (currentUser?.role === "admin") {
+      managedTeams = teams;
+    } else if (currentUser?.role === "manager") {
+      managedTeams = teams.filter((team: TeamType) =>
+        (team.managerId) === currentUser?._id
+      );
+    }
+
+    return managedTeams;
+  }
+
+  const filteredTeams = handleDefineManagedTeams().filter((team: TeamType) =>
     team.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -145,13 +155,13 @@ export const Teams = () => {
           })}
         </div>
 
-        {filteredTeams.length === 0 && managedTeams.length > 0 && (
+        {filteredTeams.length === 0 && handleDefineManagedTeams().length > 0 && (
           <div className="teams-empty-state">
             <p>No teams found matching "{searchQuery}"</p>
           </div>
         )}
 
-        {managedTeams.length === 0 && (
+        {handleDefineManagedTeams().length === 0 && (
           <div className="teams-empty-state">
             <p>You don't have any teams yet. Create your first team!</p>
           </div>

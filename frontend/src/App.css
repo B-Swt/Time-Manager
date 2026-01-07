@@ -1,18 +1,8 @@
-/* Global App Styles */
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
-/* Import feature styles */
-@import './components/index.css';
-@import './pages/Dashboard/index.css';
-@import './pages/Teams/index.css';
-@import './pages/Users/index.css';
-@import './pages/auth/index.css';
-@import './pages/clock/index.css';
-
-/* Utility classes */
 .flex {
   display: flex;
 }
