@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import type { Teams, User } from "../../types/types";
 
 interface TeamCardProps {

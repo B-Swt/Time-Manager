@@ -13,6 +13,7 @@ interface SelectProps {
  value?: string;
  disabled?: boolean;
  className?: string;
+ label?: string;
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -22,12 +23,15 @@ export const Select: React.FC<SelectProps> = ({
  value = "",
  disabled = false,
  className = "",
+ label
 }) => {
  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   onChange(e.target.value);
  };
 
  return (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '10px' }}>
+   {label && <label style={{ fontSize: '14px', fontWeight: '500', color: '#000000' }}>{label}</label>}
   <select
    className={`user-select ${className}`}
    onChange={handleChange}
@@ -64,6 +68,7 @@ export const Select: React.FC<SelectProps> = ({
     </option>
    ))}
   </select>
+  </div>
  );
 };
 
