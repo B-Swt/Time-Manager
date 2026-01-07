@@ -1,27 +1,44 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import "./App.css";
 import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
+import { Signup } from "./pages/auth/Signup";
 import { TimeClock } from "./pages/clock/TimeClock";
 import { Teams } from "./pages/Teams/Teams";
 import { Users } from "./pages/Users/Users";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import { checkAuth } from "./api/requests";
+import type { RootState } from "./store/index";
 
 const App: React.FC = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [authChecked, setAuthChecked] = useState(false);
+  
+  const isAuthenticated = useSelector((state: RootState) => state.userData.isAuthenticated);
 
   const isAuthPage = location.pathname === "/signin" || location.pathname === "/signup" || location.pathname === "/";
 
   useEffect(() => {
-    checkAuth();
+    const initAuth = async () => {
+      await checkAuth();
+      setAuthChecked(true);
+    };
+    initAuth();
   }, [dispatch]);
+
+  // Redirect to signin if not authenticated and trying to access protected routes
+  useEffect(() => {
+    if (authChecked && !isAuthenticated && !isAuthPage) {
+      navigate("/signin");
+    }
+  }, [authChecked, isAuthenticated, isAuthPage, navigate]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -118,6 +135,7 @@ const App: React.FC = () => {
       
       <div style={getMainContentStyle()}>
         <Routes>
+          <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/dashboard/" element={<Dashboard />} />
           <Route path="/users" element={<Users />} />
