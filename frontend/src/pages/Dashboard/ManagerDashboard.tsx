@@ -33,8 +33,8 @@ export const ManagerDashboard: React.FC = () => {
   }
 
   return (
-      <div style={styles.container}>
-        <div style={styles.topContainer}>
+      <div className="dashboard-container">
+        <div className="dashboard-top-container">
           <Box title="Total Employees" content={getTotalEmployees()}/>
           <Box title="Active Teams" content={kpis?.totalTeams || teams.length || 0}/>
           <Box title="Today's Clocks" content={getTodayClocks()}/>
@@ -48,18 +48,5 @@ export const ManagerDashboard: React.FC = () => {
         </div>
       </div>
   );
-};
-
-const styles = {
-  container: {
-    flex: 1,
-    flexDirection: "column" as const,
-    display: "flex",
-    gap: "20px",
-  },
-  topContainer: {
-    display: "flex",
-    gap: "20px",
-  },
 };
 

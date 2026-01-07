@@ -6,9 +6,11 @@ import { logoutUser } from "../store/slices/userDataSlice";
 
 interface SidebarProps {
   onCollapseChange?: (isCollapsed: boolean) => void;
+  isOpen?: boolean;
+  isMobile?: boolean;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = false, isMobile = false }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
@@ -16,6 +18,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
   const [isCollapsed, setIsCollapsed] = React.useState(false);
 
   const toggleCollapse = () => {
+    if (isMobile) return; // Don't collapse on mobile
     const newState = !isCollapsed;
     setIsCollapsed(newState);
     onCollapseChange?.(newState);
@@ -32,30 +35,48 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
 
   const menuItems = [
     { path: "/dashboard/", label: "Dashboard" },
-    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager" },
-    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager" },
-    { path: "/time-clock/", label: "Clocks", icon: "⏰", requiredRole: "employee" },
+    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager", requiredRole2: "admin" },
+    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager", requiredRole2: "admin" },
+    { path: "/time-clock/", label: "Clocks", icon: "⏰" },
   ];
 
+  const getSidebarStyle = (): React.CSSProperties => {
+    const baseStyle: React.CSSProperties = {
+      ...styles.sidebar,
+      width: isMobile ? "280px" : (isCollapsed ? "80px" : "260px"),
+    };
+
+    if (isMobile) {
+      return {
+        ...baseStyle,
+        transform: isOpen ? "translateX(0)" : "translateX(-100%)",
+      };
+    }
+
+    return baseStyle;
+  };
+
   return (
-    <aside style={{...styles.sidebar, width: isCollapsed ? "80px" : "260px"}}>
+    <aside style={getSidebarStyle()}>
       <div style={styles.sidebarHeader}>
         <div style={styles.headerTop}>
-          <h2 style={{...styles.logo, display: isCollapsed ? "none" : "block"}}>Time Manager</h2>
-          <button 
-            onClick={toggleCollapse} 
-            style={styles.toggleButton}
-            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {isCollapsed ? "→" : "←"}
-          </button>
+          <h2 style={{...styles.logo, display: (isCollapsed && !isMobile) ? "none" : "block"}}>Time Manager</h2>
+          {!isMobile && (
+            <button 
+              onClick={toggleCollapse} 
+              style={styles.toggleButton}
+              title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            >
+              {isCollapsed ? "→" : "←"}
+            </button>
+          )}
         </div>
         {currentUser && (
           <div style={styles.userInfo}>
             <div style={styles.userAvatar}>
               {currentUser.firstName?.[0]}{currentUser.lastName?.[0]}
             </div>
-            {!isCollapsed && (
+            {(!isCollapsed || isMobile) && (
               <div style={styles.userDetails}>
                 <p style={styles.userName}>
                   {currentUser.firstName} {currentUser.lastName}
@@ -69,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
 
       <nav style={styles.nav}>
         {menuItems
-          .filter((item) => !item.requiredRole || currentUser?.role === item.requiredRole)
+          .filter((item) => (!item.requiredRole || currentUser?.role === item.requiredRole || currentUser?.role === item.requiredRole2))
           .map((item) => {
             const isActive = location.pathname === item.path;
             return (
@@ -79,12 +100,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
                 style={{
                   ...styles.navItem,
                   ...(isActive ? styles.navItemActive : {}),
-                  justifyContent: isCollapsed ? "center" : "flex-start",
+                  justifyContent: (isCollapsed && !isMobile) ? "center" : "flex-start",
                 }}
-                title={isCollapsed ? item.label : undefined}
+                title={(isCollapsed && !isMobile) ? item.label : undefined}
               >
-                <span style={{...styles.navLabel, display: isCollapsed ? "none" : "block"}}>
-                  {isCollapsed ? item.label[0] : item.label}
+                <span style={{...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block"}}>
+                  {(isCollapsed && !isMobile) ? item.label[0] : item.label}
                 </span>
               </button>
             );
@@ -96,12 +117,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange }) => {
           onClick={handleLogout} 
           style={{
             ...styles.logoutButton,
-            justifyContent: isCollapsed ? "center" : "flex-start",
+            justifyContent: (isCollapsed && !isMobile) ? "center" : "flex-start",
           }}
-          title={isCollapsed ? "Logout" : undefined}
+          title={(isCollapsed && !isMobile) ? "Logout" : undefined}
         >
-          <span style={{...styles.navLabel, display: isCollapsed ? "none" : "block"}}>
-            {isCollapsed ? "⎋" : "Logout"}
+          <span style={{...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block"}}>
+            {(isCollapsed && !isMobile) ? "⎋" : "Logout"}
           </span>
         </button>
       </div>

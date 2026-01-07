@@ -1,26 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { Employee, Teams, User } from "../../types/types";
-
-interface KPIs {
-  totalClocks: number;
-  totalUsers: number;
-  totalTeams: number;
-  recentClocks: number;
-  avgClocksPerUser: number;
-  usersByRole: Record<string, number>;
-}
-
-interface LoadedDataDetail {
-  users: User[];
-  teams: Teams[];
-  managers: User[];
-  employees: Employee[];
-  kpis: KPIs | null;
-}
-
-interface LoadedDataState {
-  detail: LoadedDataDetail;
-}
+import type { KPIs, LoadedDataState, Teams, User } from "../../types/types";
 
 const initialState: LoadedDataState = {
   detail: {

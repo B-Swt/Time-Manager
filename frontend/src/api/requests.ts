@@ -189,6 +189,11 @@ export const deleteUser = async (id: string) => {
     }
 
     await parseJsonSafe(response);
+
+    // Refresh users list
+    const users = await getUsers();
+    store.dispatch(setUsers(users as any));
+    
     return true;
   } catch (error) {
     console.error("Error creating user:", error);
@@ -253,7 +258,7 @@ export const createTeam = async (payload: {
   }
 };
 
-export const updateTeam = async (teamId: string, payload: { name: string; members: string[] }) => {
+export const updateTeam = async (teamId: string, payload: { name: string; description?: string; manager?: string; members: string[] }) => {
   try {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "PUT",
@@ -331,7 +336,6 @@ export const updateClock = async (payload: any) => {
 };
 
 export const getClocks = async () => {
-  console.log("GC ok");
   try {
     const response = await fetch(`${baseUrl}/clocks`, {
       method: "GET",
@@ -348,7 +352,6 @@ export const getClocks = async () => {
     }
 
     const data = await parseJsonSafe(response);
-    console.log("Data fetched from getClocks:", data);
     store.dispatch(setClocks(data?.body ?? data));
     return data;
   } catch (error) {

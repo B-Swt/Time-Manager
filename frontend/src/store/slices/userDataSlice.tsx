@@ -20,8 +20,6 @@ const userDataSlice = createSlice({
   initialState,
   reducers: {
     loginUser: (state, action: PayloadAction<any>) => {
-      console.log("action.payload :", action.payload.user);
-
       const { firstName, lastName, email, phoneNumber, role} = action.payload.user;
       const { token, isAuthenticated } = action.payload;
       state.user._id = action.payload.user._id;

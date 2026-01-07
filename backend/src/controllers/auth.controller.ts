@@ -76,7 +76,7 @@ export async function signup(request: Request, response: Response) {
       await savedUser.save();
     }
 
-    if (role === "employee" && manager && team) {
+    if (role === "employee" && (manager || team)) {
       savedUser.manager = manager;
       savedUser.team = team;
       await savedUser.save();

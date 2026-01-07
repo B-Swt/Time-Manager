@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { LineChart } from '@mui/x-charts';
 import { PieChart } from '@mui/x-charts/PieChart';
@@ -8,9 +8,26 @@ const BottomBox: React.FC = () => {
     const kpis = useSelector((state: any) => state.loadedData.detail.kpis);
     const clocks = useSelector((state: any) => state.clockData.clockHistory);
     const currentUser = useSelector((state: any) => state.userData.user);
+    const [chartHeight, setChartHeight] = useState(300);
 
     useEffect(() => {
         getKPIs();
+    }, []);
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth <= 480) {
+                setChartHeight(200);
+            } else if (window.innerWidth <= 768) {
+                setChartHeight(250);
+            } else {
+                setChartHeight(300);
+            }
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     const roleLabels = kpis?.usersByRole ? Object.keys(kpis.usersByRole) : ['employee', 'manager', 'admin'];
@@ -97,22 +114,22 @@ const BottomBox: React.FC = () => {
     const employeeArrivalsData = getEmployeeArrivals();
 
     return (
-        <div style={styles.mainContainer}>
-            <div style={styles.container}>
-                <div style={styles.bottomBox}>
-                    <h1 style={styles.title}>Users by Role</h1>
+        <div className="bottom-main-container">
+            <div className="bottom-charts-container">
+                <div className="bottom-chart-box">
+                    <h1 className="chart-title">Users by Role</h1>
                     <PieChart
                         series={[
                             {
                                 data: pieData,
                             },
                         ]}
-                        height={300}
+                        height={chartHeight}
                     />
                 </div>
 
-                <div style={styles.bottomBox}>
-                    <h1 style={styles.title}>Daily Arrival Times</h1>
+                <div className="bottom-chart-box">
+                    <h1 className="chart-title">Daily Arrival Times</h1>
                     {dailyArrivalData.hours.length > 0 ? (
                         <LineChart
                             xAxis={[{ 
@@ -132,7 +149,7 @@ const BottomBox: React.FC = () => {
                                     label: 'Arrival Time',
                                 },
                             ]}
-                            height={300}
+                            height={chartHeight}
                         />
                     ) : (
                         <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
@@ -143,8 +160,8 @@ const BottomBox: React.FC = () => {
             </div>
 
             {currentUser?.role === 'employee' && (
-                <div style={styles.wideBox}>
-                    <h1 style={styles.title}>My Arrivals (Before vs After 9:00 AM)</h1>
+                <div className="bottom-wide-box">
+                    <h1 className="chart-title">My Arrivals (Before vs After 9:00 AM)</h1>
                     {employeeArrivalsData.values.length > 0 ? (
                         <LineChart
                             series={[{
@@ -162,7 +179,7 @@ const BottomBox: React.FC = () => {
                                     colors: ['red', 'blue'],
                                 }
                             }]}
-                            height={400}
+                            height={chartHeight + 100}
                         />
                     ) : (
                         <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
@@ -175,62 +192,4 @@ const BottomBox: React.FC = () => {
     );
 };
 
-const styles = {
-    mainContainer: {
-        display: "flex",
-        flexDirection: "column" as const,
-        gap: "20px",
-    },
-    container: {
-        display: "flex",
-        gap: "20px",
-        flexDirection: "row" as const,
-        justifyContent: "space-between" as const,
-    },
-    bottomBox: {
-        display: "flex",
-        gap: "20px",
-        borderRadius: "12px",
-        padding: "20px",
-        backgroundColor: "#f5f5f5",
-        flexDirection: "column" as const,
-        justifyContent: "flex-start" as const,
-        flex: 1,
-    },
-    wideBox: {
-        display: "flex",
-        gap: "20px",
-        borderRadius: "12px",
-        padding: "20px",
-        backgroundColor: "#f5f5f5",
-        flexDirection: "column" as const,
-        justifyContent: "flex-start" as const,
-        width: "100%",
-    },
-    bottomBoxTitle: {
-        margin: 0,
-        fontSize: "16px",
-        color: "#333",
-        fontWeight: "500",
-        alignSelf: "flex-start" as const,
-    },
-    separator: {
-        height: "1px",
-        backgroundColor: "#ccc",
-    },
-    bottomBoxContent: {
-        fontSize: "24px",
-        fontWeight: "300",
-        color: "#343434ff",
-        alignSelf: "flex-start" as const,
-        justifyContent: "flex-start" as const,
-    },
-    title: {
-        margin: 0,
-        fontSize: "18px",
-        color: "#333",
-        fontWeight: "400",
-        alignSelf: "flex-start" as const,
-    },
-};
 export default BottomBox;

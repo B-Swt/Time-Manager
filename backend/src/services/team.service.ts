@@ -14,8 +14,8 @@ export async function getById(id: string) {
 
 export async function create(data: any) {
   const members = data.members || [];
-  if (!members.includes(data.manager)) {
-    members.push(data.manager);
+  if (data.managerId && !members.includes(data.managerId)) {
+    members.push(data.managerId);
   }
   const team = new Team({ ...data, members });
   await team.save();
