@@ -12,7 +12,15 @@ export const TimeClock = () => {
    const userLastName = useSelector((state: RootState) => state.userData.user?.lastName) || "";
    const userRole = useSelector((state: RootState) => state.userData.user?.role) || "";
    const [currentTime, setCurrentTime] = useState(new Date().toLocaleString());
-   
+
+   const recentClocks = [...clocks]
+      .sort((a: any, b: any) => {
+         const timeA = a.arrival_time ? new Date(a.arrival_time).getTime() : 0;
+         const timeB = b.arrival_time ? new Date(b.arrival_time).getTime() : 0;
+         return timeB - timeA;
+      })
+      .slice(0, 20);
+
    useEffect(() => {
       const interval = setInterval(() => {
          setCurrentTime(new Date().toLocaleString());
@@ -51,9 +59,9 @@ export const TimeClock = () => {
    }, [])
 
    const filteredClocks =
-    userRole && (userRole !== "manager" && userRole !== "admin")
-      ? clocks.filter((clock: Clock) => clock.userId === userId)
-      : clocks;
+      userRole && (userRole !== "manager" && userRole !== "admin")
+         ? recentClocks.filter((clock: Clock) => clock.userId === userId)
+         : recentClocks;
 
    return (
       <>
@@ -81,7 +89,7 @@ export const TimeClock = () => {
          }
          <div className="clock-container">
             <div>
-               <h1 className="clock-title-small">
+               <h1 className="clock-title">
                   Recent entries
                </h1>
             </div>

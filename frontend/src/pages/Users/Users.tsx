@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { fetchDataToStores, getUsers } from "../../api/requests";
+import { fetchDataToStores } from "../../api/requests";
 import type { RootState } from "../../store/index";
-import type { Employee, User } from "../../types/types";
+import type { Employee } from "../../types/types";
 import { Signup } from "../auth/Signup";
 import { EditUser } from "./EditUser";
 import { TopBar } from "./TopBar";
 import { UsersTable } from "./UsersTable";
 import { ManagerLayout } from "../../components/Layout/ManagerLayout";
 import "./index.css";
-import store from "../../store/index";
 
 export const Users = () => {
     const navigate = useNavigate();

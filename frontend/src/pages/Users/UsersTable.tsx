@@ -39,7 +39,6 @@ export const UsersTable = ({ users = [], setSelectedUser, setEditUserForm }: Use
      <thead>
       <tr className="users-header-row">
        <th className="users-header-cell">Name</th>
-       <th className="users-header-cell">Team</th>
        <th className="users-header-cell">Email</th>
        <th className="users-header-cell">Phone</th>
        <th className="users-header-cell">Role</th>
@@ -51,7 +50,6 @@ export const UsersTable = ({ users = [], setSelectedUser, setEditUserForm }: Use
        users.map((user) => (
         <tr key={user._id} className="users-row">
          <td className="users-cell">{user.lastName} {user.firstName}</td>
-         <td className="users-cell">{user.team}</td>
          <td className="users-cell">{user.email}</td>
          <td className="users-cell">{user.phoneNumber}</td>
          <td className="users-cell">{user.role}</td>
