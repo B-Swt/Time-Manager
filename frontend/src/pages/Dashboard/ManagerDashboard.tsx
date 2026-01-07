@@ -31,15 +31,23 @@ export const ManagerDashboard: React.FC = () => {
     );
     return activeUserIds.size;
   }
+  
+  const calculatePercentageOfActiveUsers = () => {
+    const totalEmployees = getTotalEmployees();
+    const activeUsers = getActiveUsers();
+    if (totalEmployees === 0) return 0;
+    return Math.round((activeUsers / totalEmployees) * 100);
+  }
 
   return (
       <div className="dashboard-container">
         <div className="dashboard-top-container">
-          <Box title="Total Employees" content={getTotalEmployees()}/>
-          <Box title="Active Teams" content={kpis?.totalTeams || teams.length || 0}/>
-          <Box title="Today's Clocks" content={getTodayClocks()}/>
-          <Box title="Active Today" content={getActiveUsers()}/>
+          <Box noGauge title="Total employees" content={getTotalEmployees()}/>
+          <Box noGauge title="Active employees today" content={getActiveUsers()}/>
+          <Box noGauge title="Active teams" content={kpis?.totalTeams || teams.length || 0}/>
+          <Box noGauge title="Today's clocks" content={getTodayClocks()}/>
         </div>
+        <Box noGauge title="Percentage of active employees today" content={`${calculatePercentageOfActiveUsers()}%`} />
         <div>
           <BottomBox />
         </div>

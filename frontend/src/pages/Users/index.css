@@ -236,9 +236,9 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   position: relative;
   border-radius: 12px;
-  width: 100%;
-  max-width: 600px;
   box-sizing: border-box;
+  width: 60vw;
+  max-width: 800px;
 }
 
 .edit-user-title {
@@ -272,7 +272,6 @@
   margin-bottom: 15px;
 }
 
-/* Access Denied */
 .users-access-denied {
   background-color: white;
   border-radius: 12px;
