@@ -3,6 +3,11 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../store";
 import { logoutUser } from "../store/slices/userDataSlice";
+import { IconeDashboard } from "./icones/IconeDashboard";
+import { IconeTeam } from "./icones/IconeTeam";
+import { IconeEditUser } from "./icones/IconeEditUser";
+import { IconeClock } from "./icones/IconeClock";
+import { IconeLogout } from "./icones/IconeLogout";
 
 interface SidebarProps {
   onCollapseChange?: (isCollapsed: boolean) => void;
@@ -18,7 +23,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
   const [isCollapsed, setIsCollapsed] = React.useState(false);
 
   const toggleCollapse = () => {
-    if (isMobile) return; // Don't collapse on mobile
+    if (isMobile) return;
     const newState = !isCollapsed;
     setIsCollapsed(newState);
     onCollapseChange?.(newState);
@@ -34,10 +39,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
   };
 
   const menuItems = [
-    { path: "/dashboard/", label: "Dashboard" },
-    { path: "/teams/", label: "Teams", icon: "👥", requiredRole: "manager", requiredRole2: "admin" },
-    { path: "/users/", label: "Users", icon: "👤", requiredRole: "manager", requiredRole2: "admin" },
-    { path: "/time-clock/", label: "Clocks", icon: "⏰" },
+    { path: "/dashboard/", icon: <IconeDashboard />, label: "Dashboard" },
+    { path: "/teams/", icon: <IconeTeam />, label: "Teams", requiredRole: "manager", requiredRole2: "admin" },
+    { path: "/users/", icon: <IconeEditUser />, label: "Users", requiredRole: "manager", requiredRole2: "admin" },
+    { path: "/time-clock/", icon: <IconeClock />, label: "Clocks" },
   ];
 
   const getSidebarStyle = (): React.CSSProperties => {
@@ -60,10 +65,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
     <aside style={getSidebarStyle()}>
       <div style={styles.sidebarHeader}>
         <div style={styles.headerTop}>
-          <h2 style={{...styles.logo, display: (isCollapsed && !isMobile) ? "none" : "block"}}>Time Manager</h2>
+          <h2 style={{ ...styles.logo, display: (isCollapsed && !isMobile) ? "none" : "block" }}>Time Manager</h2>
           {!isMobile && (
-            <button 
-              onClick={toggleCollapse} 
+            <button
+              onClick={toggleCollapse}
               style={styles.toggleButton}
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
@@ -104,7 +109,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
                 }}
                 title={(isCollapsed && !isMobile) ? item.label : undefined}
               >
-                <span style={{...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block"}}>
+                {item.icon}
+                <span style={{ ...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block" }}>
                   {(isCollapsed && !isMobile) ? item.label[0] : item.label}
                 </span>
               </button>
@@ -113,16 +119,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCollapseChange, isOpen = fal
       </nav>
 
       <div style={styles.sidebarFooter}>
-        <button 
-          onClick={handleLogout} 
+        <button
+          onClick={handleLogout}
           style={{
             ...styles.logoutButton,
             justifyContent: (isCollapsed && !isMobile) ? "center" : "flex-start",
+            padding: (isCollapsed && !isMobile) ? "12px 8px" : "12px 20px",
           }}
           title={(isCollapsed && !isMobile) ? "Logout" : undefined}
         >
-          <span style={{...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block"}}>
-            {(isCollapsed && !isMobile) ? "⎋" : "Logout"}
+          <IconeLogout />
+          <span style={{ ...styles.navLabel, display: (isCollapsed && !isMobile) ? "none" : "block" }}>
+            {(isCollapsed && !isMobile) ? <IconeLogout /> : "Logout"}
           </span>
         </button>
       </div>
@@ -259,6 +267,13 @@ const styles: { [key: string]: React.CSSProperties } = {
     cursor: "pointer",
     transition: "all 0.2s ease-in-out",
     width: "100%",
+    height: "50px",
+  },
+  logoutInsideButton: {
+    display: 'flex', 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 10
   },
   main: {
     flex: 1,
