@@ -125,6 +125,7 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 - Tests unitaires frontend avec Jest : `npm run test` dans le conteneur frontend
 - Tests d’intégration manuels via jest
+- Pour run les test faire `npm run test` à la racine du projet
 
 ![alt text](image-1.png)
 
