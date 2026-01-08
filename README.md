@@ -7,7 +7,6 @@
 Projet académoique dans le cadre du cursus -**T-DEV-700** à **Epitech Lyon**.
 Temps donnée : 3 mois pour une équipe de 3 personnes.
 
-
 ---
 
 ## Objectifs du projet
@@ -15,40 +14,47 @@ Temps donnée : 3 mois pour une équipe de 3 personnes.
 L’objectif de **Time Manager** est de proposer une solution permettant :
 
 ### Employés
+
 - Enregistrer leurs heures d’arrivée et de départ
 - Consulter un récapitulatif de leur temps de travail
 - Gérer leur compte utilisateur
 
 ### Managers
+
 - Gérer les équipes et leurs membres
 - Consulter des statistiques globales
 - Analyser des indicateurs clés de performance (KPI)
 
 Le projet vise également à démontrer :
+
 - une séparation claire frontend / backend
 - une gestion des rôles et des accès
 - une architecture maintenable et scalable
 
 ---
 
-## Architecture générale
+## Stack Technique
 
 ### Frontend
+
 - React + Vite + TypeScript (TSX)
 - Design responsive
 - Gestion des rôles (employé / manager)
 - Tableaux de bord et rapports KPI
 
 ### Backend
+
 - API REST
 - Node.js
 - Express
 - Authentification via JWT
 
-### Base de données 
+### Base de données
+
 - MongoDB (NoSQL)
 
 ### Reverse proxy
+
 - NGINX (port 8080)
 
 ---
@@ -56,7 +62,6 @@ Le projet vise également à démontrer :
 ## Conteneurisation & Infrastructure
 
 Le projet est conteneurisé avec **Docker** afin d’assurer un environnement cohérent entre les développeurs.
-
 
 ## Prérequis
 
@@ -114,13 +119,13 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 - Tests unitaires backend avec Jest : `npm run test` dans le conteneur backend
 - test effectués via Postman pour les routes API
-![alt text](image.png)
+  ![alt text](image.png)
 
 ## Tests frontend
 
 - Tests unitaires frontend avec Jest : `npm run test` dans le conteneur frontend
 - Tests d’intégration manuels via jest
-  
+
 ![alt text](image-1.png)
 
 ## Déploiement
@@ -129,14 +134,28 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 ![alt text](image-2.png)
 
+## Evolution du projet
+
+- Si le projet serait à être maintenu ou étendu, les prochaines étapes seraient :
+- `amelioration UI/UX`
+- `ajout de nouveau KPIs`
+
+## Justification des choix techniques
+
+- **Node.js + Express** : pile légère et maîtrisée par l'équipe, grand écosystème de middlewares, itération rapide en TypeScript. Compromis : mono‑thread, on scale avec plusieurs instances derrière nginx.
+- **React + Vite** : démarrage et HMR très rapides pour itérer sur l'UI, composants réutilisables pour les dashboards et la gestion des rôles.
+- **MongoDB Atlas** : modèle documentaire souple (users/teams/clocks) et disponibilité gérée comme avec les backups.
+
+## Architecture (vue d'ensemble)
+
+frontend (React) ⇄ nginx (reverse proxy) ⇄ backend (Express/Node) ⇄ MongoDB Atlas
+
+- nginx sert le frontend et proxy `/api/*` vers le backend.
+- Auth : le backend émet un JWT dans un cookie `HttpOnly` (`token`), lu automatiquement par le navigateur sur les routes protégées.
+  
 ## Contributeurs
 
 - <kenne-tapiemene.darryl-randolph@epitech.eu>
 - <eren.varli@epitech.eu>
 - <flavien.patriarca@epitech.eu>
-
-## Contexte projet
-
-- Si le porjet serait à être maintenu ou étendu, les prochaines étapes seraient :
-- `amelioration UI/UX`
-- `ajout de nouveau KPIs`
+  
