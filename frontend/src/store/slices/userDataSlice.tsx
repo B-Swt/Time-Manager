@@ -1,14 +1,16 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { User } from "../../types/types";
+import type { UserDataState } from "../../types/types";
 
-interface UserDataState {
-  currentUser: User | null;
-  isAuthenticated: boolean;
-  token: string | null;
-}
 
 const initialState: UserDataState = {
-  currentUser: null,
+  user: {
+    _id: null,
+    firstName: null,
+    lastName: null,
+    email: null,
+    phoneNumber: null,
+    role: null,
+  },
   isAuthenticated: false,
   token: null,
 };
@@ -17,28 +19,30 @@ const userDataSlice = createSlice({
   name: "userData",
   initialState,
   reducers: {
-    // Action to log the user
-    loginUser: (state, action: PayloadAction<{ user: User; token: string }>) => {
-      state.currentUser = action.payload.user;
-      state.token = action.payload.token;
-      state.isAuthenticated = true;
+    loginUser: (state, action: PayloadAction<any>) => {
+      const { firstName, lastName, email, phoneNumber, role} = action.payload.user;
+      const { token, isAuthenticated } = action.payload;
+      state.user._id = action.payload.user._id;
+      state.user.firstName = firstName;
+      state.user.lastName = lastName;
+      state.user.email = email;
+      state.user.phoneNumber = phoneNumber;
+      state.user.role = role;
+      state.isAuthenticated = isAuthenticated;
+      state.token = token;
     },
 
-    // Action to log out the user
     logoutUser: (state) => {
-      state.currentUser = null;
+      state.user._id = null;
+      state.user.firstName = null;
+      state.user.lastName = null;
+      state.user.email = null;
+      state.user.phoneNumber = null;
+      state.user.role = null;
       state.token = null;
       state.isAuthenticated = false;
     },
 
-    // Action to update the log in user information
-    updateCurrentUser: (state, action: PayloadAction<Partial<User>>) => {
-      if (state.currentUser) {
-        state.currentUser = { ...state.currentUser, ...action.payload };
-      }
-    },
-
-    // Action to set the token (useful for persistence)
     setToken: (state, action: PayloadAction<string>) => {
       state.token = action.payload;
     },
@@ -48,7 +52,6 @@ const userDataSlice = createSlice({
 export const {
   loginUser,
   logoutUser,
-  updateCurrentUser,
   setToken,
 } = userDataSlice.actions;
 

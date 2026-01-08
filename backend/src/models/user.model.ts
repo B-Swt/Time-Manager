@@ -27,8 +27,8 @@ const userSchema = new Schema<IUser>({
     default: "employee",
   },
   department: { type: String },
-  manager: { type: String },
-  team: { type: String },
+  manager: { type: String, default: null },
+  team: { type: String, default: null },
 });
 
 userSchema.methods.authenticate = async function (password: string) {

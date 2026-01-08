@@ -19,9 +19,16 @@ export async function signin(request: Request, response: Response) {
           expiresIn: "1h",
         });
 
+        response.cookie("token", token, {
+          httpOnly: true,        // Protection XSS : cookie invisible pour JavaScript
+          sameSite: "lax",       // Protection CSRF : cookie non envoyé depuis sites tiers
+          secure: false,         // Permettre le cookie en HTTP pour l'env docker local
+          maxAge: 3600000,       // 1 heure en millisecondes
+        });
+
         response.status(200).json({
           message: "User is signed in successfully",
-          body: { token, user },
+          body: { user },
         });
       } else {
         throw "Password is incorrect";
@@ -69,7 +76,7 @@ export async function signup(request: Request, response: Response) {
       await savedUser.save();
     }
 
-    if (role === "employee" && manager && team) {
+    if (role === "employee" && (manager || team)) {
       savedUser.manager = manager;
       savedUser.team = team;
       await savedUser.save();
