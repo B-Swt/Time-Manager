@@ -9,11 +9,12 @@ import type { Employee, Manager, Team, User } from "../../types/types";
 import "./index.css";
 
 interface EditUserProps {
-    user: Employee,
+    user: Employee | any,
     setEditUserForm: (val: boolean) => void;
+    setShowModal?: (val: boolean) => void;    
 }
 
-export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => {
+export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setShowModal }) => {
     const [lastName, setLastName] = useState(user.lastName);
     const [firstName, setFirstName] = useState(user.firstName);
     const [email, setEmail] = useState(user.email);
@@ -25,6 +26,7 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
 
     const [manager, setManager] = useState(user.manager);
     const [team, setTeam] = useState(user.team);
+
 
     const managersOptions = managers.map((user: Manager) => ({
         id: user._id,
@@ -55,10 +57,15 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
         }
     }
 
+    const handleCloseModal = () => {
+        setEditUserForm(false);
+        if (setShowModal) setShowModal(false);
+    }
+
     return (
         <>
             <div className="edit-user-form">
-                <h1 className="edit-user-title">Editing {user.firstName} {user.lastName}...</h1>
+                <h1 className="edit-user-title">Edit {user.firstName} {user.lastName}</h1>
                 <div className="edit-user-row">
                     <div className="edit-user-item">
                         <InputBasic text="Lastname" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
@@ -85,8 +92,9 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => 
                     <h6 className="edit-user-label">Team</h6>
                     {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
                 </div>
-                <div className="edit-user-submit">
+                <div className="edit-user-buttons-container">
                     <Button hasMaxWidth={false} text="Save changes" onClick={() => handleUpdateUser(user)} />
+                    <button className="edit-user-cancel-button" onClick={() => handleCloseModal()}>Cancel</button>
                 </div>
             </div>
         </>
