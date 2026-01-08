@@ -6,7 +6,6 @@ import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
 import type { RootState } from "../../store/";
 import type { Employee, Manager, Team, User } from "../../types/types";
-import "./index.css";
 
 interface EditUserProps {
     user: Employee | any,
@@ -85,12 +84,12 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
                 </div>
                 <div className="edit-user-item">
                     <h6 className="edit-user-label">Manager</h6>
-                    {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
+                    {managers && <Select options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
                 </div>
 
                 <div className="edit-user-item">
                     <h6 className="edit-user-label">Team</h6>
-                    {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
+                    {teams && <Select options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
                 </div>
                 <div className="edit-user-buttons-container">
                     <Button hasMaxWidth={false} text="Save changes" onClick={() => handleUpdateUser(user)} />
