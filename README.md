@@ -1,21 +1,25 @@
-# ⏱️ Time Manager
+# Time Manager
+
+## Présentation
 
 **Time Manager** est une application web de gestion du temps de travail permettant le suivi des employés et l’analyse de KPI managériaux via des tableaux de bord interactifs.
 
-Ce projet met en œuvre une architecture **full-stack moderne**, des principes de **sécurité**, de **conteneurisation** et d’**automatisation CI/CD**.
+Projet académoique dans le cadre du cursus -**T-DEV-700** à **Epitech Lyon**.
+Temps donnée : 3 mois pour une équipe de 3 personnes.
+
 
 ---
 
-## 📌 Objectifs du projet
+## Objectifs du projet
 
 L’objectif de **Time Manager** est de proposer une solution permettant :
 
-### 👤 Employés
+### Employés
 - Enregistrer leurs heures d’arrivée et de départ
 - Consulter un récapitulatif de leur temps de travail
 - Gérer leur compte utilisateur
 
-### 👔 Managers
+### Managers
 - Gérer les équipes et leurs membres
 - Consulter des statistiques globales
 - Analyser des indicateurs clés de performance (KPI)
@@ -27,107 +31,112 @@ Le projet vise également à démontrer :
 
 ---
 
-## 🏗️ Architecture générale
+## Architecture générale
 
-Architecture **full-stack découplée** :
+### Frontend
+- React + Vite + TypeScript (TSX)
+- Design responsive
+- Gestion des rôles (employé / manager)
+- Tableaux de bord et rapports KPI
 
 ### Backend
 - API REST
 - Node.js
 - Express
 - Authentification via JWT
-- Base de données : MongoDB
-- Tests unitaires et d’intégration sur les routes principales
 
-### Frontend
-- React avec TypeScript (TSX)
-- Design responsive
-- Gestion des rôles (employé / manager)
-- Tableaux de bord et rapports KPI
+### Base de données 
+- MongoDB (NoSQL)
 
-Frontend (React + TypeScript)
-|
-| HTTP / JSON
-|
-Backend (API REST - Express)
-|
-|
-MongoDB
+### Reverse proxy
+- NGINX (port 8080)
 
 ---
 
-## 🧰 Stack technique
-
-### 🎨 Frontend — React & TypeScript
-
-- **React**
-  - Architecture par composants
-  - Virtual DOM pour un rendu performant
-- **TypeScript**
-  - Typage statique pour réduire les erreurs
-  - Meilleure lisibilité et maintenabilité
-- **Responsive design**
-- **Gestion des rôles**
-  - Interface adaptée selon le profil utilisateur
-
-📌 *React a été choisi pour sa popularité, sa pérennité sur le marché et sa large communauté.*
-
----
-
-### ⚙️ Backend — Node.js & Express
-
-- API REST
-- **Express**
-  - Framework léger
-  - Architecture simple et lisible
-- **Authentification JWT**
-  - Sécurisation des routes
-  - Gestion stateless des sessions
-- **Tests unitaires et d’intégration**
-  - Validation des endpoints principaux
-
----
-
-### 🗄️ Base de données — MongoDB (NoSQL)
-
-MongoDB a été choisi pour les raisons suivantes :
-- Structure orientée documents
-- Schéma flexible et évolutif
-- Bonne intégration avec Node.js
-
-#### Justification NoSQL vs SQL
-Dans le cadre de ce projet :
-- les données peuvent évoluer rapidement
-- la flexibilité prime sur les relations complexes
-- MongoDB permet un développement rapide et adaptable
-
----
-
-## 🐳 Conteneurisation & Infrastructure
+## Conteneurisation & Infrastructure
 
 Le projet est conteneurisé avec **Docker** afin d’assurer un environnement cohérent entre les développeurs.
 
-### Services
-- `frontend`
-- `backend`
-- `database` (MongoDB)
-- `nginx` (reverse proxy)
 
----
+## Prérequis
 
-## 🚀 Déploiement 
+- Docker et Docker Compose installés
+- Ports libres : 8080 (Nginx), 8000 (frontend), 27018 (MongoDB)
+- Accès réseau pour MongoDB Atlas (sinon le conteneur Mongo local)
 
+## Lancer le projet
 
-### Principe
-- Build du frontend React
-- Déploiement des conteneurs Docker
-- Utilisation de **NGINX** comme reverse proxy
-- Sécurisation des communications (HTTPS)
+```bash
+docker-compose up -d
+```
 
+- Frontend : <http://localhost:8080>
+- API : <http://localhost:8080/api> (proxifiée vers le backend)
 
+## Variables d’environnement
 
-👨‍💻 Auteurs
+Utilisation de variable environnement au fichier `.env` à la racine du projet avant de lancer `docker-compose up` :
 
-Eren Varli
-Flavien Patriarca
-Darryl Kenne
+- `MONGO_INITDB_ROOT_USERNAME`
+- `MONGO_INITDB_ROOT_PASSWORD`
+- `MONGO_INITDB_DATABASE`
+- `MONGO_URI` (URI MongoDB locale ou Atlas)
+- `JWT_SECRET`
+
+## Scripts utiles
+
+- Construire toutes les images : `docker-compose build`
+- Construire l’image frontend : `docker-compose build frontend`
+- Construire l’image backend : `docker-compose build backend`
+- Recréer tous les conteneurs proprement : `docker-compose down && docker-compose up -d`
+- Logs backend : `docker logs -f time-manager-backend`
+- Logs frontend : `docker logs -f time-manager-frontend`
+
+## Authentification
+
+- Login : POST `/api/auth/signin` (cookie HTTP-only `token`, 1h)
+- Me : GET `/api/auth/me` (nécessite le cookie)
+- Signup : POST `/api/auth/signup` (rôle `employee` ou `manager`, + `phoneNumber` requis)
+
+## Frontend (rappels)
+
+- Route publique : `/signin`
+- Routes protégées (redirigées vers /signin si non authentifié) : `/dashboard`, `/users`, `/teams`, `/time-clock`
+- Redux : état utilisateur stocké dans `userData`, vérification au chargement via `checkAuth()`
+
+## Backend (rappels)
+
+- Express + Mongoose
+- Modèles principaux : User, Team, Clock
+- Auth : JWT en cookie HTTP-only, `sameSite=lax`, `secure=false` en local
+
+## Tests backend
+
+- Tests unitaires backend avec Jest : `npm run test` dans le conteneur backend
+- test effectués via Postman pour les routes API
+![alt text](image.png)
+
+## Tests frontend
+
+- Tests unitaires frontend avec Jest : `npm run test` dans le conteneur frontend
+- Tests d’intégration manuels via jest
+  
+![alt text](image-1.png)
+
+## Déploiement
+
+- La CI/CD est configurée via GitHub Actions pour construire et pousser les images Docker à chaque push / PR sur la branche `main` ou `develop`.
+
+![alt text](image-2.png)
+
+## Contributeurs
+
+- <kenne-tapiemene.darryl-randolph@epitech.eu>
+- <eren.varli@epitech.eu>
+- <flavien.patriarca@epitech.eu>
+
+## Contexte projet
+
+- Si le porjet serait à être maintenu ou étendu, les prochaines étapes seraient :
+- `amelioration UI/UX`
+- `ajout de nouveau KPIs`
