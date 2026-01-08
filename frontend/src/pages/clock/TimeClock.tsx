@@ -18,9 +18,9 @@ export const TimeClock = () => {
    const [currentTime, setCurrentTime] = useState(new Date().toLocaleString());
 
    const recentClocks = [...clocks]
-      .sort((a: any, b: any) => {
-         const timeA = a.arrival_time ? new Date(a.arrival_time).getTime() : 0;
-         const timeB = b.arrival_time ? new Date(b.arrival_time).getTime() : 0;
+      .sort((a: Clock, b: Clock) => {
+         const timeA = new Date(a.arrival_time || a.departure_time || 0).getTime();
+         const timeB = new Date(b.arrival_time || b.departure_time || 0).getTime();
          return timeB - timeA;
       })
       .slice(0, 20);
@@ -53,7 +53,6 @@ export const TimeClock = () => {
          userLastName,
          departure_time: current_time
       }
-
       await updateClock(payload);
       getClocks();
    }
@@ -108,9 +107,11 @@ export const TimeClock = () => {
                                  <p className="clock-title-small clock-label-arrival">Arrival {new Date(clock.arrival_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>
                               </div>
                            }
-                           <div className="clock-time-container">
-                              {clock.departure_time && <p className="clock-title-small clock-label-depart">Departure {new Date(clock.departure_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>}
-                           </div>
+                           {clock.departure_time &&
+                              <div className="clock-time-container">
+                                 <p className="clock-title-small clock-label-depart">Departure {new Date(clock.departure_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>
+                              </div>
+                           }
                         </div>
                      ))}
                   </>
