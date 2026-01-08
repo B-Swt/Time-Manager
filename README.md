@@ -143,10 +143,10 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 ## Justification des choix techniques
 
 - **Node.js + Express** : pile légère et maîtrisée par l'équipe, grand écosystème de middlewares, itération rapide en TypeScript. Compromis : mono‑thread, on scale avec plusieurs instances derrière nginx.
-- **React + Vite** : démarrage et HMR très rapides pour itérer sur l'UI, composants réutilisables pour les dashboards et la gestion des rôles.
+- **React + Vite** : démarrage rapides pour itérer sur l'UI, composants réutilisables pour les dashboards et la gestion des rôles.
 - **MongoDB Atlas** : modèle documentaire souple (users/teams/clocks) et disponibilité gérée comme avec les backups.
 
-## Architecture (vue d'ensemble)
+## Architecture
 
 frontend (React) ⇄ nginx (reverse proxy) ⇄ backend (Express/Node) ⇄ MongoDB Atlas
 
