@@ -9,6 +9,8 @@ const BottomBox: React.FC = () => {
     const clocks = useSelector((state: any) => state.clockData.clockHistory);
     const currentUser = useSelector((state: any) => state.userData.user);
     const [chartHeight, setChartHeight] = useState(300);
+    const [totalArrivalsSum, setTotalArrivalsSum] = useState(0);
+    const [totalDeparturesSum, setTotalDeparturesSum] = useState(0);
 
     useEffect(() => {
         getKPIs();
@@ -110,6 +112,19 @@ const BottomBox: React.FC = () => {
         return { dates, values };
     };
 
+    const getTotalTimeOfWeek = () => {
+        const employeeClocks = clocks.filter((clock: any) => clock.userId === currentUser._id);
+        const arrivalTimes = employeeClocks.filter((clock: any) => clock.arrival_time).map((clock: any) => new Date(clock.arrival_time));
+        const departureTimes = employeeClocks.filter((clock: any) => clock.departure_time).map((clock: any) => new Date(clock.departure_time));
+
+        console.log('Arrival Times:', arrivalTimes);
+        console.log('Departure Times:', departureTimes);
+        
+        const totalTime = arrivalTimes - departureTimes;
+
+        return totalTime;
+    }
+
     const dailyArrivalData = getDailyArrivalTimes();
     const employeeArrivalsData = getEmployeeArrivals();
 
@@ -189,6 +204,14 @@ const BottomBox: React.FC = () => {
                         )}
                     </div>
                 )}
+
+                <div className="bottom-wide-box">
+                    <h1 className="chart-title">Total time of week</h1>
+                    <div className="total-time-content">
+                        <span className="total-time-number">{getTotalTimeOfWeek().toFixed(0)}</span>
+                        <span className="total-time-unit">hours</span>
+                    </div>
+                </div>
             </div>
         </div>
     );

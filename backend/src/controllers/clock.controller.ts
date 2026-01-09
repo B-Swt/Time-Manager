@@ -19,7 +19,6 @@ export async function newClock(request: Request, response: Response) {
     };
 
     const userNewClock = new Clock(data);
-
     const savedClock = await userNewClock.save();
 
     if (savedClock) {

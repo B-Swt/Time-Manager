@@ -118,6 +118,28 @@
     word-break: break-word;
 }
 
+.clock-save-button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.clock-save-button-container button{
+    padding: 12px 24px;
+    background-color: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+}
+
+.wait-message {
+    color: black;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+
 @media screen and (max-width: 1024px) {
     .clock-top-bar {
         padding: 16px;
