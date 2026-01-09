@@ -35,6 +35,15 @@ export const Users = () => {
     }
   };
 
+  const defineUsersToShow = () => {
+    if (currentUser?.role === "admin") {
+      return users;
+    } else if (currentUser?.role === "manager") {
+      return employees.filter((employee: Employee) => employee.managerId === currentUser._id);
+    }
+    return [];
+  }
+
   if (!currentUser) {
     return (
       <div className="users-access-denied">
@@ -94,7 +103,7 @@ export const Users = () => {
       <div className="users-table-container">
         <div className="users-table-wrapper">
           <UsersTable
-            users={currentUser.role === "admin" ? users : employees}
+            users={defineUsersToShow()}
             setSelectedUser={setSelectedUser}
             setEditUserForm={setEditUserForm}
           />

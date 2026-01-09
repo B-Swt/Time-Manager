@@ -11,6 +11,7 @@ export interface IUser extends Document {
   role: string;
   department: string;
   manager: string;
+  managerId: Types.ObjectId;
   team: string;
   authenticate: (password: string) => boolean;
 }
@@ -28,6 +29,7 @@ const userSchema = new Schema<IUser>({
   },
   department: { type: String },
   manager: { type: String, default: null },
+  managerId: { type: Schema.Types.ObjectId, ref: "User", default: null },
   team: { type: String, default: null },
 });
 
