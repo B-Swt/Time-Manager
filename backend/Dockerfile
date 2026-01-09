@@ -1,20 +1,36 @@
-#/ Image officielle Node.js
-FROM node
+# Build stage - Compile TypeScript
+FROM node:20-alpine AS builder
 
-#/ Définir le répertoire de travail à l'intérieur du conteneur
 WORKDIR /app
 
-#/ Copier d'abord le fichier package.json dans le cache de docker
-COPY package.json /app
+# Copy package files
+COPY package*.json ./
 
-#/ Installer les dépendances définies dans package.json
-RUN npm install
+# Install dependencies including dev dependencies for build
+RUN npm ci
 
-#/ Copier le reste des fichiers de l'application dans le conteneur
-COPY . /app
+# Copy source code
+COPY . .
 
-#/ Lancer le script de build présent dans package.json
+# Build TypeScript to JavaScript
 RUN npm run build
 
-#/ Commande par défaut pour démarrer l'application
+# Production stage - Run the compiled application
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install only production dependencies
+RUN npm ci --only=production
+
+# Copy compiled code from builder stage
+COPY --from=builder /app/dist ./dist
+
+# Expose port for backend API
+EXPOSE 4000
+
+# Start the application
 CMD ["npm", "start"]

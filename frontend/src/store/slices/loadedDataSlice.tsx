@@ -1,16 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { Employee, Teams, User } from "../../types/types";
-
-interface LoadedDataDetail {
-  users: User[];
-  teams: Teams[];
-  managers: User[];
-  employees: Employee[];
-}
-
-interface LoadedDataState {
-  detail: LoadedDataDetail;
-}
+import type { KPIs, LoadedDataState, Teams, User } from "../../types/types";
 
 const initialState: LoadedDataState = {
   detail: {
@@ -18,6 +7,7 @@ const initialState: LoadedDataState = {
     teams: [],
     managers: [],
     employees: [],
+    kpis: null,
   },
 };
 
@@ -57,6 +47,10 @@ const loadedDataSlice = createSlice({
     setTeams: (state, action: PayloadAction<Teams[]>) => {
       state.detail.teams = [];
       state.detail.teams = action.payload;
+    },
+
+    setKPIs: (state, action: PayloadAction<KPIs>) => {
+      state.detail.kpis = action.payload;
     }
 
   },
@@ -66,7 +60,8 @@ export const {
   setUsers,
   setManagers,
   setEmployees,
-  setTeams
+  setTeams,
+  setKPIs
 } = loadedDataSlice.actions;
 
 export default loadedDataSlice.reducer;

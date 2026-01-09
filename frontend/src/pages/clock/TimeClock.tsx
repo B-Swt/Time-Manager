@@ -1,157 +1,119 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { getClocks, updateClock } from "../../api/requests";
 import type { RootState } from "../../store";
+import "./index.css";
+import type { Clock } from "../../types/types";
 
 export const TimeClock = () => {
- const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
- const [userId] = useState<string>("64b8f3a4c2e5d7f9a0b12345");
- const [userFirstName] = useState<string>("Eren");
- const [userLastName] = useState<string>("Varli");
+   const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
+   const userId = useSelector((state: RootState) => state.userData.user?._id) || "";
+   const userFirstName = useSelector((state: RootState) => state.userData.user?.firstName) || "";
+   const userLastName = useSelector((state: RootState) => state.userData.user?.lastName) || "";
+   const userRole = useSelector((state: RootState) => state.userData.user?.role) || "";
+   const [currentTime, setCurrentTime] = useState(new Date().toLocaleString());
 
- const handleSaveArrivalTime = async (userId: string) => {
-  const current_time = new Date().toISOString();
-  const payload = {
-   userId,
-   userFirstName,
-   userLastName,
-   arrival_time: current_time
-  }
+   const recentClocks = [...clocks]
+      .sort((a: Clock, b: Clock) => {
+         const timeA = new Date(a.arrival_time || a.departure_time || 0).getTime();
+         const timeB = new Date(b.arrival_time || b.departure_time || 0).getTime();
+         return timeB - timeA;
+      })
+      .slice(0, 20);
 
-  await updateClock(payload);
-  getClocks();
- }
+   useEffect(() => {
+      const interval = setInterval(() => {
+         setCurrentTime(new Date().toLocaleString());
+      }, 1000);
+      return () => clearInterval(interval);
+   }, []);
 
- const handleSaveDepartTime = async (userId: string) => {
-  const current_time = new Date().toISOString();
-  const payload = {
-   userId,
-   userFirstName,
-   userLastName,
-   departure_time: current_time
-  }
+   const handleSaveArrivalTime = async (userId: string) => {
+      const current_time = new Date().toISOString();
+      const payload = {
+         userId,
+         userFirstName,
+         userLastName,
+         arrival_time: current_time
+      }
 
-  await updateClock(payload);
-  getClocks();
- }
+      await updateClock(payload);
+      getClocks();
+   }
 
- useEffect(() => {
-  getClocks();
- }, [])
+   const handleSaveDepartTime = async (userId: string) => {
+      const current_time = new Date().toISOString();
+      const payload = {
+         userId,
+         userFirstName,
+         userLastName,
+         departure_time: current_time
+      }
+      await updateClock(payload);
+      getClocks();
+   }
 
- return (
-  <>
-   <div style={styles.topBar}>
-    <div>
-     <h1 style={styles.title}>
-      Clock In / Out
-     </h1>
-    </div>
-    <div style={styles.buttonsContainer}>
-     <button style={styles.buttonPrimary} onClick={() => handleSaveArrivalTime(userId)} >
-      Clock In
-     </button>
-     <button style={styles.buttonSecondary} onClick={() => handleSaveDepartTime(userId)} >
-      Clock Out
-     </button>
-    </div>
-   </div>
+   useEffect(() => {
+      getClocks();
+   }, [])
 
-   <div style={styles.container}>
-    <div>
-     <h1 style={styles.titleSmall}>
-      Recent entries
-     </h1>
-    </div>
-    <div>
-     {clocks.map((clock) => (
-      <div key={clock._id}>
-       {clock.arrival_time &&
-        <div style={styles.timeContainer}>
-         <p style={{ ...styles.titleSmall, ...styles.labelArrival }}>Arrival {new Date(clock.arrival_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>
-        </div>
-       }
-       <div style={styles.timeContainer}>
-        {clock.departure_time && <p style={{ ...styles.titleSmall, ...styles.labelDepart }}>Departure {new Date(clock.departure_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>}
-       </div>
-      </div>
-     ))}
-    </div>
-   </div >
-  </>
- )
-}
+   const filteredClocks =
+      userRole && (userRole !== "manager" && userRole !== "admin")
+         ? recentClocks.filter((clock: Clock) => clock.userId === userId)
+         : recentClocks;
 
-const styles: { container: CSSProperties; topBar: CSSProperties; buttonPrimary: CSSProperties; buttonSecondary: CSSProperties; title: CSSProperties, titleSmall: CSSProperties; buttonsContainer: CSSProperties; labelArrival: CSSProperties; labelDepart: CSSProperties; timeContainer: CSSProperties } = {
- topBar: {
-  backgroundColor: "#fff",
-  borderRadius: 12,
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: 20,
-  border: "solid 1px #E4E7EC"
- },
- container: {
-  border: '1px solid #e2e8f0',
-  backgroundColor: '#fff',
-  borderRadius: 12,
-  padding: '20px',
-  display: 'flex',
-  flexDirection: "column",
- },
- buttonPrimary: {
-  backgroundColor: "#111827",
-  padding: "12px 48px",
-  color: "#fff",
-  border: "none",
-  borderRadius: 12,
-  fontSize: 14,
-  cursor: "pointer"
- },
- title: {
-  color: "black",
-  fontSize: 16,
-  fontWeight: 600
-
- },
- titleSmall: {
-  color: "black",
-  fontSize: 14,
-  fontWeight: 400
- },
- buttonSecondary: {
-  backgroundColor: "#fff",
-  padding: "12px 48px",
-  color: "#111827",
-  border: "solid 1px #111827",
-  borderRadius: 12,
-  fontSize: 14,
-  cursor: "pointer"
- },
- buttonsContainer: {
-  display: 'flex',
-  flexDirection: 'row',
-  gap: 25
- },
- labelArrival: {
-  backgroundColor: "#87ffcfff",
-  padding: "8px 12px",
-  borderRadius: 5,
-  textAlign: "left",
-  margin: 5
- },
- labelDepart: {
-  backgroundColor: "#ffc6c6ff",
-  padding: "8px 12px",
-  borderRadius: 5,
-  textAlign: "left",
-  margin: 5
- },
- timeContainer: {
-  margin: 0,
-  padding: 0,
- },
-
+   return (
+      <>
+         {userRole && (userRole !== "manager" && userRole !== "admin") &&
+            <div className="clock-topbar">
+               <div>
+                  <div className="clock-title-container">
+                     <h1 className="clock-title">
+                        Clock In / Out
+                     </h1>
+                  </div>
+                  <div className="clock-buttons-container">
+                     <button className="clock-button-primary" onClick={() => handleSaveArrivalTime(userId)} >
+                        Clock In
+                     </button>
+                     <button className="clock-button-secondary" onClick={() => handleSaveDepartTime(userId)} >
+                        Clock Out
+                     </button>
+                  </div>
+               </div>
+               <div className="clock-current-time-container">
+                  <p className="clock-current-time-value">{currentTime}</p>
+               </div>
+            </div>
+         }
+         <div className="clock-container">
+            <div>
+               <h1 className="clock-title">
+                  Recent entries
+               </h1>
+            </div>
+            <div>
+               {filteredClocks && filteredClocks.length === 0 ?
+                  <p style={{ fontSize: '32px', color: '#000' }}>No clock entries yet</p> :
+                  <>
+                     {filteredClocks.map((clock, index) => (
+                        <div key={index}>
+                           {clock.arrival_time &&
+                              <div className="clock-time-container">
+                                 <p className="clock-title-small clock-label-arrival">Arrival {new Date(clock.arrival_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>
+                              </div>
+                           }
+                           {clock.departure_time &&
+                              <div className="clock-time-container">
+                                 <p className="clock-title-small clock-label-depart">Departure {new Date(clock.departure_time).toLocaleString()} — {clock.userFirstName} {clock.userLastName}</p>
+                              </div>
+                           }
+                        </div>
+                     ))}
+                  </>
+               }
+            </div>
+         </div >
+      </>
+   )
 }

@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { User, UserDataState } from "../../types/types";
+import type { UserDataState } from "../../types/types";
 
 
 const initialState: UserDataState = {
@@ -19,9 +19,7 @@ const userDataSlice = createSlice({
   name: "userData",
   initialState,
   reducers: {
-    loginUser: (state, action: PayloadAction<{ user: User; token: string | null; isAuthenticated: boolean }>) => {
-      console.log("action.payload :", action.payload.user);
-
+    loginUser: (state, action: PayloadAction<any>) => {
       const { firstName, lastName, email, phoneNumber, role} = action.payload.user;
       const { token, isAuthenticated } = action.payload;
       state.user._id = action.payload.user._id;

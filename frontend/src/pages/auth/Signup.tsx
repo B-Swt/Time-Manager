@@ -6,141 +6,112 @@ import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
 import type { RootState } from "../../store/index";
 import type { Manager, Team, User } from "../../types/types";
-
+import "./index.css";
+ 
 interface SignupProps {
- setShowSignupForm?: (val: boolean) => void;
+    setShowSignupForm?: (val: boolean) => void;
 }
-
+ 
 export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
- const [firstName, setFirstName] = useState("");
- const [lastName, setLastName] = useState("");
- const [email, setEmail] = useState("");
- const [phoneNumber, setPhoneNumber] = useState("");
- const [password, setPassword] = useState("");
- const [role, setRole] = useState("employee");
-
- const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
- const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
-
- const [manager, setManager] = useState("");
- const [team, setTeam] = useState("");
-
- const managersOptions = managers.map((user: Manager) => ({
-  id: user._id,
-  label: `${user.firstName} ${user.lastName}`,
-  value: `${user.firstName} ${user.lastName}`
- }));
-
- const teamsOptions = teams.map((team: Team) => ({
-  id: team._id,
-  label: `${team.name}`,
-  value: team.name
- }));
-
- const roleOptions = [
-  { id: "employee", label: "Employee", value: "employee" },
-  { id: "manager", label: "Manager", value: "manager" },
- ];
-
- const handleCreateUserAccount = async () => {
-  const payload = {
-   firstName,
-   lastName,
-   email,
-   phoneNumber,
-   password,
-   role: role,
-   manager: manager,
-   team: team
-  }
-
-  await createNewUser(payload as User);
-  fetchDataToStores();
-
-  if (setShowSignupForm) {
-   setShowSignupForm(false);
-  }
- }
-
- useEffect(() => {
-  getUsers();
-  getTeams();
- }, []);
-
- return (
-  <div style={styles.container}>
-   <div>
-    <h3 style={styles.title}>Create an Account</h3>
-    <p style={styles.subTitle}>Fill in the user information and confirm.</p>
-   </div>
-
-  <div style={styles.form}>
-   <div style={styles.inputBox}>
-    <InputBasic text="First Name" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
-    <InputBasic text="Last Name" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
-   </div>
-   <div style={styles.inputBox}>
-    <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} xl />
-   </div>
-   <div style={styles.inputBox}>
-    <InputBasic text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
-    <InputBasic text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
-   </div>
-   <div style={styles.inputBox}>
-    <Select type="role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
-   </div>
-   <div style={styles.inputBox}>
-    {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
-    {teams && <Select type="teams" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
-   </div>
-   <div style={styles.button}>
-    <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
-   </div>
-   </div>
-  </div>
- )
-}
-
-const styles = {
- container: {
-  border: '1px solid #e2e8f0',
-  backgroundColor: '#fff',
-  borderRadius: '20px',
-  padding: '25px',
-  width: '864px',
-  height: '700px',
-  display: 'flex',
-  flexDirection: 'column' as const,
-  margin: '0 auto',
- },
- form: {
-  marginTop: 50
- },
- title: {
-  color: '#000',
-  fontSize: '28px',
-  fontWeight: 'bold',
-  textAlign: 'left' as const,
-  marginBottom: 0,
-  fontStyle: 'italic',
- },
- subTitle: {
-  color: '#000',
-  fontSize: '13px',
-  fontWeight: '300',
-  textAlign: 'left' as const,
- },
- inputBox: {
-  display: 'flex',
-  flexDirection: 'row' as const,
-  justifyContent: 'space-between',
-  gap: '50px',
-  marginTop: '25px',
- },
- button: {
-  marginTop: 50,
-  marginBottom: 50,
-  display: 'flex',
-  justifyContent: 'flex-end',
- }
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
+    const [password, setPassword] = useState("");
+    const [role, setRole] = useState("employee");
+    const managers = useSelector((state: RootState) => state.loadedData.detail.managers);
+    const teams = useSelector((state: RootState) => state.loadedData.detail.teams);
+    const [manager, setManager] = useState("");
+    const [team, setTeam] = useState("");
+    const sessionUser = useSelector((state: RootState) => state.userData.user);
+    let roleOptions = [] as any[];
+ 
+    const managersOptions = managers.map((user: Manager) => ({
+        id: user._id,
+        label: `${user.firstName} ${user.lastName}`,
+        value: `${user.firstName} ${user.lastName}`
+    }));
+ 
+    const teamsOptions = teams.map((team: Team) => ({
+        id: team._id,
+        label: `${team.name}`,
+        value: team.name
+    }));
+ 
+    if (sessionUser && sessionUser.role === "admin") {
+        roleOptions = [
+            { id: "employee", label: "Employee", value: "employee" },
+            { id: "manager", label: "Manager", value: "manager" },
+        ];
+    } else if (sessionUser && sessionUser.role === "manager") {
+        roleOptions = [
+            { id: "employee", label: "Employee", value: "employee" },
+        ];
+    }
+ 
+    const handleCreateUserAccount = async () => {
+        const payload = {
+            firstName,
+            lastName,
+            email,
+            phoneNumber,
+            password,
+            role: role,
+            manager: manager,
+            team: team
+        }
+ 
+        await createNewUser(payload as User);
+        fetchDataToStores();
+ 
+        if (setShowSignupForm) {
+            setShowSignupForm(false);
+        }
+    }
+ 
+    useEffect(() => {
+        loadDisplay()
+    }, []);
+ 
+    const loadDisplay = () => {
+        getUsers();
+        getTeams();
+    }
+ 
+    return (
+        <div className="signup-container">
+            <div>
+                <h3 className="signup-title">Create an Account</h3>
+                <p className="signup-subtitle">Fill in the user information and confirm.</p>
+            </div>
+ 
+            <div className="signup-form">
+                <div className="signup-input-box">
+                    <InputBasic text="First Name" placeholder="Ex: Marie" value={firstName} setValue={setFirstName} />
+                    <InputBasic text="Last Name" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
+                </div>
+                <div className="signup-input-box">
+                    <InputBasic text="Email" placeholder="Ex: marie.dupont@example.com" value={email} setValue={setEmail} />
+                </div>
+                <div className="signup-input-box">
+                    <InputBasic maxLength={10} text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
+                    <InputBasic type="password" text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
+                </div>
+                <div className="signup-input-box">
+                    <Select label="Choose a role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />
+                </div>
+                {role === "employee" &&
+                    <div className="signup-input-box">
+                        {managers && <Select label="Choose a manager" options={managersOptions} placeholder={manager || "Select a manager"} value={manager} onChange={(value) => setManager(value)} />}
+                    </div>
+                }
+                <div className="signup-input-box">
+                    {teams && <Select label="Choose a team" options={teamsOptions} placeholder={team || "Select a team"} value={team} onChange={(value) => setTeam(value)} />}
+                </div>
+                <div className="signup-button-container">
+                    <Button text="Create Account" onClick={handleCreateUserAccount} type="submit" />
+                </div>
+            </div>
+        </div>
+    )
 }

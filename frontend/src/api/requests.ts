@@ -5,11 +5,25 @@ import {
   setManagers,
   setTeams,
   setUsers,
+  setKPIs,
 } from "../store/slices/loadedDataSlice";
 import { loginUser as setUser} from "../store/slices/userDataSlice";
 import type { User } from "../types/types";
 
-const baseUrl = "http://localhost:3000/api";
+const baseUrl = "/api";
+
+// Helper: safely parse JSON responses and fall back to text when malformed
+const parseJsonSafe = async (response: Response) => {
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { raw: text };
+  }
+};
+
+const extractUser = (data: any) => data?.body?.user || data?.user || data?.User;
+const extractArray = (data: any) => data?.body ?? data;
 
 export const checkAuth = async () => {
   try {
@@ -25,15 +39,18 @@ export const checkAuth = async () => {
       return { success: false, user: null };
     }
 
-    const data = await response.json();
-    const { user } = data.body;
+    const data = await parseJsonSafe(response);
+    const user = extractUser(data);
+    if (!user) {
+      throw new Error("Missing user in response");
+    }
 
     store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
     await getClocks();
 
     return { success: true, user };
   } catch (error) {
-    console.error("Error checking auth:", error);
+    // Silently fail on startup - normal if not authenticated yet
     return { success: false, user: null };
   }
 };
@@ -50,28 +67,34 @@ export const loginUser = async (email: string, password: string) => {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
-    const { user } = data.body;
+    const data = await parseJsonSafe(response);
+    const user = extractUser(data);
+    if (!user) {
+      throw new Error("Missing user in response");
+    }
 
     store.dispatch(setUser({ user, token: null, isAuthenticated: true }));
     getClocks();
 
     return { success: true, user };
   } catch (error) {
-    console.error("Error logging in:", error);
+    // Minimal logging to avoid exposing auth details
+    const message = error instanceof Error ? error.message : "Login failed";
+    console.debug("Login attempt failed");
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Login failed"
+      error: message
     };
   }
 };
 
 export const createNewUser = async (payload: User) => {
-  console.log("Payload in createNewUser:", payload);
+  // Don't log full payload - contains sensitive user data
   try {
     const response = await fetch(`${baseUrl}/auth/signup`, {
       method: "POST",
@@ -83,14 +106,16 @@ export const createNewUser = async (payload: User) => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
-    console.log("data :", data);
-    return true;
+    const data = await parseJsonSafe(response);
+    return !!data;
   } catch (error) {
-    console.error("Error creating user:", error);
+    // Don't expose account creation errors in console
+    console.debug("Account creation attempt");
     return false;
   }
 };
@@ -106,10 +131,12 @@ export const getUsers = async () => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
+    const data = extractArray(await parseJsonSafe(response));
     store.dispatch(setUsers(data));
     store.dispatch(setManagers());
     store.dispatch(setEmployees());
@@ -132,10 +159,12 @@ export const updateUser = async (id: string, payload: User) => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    await response.json();
+    await parseJsonSafe(response);
     return true;
   } catch (error) {
     console.error("Error creating user:", error);
@@ -154,10 +183,17 @@ export const deleteUser = async (id: string) => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    await response.json();
+    await parseJsonSafe(response);
+
+    // Refresh users list
+    const users = await getUsers();
+    store.dispatch(setUsers(users as any));
+    
     return true;
   } catch (error) {
     console.error("Error creating user:", error);
@@ -176,10 +212,12 @@ export const getTeams = async () => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
+    const data = extractArray(await parseJsonSafe(response));
     store.dispatch(setTeams(data));
     return data;
   } catch (error) {
@@ -206,19 +244,21 @@ export const createTeam = async (payload: {
     });
 
     if (!response.ok) {
-      throw new Error("Failed to create team");
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || "Failed to create team";
+      throw new Error(message);
     }
 
     await fetchDataToStores();
-    
-    return await response.json();
+
+    return await parseJsonSafe(response);
   } catch (error) {
     console.error("Error creating team:", error);
     throw error;
   }
 };
 
-export const updateTeam = async (teamId: string, payload: { name: string; members: string[] }) => {
+export const updateTeam = async (teamId: string, payload: { name: string; description?: string; manager?: string; members: string[] }) => {
   try {
     const response = await fetch(`${baseUrl}/teams/${teamId}`, {
       method: "PUT",
@@ -230,12 +270,14 @@ export const updateTeam = async (teamId: string, payload: { name: string; member
     });
 
     if (!response.ok) {
-      throw new Error("Failed to update team");
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || "Failed to update team";
+      throw new Error(message);
     }
 
     await fetchDataToStores();
-    
-    return await response.json();
+
+    return await parseJsonSafe(response);
   } catch (error) {
     console.error("Error updating team:", error);
     throw error;
@@ -253,13 +295,15 @@ export const deleteTeam = async (teamId: string) => {
     });
 
     if (!response.ok) {
-      throw new Error("Failed to delete team");
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || "Failed to delete team";
+      throw new Error(message);
     }
 
     // Refresh teams list
     await fetchDataToStores();
-    
-    return await response.json();
+
+    return await parseJsonSafe(response);
   } catch (error) {
     console.error("Error deleting team:", error);
     throw error;
@@ -278,10 +322,12 @@ export const updateClock = async (payload: { userId: string; arrival_time?: stri
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
+    const data = await parseJsonSafe(response);
     return data;
   } catch (error) {
     console.error("Error updating clock:", error);
@@ -290,7 +336,6 @@ export const updateClock = async (payload: { userId: string; arrival_time?: stri
 };
 
 export const getClocks = async () => {
-  console.log("GC ok");
   try {
     const response = await fetch(`${baseUrl}/clocks`, {
       method: "GET",
@@ -301,12 +346,13 @@ export const getClocks = async () => {
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
     }
 
-    const data = await response.json();
-    console.log("Data fetched from getClocks:", data);
-    store.dispatch(setClocks(data.body));
+    const data = await parseJsonSafe(response);
+    store.dispatch(setClocks(data?.body ?? data));
     return data;
   } catch (error) {
     console.error("Error fetching clocks:", error);
@@ -314,7 +360,34 @@ export const getClocks = async () => {
   }
 };
 
+export const getKPIs = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/kpi`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      const errorData = await parseJsonSafe(response);
+      const message = (errorData as any)?.message || `HTTP error! status: ${response.status}`;
+      throw new Error(message);
+    }
+
+    const data = await parseJsonSafe(response);
+    const body = data?.body ?? data;
+    store.dispatch(setKPIs(body));
+    return body;
+  } catch (error) {
+    console.error("Error fetching KPIs:", error);
+    return null;
+  }
+};
+
 export const fetchDataToStores = async () => {
   await getUsers();
   await getTeams();
+  await getKPIs();
 };

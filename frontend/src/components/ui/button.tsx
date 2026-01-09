@@ -6,6 +6,7 @@ interface ButtonProps {
  type?: 'button' | 'submit' | 'reset';
  disabled?: boolean;
  className?: string;
+ hasMaxWidth?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -13,7 +14,8 @@ export const Button: React.FC<ButtonProps> = ({
  onClick,
  type = 'button',
  disabled = false,
- className = ''
+ className = '',
+hasMaxWidth = true
 }) => {
  return (
   <button
@@ -31,7 +33,7 @@ export const Button: React.FC<ButtonProps> = ({
     fontWeight: '500',
     cursor: disabled ? 'not-allowed' : 'pointer',
     width: '100%',
-    maxWidth: '300px',
+    maxWidth: hasMaxWidth ? '300px' : 'none',
     transition: 'background-color 0.2s ease',
     opacity: disabled ? 0.6 : 1
    }}
