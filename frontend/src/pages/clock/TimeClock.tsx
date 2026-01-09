@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { getClocks, updateClock } from "../../api/requests";
 import type { RootState } from "../../store";
@@ -15,6 +15,14 @@ export const TimeClock = () => {
    const [arrivalTime, setArrivalTime] = useState<string | null>(null);
    const [departTime, setDepartTime] = useState<string | null>(null);
    const [dailySent, setDailySent] = useState<boolean>(false);
+
+   useEffect(() => {
+      if(checkIfClockExists()) {
+         setDailySent(true);
+      } else {
+         setDailySent(false);
+      }
+   }, [clocks]);
 
    const recentClocks = [...clocks]
       .sort((a: Clock, b: Clock) => {
@@ -50,15 +58,32 @@ export const TimeClock = () => {
          departure_time: departTime,
          arrival_time: arrivalTime,
       };
+
+      if (checkIfClockExists()) {
+         alert("Clock entry for today already exists.");
+         return;
+      }
+
       await updateClock(payload);
       getClocks();
-      console.log("Today's clock sent:", payload);
       setDailySent(true);
    }
 
    useEffect(() => {
       getClocks();
    }, [])
+
+   const checkIfClockExists = () => {
+      const today = new Date();
+      return clocks.some((clock: Clock) => {
+         const clockDate = new Date(clock.arrival_time || clock.departure_time || 0);
+         return clock.userId === userId &&
+            clockDate.getDate() === today.getDate() &&
+            clockDate.getMonth() === today.getMonth() &&
+            clockDate.getFullYear() === today.getFullYear();
+      });
+   }
+   
 
    const filteredClocks =
       userRole && (userRole !== "manager" && userRole !== "admin")
@@ -76,11 +101,11 @@ export const TimeClock = () => {
                      </h1>
                   </div>
                   <div className="clock-buttons-container">
-                     <button className="clock-button-primary" disabled={arrivalTime ? true : false} onClick={() => { handleSaveArrivalTime(userId); }} >
-                        {arrivalTime ? arrivalTime : "Clock In"}
+                     <button className="clock-button-primary" disabled={dailySent} onClick={() => { handleSaveArrivalTime(userId); }} >
+                        {dailySent ? "Already Sent" : "Clock In"}
                      </button>
-                     <button className="clock-button-secondary" disabled={departTime ? true : false} onClick={() => { handleSaveDepartTime(userId); }} >
-                        {departTime ? departTime : "Clock Out"}
+                     <button className="clock-button-secondary" disabled={dailySent} onClick={() => { handleSaveDepartTime(userId); }} >
+                        {dailySent ? "Already Sent" : "Clock Out"}
                      </button>
                   </div>
                </div>
@@ -123,7 +148,7 @@ export const TimeClock = () => {
          <div className="clock-container">
             <div>
                <h1 className="clock-title">
-                  Last 7 entries
+                  Last entries
                </h1>
             </div>
             <div>
