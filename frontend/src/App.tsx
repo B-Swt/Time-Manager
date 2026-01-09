@@ -4,7 +4,6 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./pages/auth/SignIn";
-import { Signup } from "./pages/auth/Signup";
 import { TimeClock } from "./pages/clock/TimeClock";
 import { Teams } from "./pages/Teams/Teams";
 import { Users } from "./pages/Users/Users";

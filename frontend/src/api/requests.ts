@@ -49,7 +49,7 @@ export const checkAuth = async () => {
     await getClocks();
 
     return { success: true, user };
-  } catch (error) {
+  } catch {
     // Silently fail on startup - normal if not authenticated yet
     return { success: false, user: null };
   }
@@ -113,7 +113,7 @@ export const createNewUser = async (payload: User) => {
 
     const data = await parseJsonSafe(response);
     return !!data;
-  } catch (error) {
+  } catch {
     // Don't expose account creation errors in console
     console.debug("Account creation attempt");
     return false;

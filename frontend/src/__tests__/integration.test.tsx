@@ -133,7 +133,6 @@ describe('Application Integration Tests', () => {
       const clockEntries = [
         { userId: 'u1', clockInTime: '08:30' },
       ];
-      const activeUsers = ['u1', 'u2'];
 
       expect(clockEntries[0].userId).toMatch(/^u\d+$/);
     });
