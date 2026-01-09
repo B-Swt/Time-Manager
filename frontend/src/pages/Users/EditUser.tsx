@@ -44,9 +44,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
     }));
 
     const handleUpdateUser = async (user: User) => {
-        console.log("Role selected:", role);
-        console.log("Manager selected:", manager);
-
         const payload = {
             firstName,
             lastName,
@@ -59,7 +56,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
             team: team
         }
 
-        console.log("Update Payload:", payload);
         const req = await updateUser(user._id, payload as User)
         if (req) {
             setEditUserForm(false);
