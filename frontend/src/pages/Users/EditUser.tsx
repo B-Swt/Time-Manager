@@ -11,6 +11,7 @@ import "./index.css";
 interface EditUserProps {
     user: Employee,
     setEditUserForm: (val: boolean) => void;
+    setShowModal?: (val: boolean) => void;
 }
 
 export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => {
