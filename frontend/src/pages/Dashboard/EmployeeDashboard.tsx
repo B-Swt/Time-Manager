@@ -9,11 +9,7 @@ export const EmployeeDashboard: React.FC = () => {
   const currentUser = useSelector((state: any) => state.userData.user);
   const LATE_HOUR = 9;
 
-  const myClocks = clocks.filter((clock: any) => 
-    clock.userId === currentUser._id ||
-    clock.userId?._id === currentUser._id ||
-    String(clock.userId) === String(currentUser._id)
-  );
+  const myClocks = clocks.filter((clock: any) => clock.userId === currentUser._id);
 
   const arrivalsWithTime = myClocks.filter((clock: any) => clock.arrival_time);
   const totalArrivals = arrivalsWithTime.length;

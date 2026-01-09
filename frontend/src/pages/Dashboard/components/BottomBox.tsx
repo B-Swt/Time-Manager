@@ -9,6 +9,8 @@ const BottomBox: React.FC = () => {
     const clocks = useSelector((state: any) => state.clockData.clockHistory);
     const currentUser = useSelector((state: any) => state.userData.user);
     const [chartHeight, setChartHeight] = useState(300);
+    const [totalArrivalsSum, setTotalArrivalsSum] = useState(0);
+    const [totalDeparturesSum, setTotalDeparturesSum] = useState(0);
 
     useEffect(() => {
         getKPIs();
@@ -110,6 +112,55 @@ const BottomBox: React.FC = () => {
         return { dates, values };
     };
 
+    const getTotalTimeOfWeekAllUsers = () => {
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+        let totalHours = 0;
+
+        clocks.forEach((clock: any) => {
+            const arrivalTime = clock.arrival_time ? new Date(clock.arrival_time) : null;
+            const departureTime = clock.departure_time ? new Date(clock.departure_time) : null;
+
+            if (arrivalTime && departureTime && arrivalTime >= oneWeekAgo) {
+                const diffInMs = departureTime.getTime() - arrivalTime.getTime();
+                const diffInHours = diffInMs / (1000 * 60 * 60);
+                totalHours += diffInHours;
+            }
+        });
+
+        return totalHours;
+    }
+
+    const getTotalTimeOfWeekSingleUser = () => {
+        if (!currentUser?._id) {
+            return 0;
+        }
+
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+        let totalHours = 0;
+
+        clocks.forEach((clock: any) => {
+            if (clock.userId === currentUser._id ||
+                clock.userId?._id === currentUser._id ||
+                String(clock.userId) === String(currentUser._id)) {
+
+                const arrivalTime = clock.arrival_time ? new Date(clock.arrival_time) : null;
+                const departureTime = clock.departure_time ? new Date(clock.departure_time) : null;
+
+                if (arrivalTime && departureTime && arrivalTime >= oneWeekAgo) {
+                    const diffInMs = departureTime.getTime() - arrivalTime.getTime();
+                    const diffInHours = diffInMs / (1000 * 60 * 60);
+                    totalHours += diffInHours;
+                }
+            }
+        });
+
+        return totalHours;
+    }
+
     const dailyArrivalData = getDailyArrivalTimes();
     const employeeArrivalsData = getEmployeeArrivals();
 
@@ -189,6 +240,14 @@ const BottomBox: React.FC = () => {
                         )}
                     </div>
                 )}
+
+                <div className="bottom-wide-box">
+                    <h1 className="chart-title">Total time of week</h1>
+                    <div className="total-time-content">
+                        <span className="total-time-number">{currentUser.role === 'employee' ? getTotalTimeOfWeekSingleUser().toFixed(0) : getTotalTimeOfWeekAllUsers().toFixed(0)}</span>
+                        <span className="total-time-unit">hours</span>
+                    </div>
+                </div>
             </div>
         </div>
     );
