@@ -24,8 +24,7 @@ export const Select: React.FC<SelectProps> = ({
     value = "",
     disabled = false,
     className = "",
-    label,
-    type
+    label
 }) => {
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         onChange(e.target.value);
@@ -76,9 +75,9 @@ const style = {
     color: '#000000',
     fontWeight: '400',
     Height: '40px',
-    appearance: 'none' as 'none',
-    WebkitAppearance: 'none' as 'none',
-    MozAppearance: 'none' as 'none',
+    appearance: 'none' as const,
+    WebkitAppearance: 'none' as const,
+    MozAppearance: 'none' as const,
     }
 
 export default Select;

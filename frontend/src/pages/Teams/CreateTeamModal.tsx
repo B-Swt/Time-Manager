@@ -49,7 +49,7 @@ export const CreateTeamModal = ({ users, currentUser, onClose }: CreateTeamModal
 
   useEffect(() => {
     setManager(managers.find((m) => m._id === managerId) ? `${managers.find((m) => m._id === managerId)?.firstName} ${managers.find((m) => m._id === managerId)?.lastName}` : "");
-  }, [managerId]);
+  }, [managerId, managers]);
 
   return (
     <div className="modal-overlay" onClick={onClose}>

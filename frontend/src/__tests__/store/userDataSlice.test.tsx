@@ -53,10 +53,6 @@ describe('Redux - User Data Slice', () => {
   });
 
   it('handles clear users action', () => {
-    const users = [
-      { id: '1', name: 'John' },
-      { id: '2', name: 'Jane' },
-    ];
     const cleared = [];
     
     expect(cleared.length).toBe(0);

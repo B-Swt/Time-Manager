@@ -95,7 +95,7 @@ export const Signup: React.FC<SignupProps> = ({ setShowSignupForm }) => {
                 </div>
                 <div className="signup-input-box">
                     <InputBasic maxLength={10} text="Phone" placeholder="Ex: +33 6 12 34 56 78" value={phoneNumber} setValue={setPhoneNumber} />
-                    <InputBasic type="password" text="Password" placeholder="●●●●●" value={password} setValue={setPassword} />
+                    <InputBasic type="password" text="Password" placeholder="•••••••" value={password} setValue={setPassword} />
                 </div>
                 <div className="signup-input-box">
                     <Select label="Choose a role" options={roleOptions} placeholder={role === "employee" ? "Employee" : "Manager"} value={role} onChange={(value) => setRole(value)} />

@@ -13,6 +13,7 @@ describe('loadedDataSlice', () => {
       teams: [],
       managers: [],
       employees: [],
+      kpis: null,
     },
   };
 
@@ -67,6 +68,7 @@ describe('loadedDataSlice', () => {
           teams: [],
           managers: [],
           employees: [],
+          kpis: null,
         },
       };
 
@@ -121,6 +123,7 @@ describe('loadedDataSlice', () => {
           teams: [],
           managers: [],
           employees: [],
+          kpis: null,
         },
       };
 
@@ -147,6 +150,7 @@ describe('loadedDataSlice', () => {
           teams: [],
           managers: [],
           employees: [],
+          kpis: null,
         },
       };
 
@@ -189,6 +193,7 @@ describe('loadedDataSlice', () => {
           teams: [],
           managers: [],
           employees: [],
+          kpis: null,
         },
       };
 
@@ -241,6 +246,7 @@ describe('loadedDataSlice', () => {
           ],
           managers: [],
           employees: [],
+          kpis: null,
         },
       };
 
