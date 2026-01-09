@@ -51,6 +51,7 @@ export async function signup(request: Request, response: Response) {
     role,
     department,
     manager,
+    managerId,
     team,
   } = request.body;
   try {
@@ -78,6 +79,7 @@ export async function signup(request: Request, response: Response) {
 
     if (role === "employee" && (manager || team)) {
       savedUser.manager = manager;
+      savedUser.managerId = managerId;
       savedUser.team = team;
       await savedUser.save();
     }

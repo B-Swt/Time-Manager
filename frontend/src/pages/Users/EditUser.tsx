@@ -29,6 +29,8 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
     const [manager, setManager] = useState(user.manager);
     const [team, setTeam] = useState(user.team);
 
+    const [managerId, setManagerId] = useState(user.managerId);
+
     const managersOptions = managers.map((user: Manager) => ({
         id: user._id,
         label: `${user.firstName} ${user.lastName}`,
@@ -42,8 +44,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
     }));
 
     const handleUpdateUser = async (user: User) => {
-        console.log("Role selected:", role);
-
         const payload = {
             firstName,
             lastName,
@@ -52,10 +52,10 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
             phoneNumber,
             role: role,
             manager: role === "employee" ? manager : null,
+            managerId: role === "employee" ? managerId : null,
             team: team
         }
 
-        console.log("Update Payload:", payload);
         const req = await updateUser(user._id, payload as User)
         if (req) {
             setEditUserForm(false);
@@ -113,7 +113,13 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
                 {user.role === "employee" && role === "employee" &&
                     <div className="edit-user-item">
                         <h6 className="edit-user-label">Manager</h6>
-                        {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
+                        {managers && <Select type="manager" options={managersOptions} placeholder={manager || "Choose a manager"} value={manager} onChange={(value) => {
+                            setManager(value);
+                            const selectedManager = managers.find((m: Manager) => `${m.firstName} ${m.lastName}` === value);
+                            if (selectedManager) {
+                                setManagerId(selectedManager._id);
+                            }
+                        }} />}
                     </div>
                 }
                 <div className="edit-user-item">

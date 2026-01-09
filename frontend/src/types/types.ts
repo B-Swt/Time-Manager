@@ -8,6 +8,7 @@ export interface User {
   phoneNumber: string;
   department?: string;
   manager?: string;
+  managerId?: string;
   team?: string;
 }
 
@@ -46,6 +47,7 @@ export interface Employee {
   email: string;
   phoneNumber: string;
   manager?: string;
+  managerId?: string;
   team?: string;
 }
 
