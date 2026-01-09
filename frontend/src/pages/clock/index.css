@@ -139,7 +139,17 @@
     margin-bottom: 20px;
 }
 
-
+.total-time-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    align-self: center;
+    margin-top: 12px;
+    font-size: 64px;
+    font-weight: 200;
+    color: black
+}  
 @media screen and (max-width: 1024px) {
     .clock-top-bar {
         padding: 16px;

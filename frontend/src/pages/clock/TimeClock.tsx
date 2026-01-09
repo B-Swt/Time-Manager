@@ -49,7 +49,6 @@ export const TimeClock = () => {
       setDepartTime(current_time);
    }
 
-
    const handleSaveClock = async (userId: string) => {
       const payload = {
          userId,
@@ -84,7 +83,6 @@ export const TimeClock = () => {
       });
    }
    
-
    const filteredClocks =
       userRole && (userRole !== "manager" && userRole !== "admin")
          ? recentClocks.filter((clock: Clock) => clock.userId === userId)
