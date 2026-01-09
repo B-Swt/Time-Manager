@@ -133,9 +133,8 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 - La CI/CD est configurée via GitHub Actions pour construire et pousser les images Docker à chaque push / PR sur la branche `main` ou `develop`.
 
-![alt text](image-2.png)
 ![alt text](image-3.png)
-
+![alt text](image-2.png)
 
 ## Evolution du projet
 
