@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { updateUser } from "../../api/requests";
 import Button from "../../components/ui/button";
@@ -64,7 +64,7 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
 
     const handleCloseForm = () => {
         setEditUserForm(false);
-        setShowModal && setShowModal(false);
+        setShowModal?.(false);
     }
 
     const defineRoleOptions = () => {
