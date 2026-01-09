@@ -6,14 +6,14 @@ import { InputBasic } from "../../components/ui/inputBasic";
 import Select from "../../components/ui/select";
 import type { RootState } from "../../store/";
 import type { Employee, Manager, Team, User } from "../../types/types";
+import "./index.css";
 
 interface EditUserProps {
-    user: Employee | any,
+    user: Employee,
     setEditUserForm: (val: boolean) => void;
-    setShowModal?: (val: boolean) => void;    
 }
 
-export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setShowModal }) => {
+export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm }) => {
     const [lastName, setLastName] = useState(user.lastName);
     const [firstName, setFirstName] = useState(user.firstName);
     const [email, setEmail] = useState(user.email);
@@ -25,7 +25,6 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
 
     const [manager, setManager] = useState(user.manager);
     const [team, setTeam] = useState(user.team);
-
 
     const managersOptions = managers.map((user: Manager) => ({
         id: user._id,
@@ -56,15 +55,10 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
         }
     }
 
-    const handleCloseModal = () => {
-        setEditUserForm(false);
-        if (setShowModal) setShowModal(false);
-    }
-
     return (
         <>
             <div className="edit-user-form">
-                <h1 className="edit-user-title">Edit {user.firstName} {user.lastName}</h1>
+                <h1 className="edit-user-title">Editing {user.firstName} {user.lastName}...</h1>
                 <div className="edit-user-row">
                     <div className="edit-user-item">
                         <InputBasic text="Lastname" placeholder="Ex: Dupont" value={lastName} setValue={setLastName} />
@@ -84,16 +78,15 @@ export const EditUser: React.FC<EditUserProps> = ({ user, setEditUserForm, setSh
                 </div>
                 <div className="edit-user-item">
                     <h6 className="edit-user-label">Manager</h6>
-                    {managers && <Select options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
+                    {managers && <Select type="manager" options={managersOptions} placeholder={user.manager ? user.manager : "Choose a manager"} value={user.manager ? user.manager : manager} onChange={(value) => setManager(value)} />}
                 </div>
 
                 <div className="edit-user-item">
                     <h6 className="edit-user-label">Team</h6>
-                    {teams && <Select options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
+                    {teams && <Select type="teams" options={teamsOptions} placeholder={user.team ? user.team : "Choose a team"} value={user.team ? user.team : team} onChange={(value) => setTeam(value)} />}
                 </div>
-                <div className="edit-user-buttons-container">
+                <div className="edit-user-submit">
                     <Button hasMaxWidth={false} text="Save changes" onClick={() => handleUpdateUser(user)} />
-                    <button className="edit-user-cancel-button" onClick={() => handleCloseModal()}>Cancel</button>
                 </div>
             </div>
         </>

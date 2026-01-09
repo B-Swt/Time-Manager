@@ -54,7 +54,7 @@ const loadedDataSlice = createSlice({
     }
 
   },
-}) satisfies { reducer: (state: LoadedDataState, action: any) => LoadedDataState };
+}) satisfies { reducer: (state: LoadedDataState, action: { type: string; payload: unknown }) => LoadedDataState };
 
 export const {
   setUsers,

@@ -7,14 +7,10 @@ import type { Clock } from "../../types/types";
 
 export const TimeClock = () => {
    const clocks = useSelector((state: RootState) => state.clockData.clockHistory);
-   const { currentEmployee } = useSelector((state: RootState) => state.employeeData);
-   const userData = useSelector((state: RootState) => state.userData.user);
-
-   // Utiliser l'employé sélectionné s'il existe, sinon l'utilisateur courant
-   const userId = currentEmployee?._id || userData?._id || "";
-   const userFirstName = currentEmployee?.firstName || userData?.firstName || "";
-   const userLastName = currentEmployee?.lastName || userData?.lastName || "";
-   const userRole = currentEmployee?.role || userData?.role || "";
+   const userId = useSelector((state: RootState) => state.userData.user?._id) || "";
+   const userFirstName = useSelector((state: RootState) => state.userData.user?.firstName) || "";
+   const userLastName = useSelector((state: RootState) => state.userData.user?.lastName) || "";
+   const userRole = useSelector((state: RootState) => state.userData.user?.role) || "";
    const [currentTime, setCurrentTime] = useState(new Date().toLocaleString());
 
    const recentClocks = [...clocks]
