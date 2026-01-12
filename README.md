@@ -166,18 +166,17 @@ frontend (React) ⇄ nginx (reverse proxy) ⇄ backend (Express/Node) ⇄ MongoD
 
 Chaque Utilisateur possède un rôle unique parmi trois choix exclusifs : Admin, Manager ou Employé.
 
-Hiérarchie : Si l'utilisateur est un Employé, il est rattaché à un Manager.
+**Hiérarchie** : Si l'utilisateur est un Employé, il est rattaché à un Manager.
 
-Intégrité : Ce lien est défini par un managerID (clé étrangère) pour éviter toute confusion ou doublon entre des managers portant le même nom. Le nom du manager est conservé à titre informatif (dénormalisation).
+**Intégrité** : Ce lien est défini par un managerID (clé étrangère) pour éviter toute confusion ou doublon entre des managers portant le même nom. Le nom du manager est conservé à titre informatif (dénormalisation).
 
 
 **2. Entité Équipe (Team)**
 
-Chaque Manager est responsable d'une et une seule Équipe.
+**Chaque Manager** est responsable d'une et une seule Équipe.
+**Une Équipe** est identifiée de manière unique par un teamID.
+**Composition** : Une équipe regroupe un ou plusieurs Utilisateurs.
 
-Une Équipe est identifiée de manière unique par un teamID.
-
-Composition : Une équipe regroupe un ou plusieurs Utilisateurs.
 
 **3. Entité Pointage (Clock)**
 
@@ -186,6 +185,7 @@ Un Utilisateur peut générer un ou plusieurs Clocks (enregistrements de temps).
 Chaque Clock possède son propre ID unique.
 
 Traçabilité : Chaque pointage est strictement lié à un userID, ce qui permet de distinguer précisément quel utilisateur est associé à quel enregistrement.
+
 
 ![alt text](./Images/Tableau.png)
 
