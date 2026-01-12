@@ -119,7 +119,7 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 - Tests unitaires backend avec Jest : `npm run test` dans le conteneur backend
 - test effectués via Postman pour les routes API
-  ![alt text](image.png)
+  ![alt text](./Images/image.png)
 
 ## Tests frontend
 
@@ -127,15 +127,15 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 - Tests d’intégration manuels via jest
 - Pour run les test faire `npm run test` à la racine du projet
 
-![alt text](image-1.png)
+![alt text](./Images/image-1.png)
 
 ## Déploiement
 
 - La CI/CD est configurée via GitHub Actions pour construire et pousser les images Docker à chaque push / PR sur la branche `main` ou `develop`.
 
-![alt text](image-3.png)
-![alt text](image-4.png)
-![alt text](image-2.png)
+![alt text](./Images/image-3.png)
+![alt text](./Images/image-4.png)
+![alt text](./Images/image-2.png)
 
 ## Evolution du projet
 
@@ -156,6 +156,63 @@ frontend (React) ⇄ nginx (reverse proxy) ⇄ backend (Express/Node) ⇄ MongoD
 - nginx sert le frontend et proxy `/api/*` vers le backend.
 - Auth : le backend émet un JWT dans un cookie `HttpOnly` (`token`), lu automatiquement par le navigateur sur les routes protégées.
   
+
+## Persistence de données
+
+**1. Entité Utilisateur (User)**
+
+Chaque Utilisateur possède un rôle unique parmi trois choix exclusifs : Admin, Manager ou Employé.
+
+Hiérarchie : Si l'utilisateur est un Employé, il est rattaché à un Manager.
+
+Intégrité : Ce lien est défini par un managerID (clé étrangère) pour éviter toute confusion ou doublon entre des managers portant le même nom. Le nom du manager est conservé à titre informatif (dénormalisation).
+
+
+**2. Entité Équipe (Team)**
+
+Chaque Manager est responsable d'une et une seule Équipe.
+
+Une Équipe est identifiée de manière unique par un teamID.
+
+Composition : Une équipe regroupe un ou plusieurs Utilisateurs.
+
+**3. Entité Pointage (Clock)**
+
+Un Utilisateur peut générer un ou plusieurs Clocks (enregistrements de temps).
+
+Chaque Clock possède son propre ID unique.
+
+Traçabilité : Chaque pointage est strictement lié à un userID, ce qui permet de distinguer précisément quel utilisateur est associé à quel enregistrement.
+
+![alt text](./Images/Tableau.png)
+
+**Visualisation de la BD**
+![alt text](./Images/SchemaBD.png)
+
+## Exemple de données
+
+**Admin**
+![alt text](./Images/AdminData.png)
+
+**Manager**
+![alt text](./Images/ManagerData.png)
+
+**Employé**
+![alt text](./Images/EmployeeData.png)
+
+**Team**
+![alt text](./Images/TeamData.png)
+
+**Clock**
+![alt text](./Images/ClockData.png)
+
+L'attribution d'un identifiant unique à chaque utilisateur garantit l’intégrité du système et prévient tout risque de collision de données ou de confusion.
+
+---
+
+
+
+
 ## Contributeurs
 
 - <kenne-tapiemene.darryl-randolph@epitech.eu>
