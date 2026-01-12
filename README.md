@@ -119,7 +119,7 @@ Utilisation de variable environnement au fichier `.env` à la racine du projet a
 
 - Tests unitaires backend avec Jest : `npm run test` dans le conteneur backend
 - test effectués via Postman pour les routes API
-  ![alt text](image.png)
+  ![alt text](./Images/image.png)
   - Voici une autre capture de test run avec `Jest` dans le service backend
   <img width="1537" height="726" alt="image" src="https://github.com/user-attachments/assets/8db3e106-eb60-42f0-8706-12d1d5b05e8c" />
 
