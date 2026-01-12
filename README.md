@@ -190,23 +190,29 @@ Traçabilité : Chaque pointage est strictement lié à un userID, ce qui permet
 ![alt text](./Images/Tableau.png)
 
 **Visualisation de la BD**
+
 ![alt text](./Images/SchemaBD.png)
 
 ## Exemple de données
 
 **Admin**
+
 ![alt text](./Images/AdminData.png)
 
 **Manager**
+
 ![alt text](./Images/ManagerData.png)
 
 **Employé**
+
 ![alt text](./Images/EmployeeData.png)
 
 **Team**
+
 ![alt text](./Images/TeamData.png)
 
 **Clock**
+
 ![alt text](./Images/ClockData.png)
 
 L'attribution d'un identifiant unique à chaque utilisateur garantit l’intégrité du système et prévient tout risque de collision de données ou de confusion.
